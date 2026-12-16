@@ -322,7 +322,12 @@ else mostrarInicio();
 ---
 
 ## 📌 Próximas ideias
-- [ ] **Escolher o nome final do app** (opções: Pra Onde Vou?, Acolhe, Rumo Saúde, Bússola SUS, ou outro meu)
+- [ ] **Escolher o nome final do app**
+  - Minhas ideias (feitas por mim):
+    - **Souin**: "saúde em dia"
+    - **Suade**: "sua saúde"
+    - **Soude**: "só saúde"
+  - Outras opções: Pra Onde Vou?, Acolhe, Rumo Saúde, Bússola SUS
 - [ ] Revisar o roteiro das perguntas e os textos dos resultados
 - [ ] 17/12: testar todos os caminhos e ajustar a triagem
 - [ ] 18/12: "Unidades por perto" com dados **fictícios** (horário e "movimento agora")
