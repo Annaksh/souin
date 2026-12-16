@@ -1,0 +1,300 @@
+:root {
+  --nevoa: #f2effa;
+  --ameixa: #3b2f4a;
+  --ameixa-suave: #6a5d7b;
+  --lavanda: #c9b8ea;
+  --menta: #bfe6d3;
+  --ceu: #c7ddf7;
+  --pessego: #ffd6ba;
+  --rosa: #f4a7ae;
+  --papel: #fffdf8;
+  --titulo: "Fredoka", "Trebuchet MS", sans-serif;
+  --texto: "Atkinson Hyperlegible", Verdana, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--nevoa);
+  color: var(--ameixa);
+  font: 400 1.125rem/1.6 var(--texto);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ameixa);
+  outline-offset: 3px;
+}
+
+h1:focus {
+  outline: none; /* o foco vai ao título só para o leitor de tela anunciar */
+}
+
+/* ---------- faixa do 192 ---------- */
+
+.faixa-192 {
+  display: block;
+  padding: 10px 16px;
+  background: var(--rosa);
+  color: var(--ameixa);
+  font-size: 1rem;
+  text-align: center;
+  text-decoration: none;
+  border-bottom: 2px solid var(--ameixa);
+}
+
+.faixa-192 strong {
+  font-family: var(--titulo);
+  font-size: 1.15rem;
+}
+
+/* ---------- área do app ---------- */
+
+.app {
+  flex: 1;
+  width: min(100% - 32px, 30rem);
+  margin: 0 auto;
+  padding: 28px 0 32px;
+}
+
+.tela {
+  display: grid;
+  gap: 18px;
+}
+
+.desenho svg {
+  display: block;
+  width: min(100%, 220px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.titulo-grande,
+.titulo {
+  font-family: var(--titulo);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.titulo-grande {
+  font-size: clamp(2.3rem, 9vw, 2.9rem);
+}
+
+.titulo {
+  font-size: clamp(1.55rem, 6vw, 1.85rem);
+}
+
+.chamada {
+  color: var(--ameixa-suave);
+}
+
+.apoio {
+  margin-top: -8px;
+  color: var(--ameixa-suave);
+}
+
+/* ---------- botões "fofos", como em jogo ---------- */
+
+.opcoes {
+  display: grid;
+  gap: 14px;
+}
+
+.botao-fofo {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  padding: 14px 20px;
+  border: 2.5px solid var(--ameixa);
+  border-radius: 20px;
+  background: var(--papel);
+  box-shadow: 0 5px 0 var(--ameixa);
+  color: var(--ameixa);
+  font: 500 1.15rem/1.35 var(--titulo);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s, background 0.15s;
+}
+
+.botao-fofo:hover {
+  background: #f7f3ff;
+}
+
+.botao-fofo:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--ameixa);
+}
+
+.botao-fofo.principal {
+  background: var(--lavanda);
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.botao-fofo.forte {
+  background: var(--rosa);
+}
+
+.botao-texto {
+  justify-self: center;
+  padding: 10px 18px;
+  border: 0;
+  background: none;
+  color: var(--ameixa-suave);
+  font: 500 1.05rem var(--titulo);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* ---------- progresso ---------- */
+
+.passos {
+  display: flex;
+  gap: 8px;
+}
+
+.passos span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--lavanda);
+}
+
+.passos .agora {
+  width: 28px;
+  border-radius: 6px;
+  background: var(--ameixa);
+}
+
+/* ---------- sinais de alerta ---------- */
+
+.sinais {
+  display: grid;
+  gap: 8px;
+  padding: 18px 20px 18px 40px;
+  border-radius: 20px;
+  background: var(--papel);
+  border: 2px dashed var(--rosa);
+}
+
+.sinais li::marker {
+  color: #c4505d;
+}
+
+/* ---------- resultado ---------- */
+
+.resultado {
+  display: grid;
+  gap: 14px;
+  padding: 24px 22px 26px;
+  border: 2.5px solid var(--ameixa);
+  border-radius: 28px;
+  background: var(--papel);
+}
+
+.resultado.casa { background: #e3f4eb; }
+.resultado.ubs { background: #e2edfb; }
+.resultado.upa { background: #fff0e5; }
+.resultado.emergencia { background: #fde6e8; }
+
+.resumo {
+  font-size: 1.2rem;
+}
+
+.subtitulo {
+  font: 600 1.25rem var(--titulo);
+}
+
+.fazer {
+  display: grid;
+  gap: 10px;
+  padding-left: 22px;
+}
+
+.piorar {
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 70%);
+  font-weight: 700;
+}
+
+.resultado .botao-fofo,
+.botao-fofo.centro {
+  text-align: center;
+}
+
+/* ---------- respiração ---------- */
+
+.respirar {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 22px;
+  border-radius: 28px;
+  background: #ece5fa;
+}
+
+.respirar .subtitulo {
+  justify-self: start;
+}
+
+.bola {
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: var(--lavanda);
+  transform: scale(0.7);
+  transition: transform 4s ease-in-out, background 4s;
+}
+
+.bola.enche,
+.bola.cheia {
+  transform: scale(1);
+  background: var(--ceu);
+}
+
+.bola.esvazia {
+  transform: scale(0.7);
+}
+
+.guia {
+  max-width: 9em;
+  font: 500 1.15rem/1.3 var(--titulo);
+  text-align: center;
+}
+
+.respirar .botao-fofo {
+  max-width: 14rem;
+  text-align: center;
+}
+
+/* ---------- aviso ---------- */
+
+.aviso {
+  padding: 20px 16px 28px;
+  color: var(--ameixa-suave);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.aviso p {
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bola,
+  .botao-fofo {
+    transition: none;
+  }
+}
