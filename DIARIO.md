@@ -3679,6 +3679,90 @@ var vozesPreferidas = ["Google português do Brasil", "Francisca", "Thalita", "L
 - Antes de "consertar" algo, testar e ouvir de verdade. O que parecia problema não era.
 - Uma página de teste simples ajuda a decidir rápido coisas de gosto, como voz.
 
+## 17/12/2026 — Pergunta com cara de pergunta (pedido meu)
+
+### Onde mudou
+- `js/ligacoes.js`, na receita `falar`
+
+### O problema
+- A Annie lia **"Oi, Ana! O que te traz aqui hoje?"** como se fosse uma **afirmação**, sem a "subidinha" de pergunta no fim.
+- O texto chegava certo, **com o "?"**. Quem errava era a voz da Google no Chrome, que às vezes ignora a entonação quando recebe um texto comprido de uma vez.
+- O navegador **não tem um jeito de marcar** "isto aqui é pergunta" para a voz. Então fizemos duas coisas para ajudar.
+
+### O que mudou
+1. A voz agora recebe **uma frase de cada vez**, em vez do texto todo de uma vez.
+2. A frase que termina com **"?"** é lida com o **tom um pouco mais alto** (1,05 em vez de 0,85).
+
+### Como funciona (JavaScript), linha por linha
+
+```js
+  var frases = texto.match(/[^.?!]+[.?!]*/g) || [texto];
+```
+- `texto.match(...)` procura pedaços do texto que seguem um padrão e devolve uma **lista** com todos eles.
+- O padrão `/[^.?!]+[.?!]*/g`, por partes:
+  - `[^.?!]+` = "um monte de letras que **não** são `.` `?` ou `!`" (o `^` dentro dos colchetes quer dizer **não**; o `+` quer dizer "um ou mais").
+  - `[.?!]*` = "e depois os sinais de fim, se tiver" (o `*` quer dizer "zero ou mais").
+  - `g` = "pegue **todos** os pedaços, não só o primeiro".
+- Resultado: `"Oi, Ana! O que te traz aqui hoje?"` vira `["Oi, Ana!", " O que te traz aqui hoje?"]`.
+- `|| [texto]` = "se não achar nada, usa o texto inteiro como uma lista de um item só".
+- Comparação: é como **cortar um pão em fatias** nos pontos finais, de interrogação e de exclamação.
+
+```js
+  frases.forEach(function (frase, n) {
+```
+- `forEach` = "**para cada** frase da lista, faça o que está aqui dentro".
+- `frase` é a fatia da vez. `n` é o **número** dela (0 para a primeira, 1 para a segunda...).
+
+```js
+    var fala = new SpeechSynthesisUtterance(frase.trim());
+```
+- `new SpeechSynthesisUtterance(...)` cria uma "**fala**": um pacotinho com o texto que a voz vai ler.
+- `.trim()` tira os espaços do começo e do fim da frase.
+
+```js
+    fala.lang = "pt-BR";
+    if (vozDaAnnie) fala.voice = vozDaAnnie;
+    fala.rate = 1.2;
+```
+- Igual a antes: português, a voz que eu escolhi e a velocidade 1,2. Agora isso vai **em cada frase**.
+
+```js
+    fala.pitch = /\?$/.test(frase.trim()) ? 1.05 : 0.85;
+```
+- `/\?$/` é o padrão "**termina** (`$`) com ponto de interrogação". A barra `\` antes do `?` diz "é o sinal `?` mesmo", porque sozinho o `?` tem outro significado nos padrões.
+- `.test(...)` responde **sim** ou **não**.
+- `condição ? A : B` é um "**se/senão** numa linha só": se for pergunta, o tom é **1,05**; se não, **0,85**.
+
+```js
+    if (n === frases.length - 1) {
+      fala.onend = fala.onerror = function () { ... };
+    }
+```
+- `frases.length - 1` é o número da **última** frase (se são 2 frases, os números são 0 e 1; a última é 1).
+- `===` pergunta "é igual?".
+- Só a **última** frase ganha o aviso de "acabei" (`onend`). Senão, a Annie pararia de "falar" (a animação) já no fim da primeira frase.
+
+```js
+    speechSynthesis.speak(fala);
+  });
+```
+- `speak` coloca a frase numa **fila**. A voz lê uma, termina, e começa a próxima sozinha.
+- Comparação: é como uma **fila do mercado**. Cada frase espera a anterior passar no caixa.
+
+### O caminho
+1. Eu toco no 🔊 → `falar("Oi, Ana! O que te traz aqui hoje?")`.
+2. O texto é cortado em `"Oi, Ana!"` e `"O que te traz aqui hoje?"`.
+3. A primeira entra na fila com tom 0,85. A segunda é pergunta, então entra com tom 1,05.
+4. A voz lê uma depois da outra. Quando a última acaba, a animação da Annie falando para.
+
+### Testes
+- Testei o corte das frases com três textos da conversa: cortou certo, e só a frase com "?" foi marcada como pergunta.
+- Falta **eu ouvir** se a pergunta ficou com cara de pergunta.
+
+### O que aprendi
+- A voz do navegador lê o texto, mas não deixa a gente "mandar" na entonação. Dá para ajudar cortando em frases e mudando o tom.
+- Um efeito colateral bom: no Chrome, textos muito compridos às vezes **param no meio**. Cortando em frases, isso não acontece.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -3701,6 +3785,7 @@ var vozesPreferidas = ["Google português do Brasil", "Francisca", "Thalita", "L
 - [x] **Arrumar a conversa com a Annie** — feito em 17/12: conversa de verdade, que preenche a ficha e indica o lugar
   - [x] **URGENTE:** "Sim, tem alguma dessas" tem que levar para a **EMERGÊNCIA (192)**, e não para "Procure a UBS" — feito em 16/12
   - [x] Escolher a voz da Annie no Chrome — feito em 17/12 (Google português, 1,2, tom 0,85)
+  - [ ] Ouvir se as perguntas da Annie ficaram com cara de pergunta
   - [ ] Ouvir a voz da Annie no celular (lá as vozes são outras)
   - [ ] **Amanhã:** testar o 🎤 e o 🔊 da conversa nova num celular de verdade (no teste foi com voz e microfone de mentira)
 - [ ] Testar o visual novo e as animações no meu celular e ir ajustando

@@ -91,18 +91,24 @@ function falar(texto, aoTerminar, balao) {
   }
   pararDeFalar(); // para o que estava falando antes
   var minhaVez = vezDaFala;
-  var fala = new SpeechSynthesisUtterance(texto);
-  fala.lang = "pt-BR";
-  if (vozDaAnnie) fala.voice = vozDaAnnie;
-  fala.rate = 1.2; // escolhido por mim no teste de vozes
-  fala.pitch = 0.85; // tom um pouco mais grave: soa menos robô
-  fala.onend = fala.onerror = function () {
-    if (minhaVez !== vezDaFala) return; // já começou outra fala
-    esconderFalando();
-    if (aoTerminar) aoTerminar();
-  };
+  // uma frase de cada vez: a voz acerta melhor a entonação de cada uma
+  var frases = texto.match(/[^.?!]+[.?!]*/g) || [texto];
+  frases.forEach(function (frase, n) {
+    var fala = new SpeechSynthesisUtterance(frase.trim());
+    fala.lang = "pt-BR";
+    if (vozDaAnnie) fala.voice = vozDaAnnie;
+    fala.rate = 1.2; // escolhido por mim no teste de vozes
+    fala.pitch = /\?$/.test(frase.trim()) ? 1.05 : 0.85; // pergunta: tom sobe um pouco
+    if (n === frases.length - 1) { // só a última frase avisa que acabou
+      fala.onend = fala.onerror = function () {
+        if (minhaVez !== vezDaFala) return; // já começou outra fala
+        esconderFalando();
+        if (aoTerminar) aoTerminar();
+      };
+    }
+    speechSynthesis.speak(fala); // entra na fila, depois da frase anterior
+  });
   mostrarFalando(balao);
-  speechSynthesis.speak(fala);
 }
 
 // "Ler tudo": lê a conversa e as respostas. Tocando de novo, para.
