@@ -161,7 +161,7 @@ html {
   align-items: center;
   gap: 48px;
   padding: 56px var(--lateral) 80px;
-  overflow: hidden;
+  overflow: clip; /* "clip" e não "hidden": assim nada consegue rolar o destaque por dentro */
 }
 
 /* onda verde atrás do celular */
@@ -234,6 +234,18 @@ html {
     repeating-conic-gradient(var(--verde-escuro) 0 25%, transparent 0 50%) 50% / 10px 10px content-box,
     var(--cartao);
   box-shadow: var(--sombra);
+}
+
+/* QR de verdade: fundo liso, o desenho vem do js/site.js */
+.qr__codigo--real {
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.qr__codigo--real svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .qr__codigo--pequeno {
@@ -642,6 +654,34 @@ html {
 
   .passos {
     grid-template-columns: 1fr;
+  }
+}
+
+/* celular: o topo cabe na tela e o QR some (quem já está no celular toca no botão) */
+@media (max-width: 600px) {
+  .topo {
+    gap: 10px;
+  }
+
+  .topo__acoes {
+    gap: 8px;
+  }
+
+  .topo__acoes .botao {
+    padding-inline: 14px;
+  }
+
+  /* o 192 vira só o ícone do telefone; o leitor de tela ainda lê o texto */
+  .topo__acoes .botao--emergencia span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .destaque__acoes .qr {
+    display: none;
   }
 }
 

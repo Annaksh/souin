@@ -3,10 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- No celular, vai direto para o app -->
-    <script>
-      if (window.innerWidth <= 768) location.replace("app.html");
-    </script>
     <meta name="theme-color" content="#314C3B" />
     <meta
       name="description"
@@ -22,6 +18,7 @@
     />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/site.css" />
+    <script src="js/vendor/qrcode.js" defer></script>
     <script src="js/site.js" defer></script>
   </head>
 
@@ -198,9 +195,9 @@
             mais rápido e de formas mais eficazes.
           </p>
           <div class="destaque__acoes">
-            <a class="botao" href="app.html">APP</a>
+            <a class="botao" href="app.html">Abrir o app</a>
             <div class="qr">
-              <div class="qr__codigo" aria-hidden="true"></div>
+              <div class="qr__codigo qr__codigo--real" role="img" aria-label="QR Code que abre o app Souin"></div>
               <p><b>Abra no celular</b>Aponte a câmera para o código</p>
             </div>
           </div>
@@ -214,23 +211,23 @@
           <input class="so-leitor" type="radio" name="tela" id="tela-3" />
           <div class="carrossel__palco">
             <label class="celular" for="tela-0" style="--i: 0">
-              <iframe src="app.html#nome" title="App Souin: Seu nome" loading="lazy" tabindex="-1"></iframe>
+              <iframe src="app.html#nome" title="App Souin: Seu nome" tabindex="-1"></iframe>
             </label>
             <label class="celular" for="tela-1" style="--i: 1">
-              <iframe src="app.html#inicio" title="App Souin: Início" loading="lazy" tabindex="-1"></iframe>
+              <iframe src="app.html#inicio" title="App Souin: Início" tabindex="-1"></iframe>
             </label>
             <label class="celular" for="tela-2" style="--i: 2">
-              <iframe src="app.html#conversa" title="App Souin: Conversa" loading="lazy" tabindex="-1"></iframe>
+              <iframe src="app.html#conversa" title="App Souin: Conversa" tabindex="-1"></iframe>
             </label>
             <label class="celular" for="tela-3" style="--i: 3">
-              <iframe src="app.html#resultado" title="App Souin: Resultado" loading="lazy" tabindex="-1"></iframe>
+              <iframe src="app.html#mapa" title="App Souin: Mapa" tabindex="-1"></iframe>
             </label>
           </div>
           <div class="carrossel__pontos">
             <label for="tela-0">Seu nome</label>
             <label for="tela-1">Início</label>
             <label for="tela-2">Conversa</label>
-            <label for="tela-3">Resultado</label>
+            <label for="tela-3">Mapa</label>
           </div>
         </div>
       </section>

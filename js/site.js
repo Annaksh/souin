@@ -22,6 +22,19 @@ function passarTela() {
   opcoes[proxima].checked = true;
 }
 
+// As telas do carrossel são o app de verdade, abertas com "#" no endereço.
+// Ao carregar, o navegador rola a página até elas. Enquanto a pessoa
+// não mexer na página, toda rolagem é desfeita: a página fica no topo.
+var mexeu = false;
+["wheel", "touchstart", "keydown", "mousedown"].forEach(function (evento) {
+  addEventListener(evento, function () {
+    mexeu = true;
+  }, { passive: true });
+});
+addEventListener("scroll", function () {
+  if (!mexeu && !location.hash && scrollY > 0) scrollTo({ top: 0, behavior: "instant" });
+});
+
 // Topo: marca o link da seção que está no meio da tela.
 var links = document.querySelectorAll(".topo__links a");
 
@@ -53,4 +66,15 @@ vigia.observe(document.querySelector(".destaque"));
 var semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
 if (!semMovimento.matches) {
   setInterval(passarTela, 4000);
+}
+
+// QR Code de verdade: leva para o app neste mesmo site.
+var caixaQR = document.querySelector(".qr__codigo--real");
+if (caixaQR && window.qrcode) {
+  var linkDoApp = new URL("app.html", location.href).href;
+  var qr = qrcode(0, "M");
+  qr.addData(linkDoApp);
+  qr.make();
+  caixaQR.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  caixaQR.dataset.link = linkDoApp;
 }
