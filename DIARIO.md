@@ -3054,6 +3054,14 @@ aoTrocarTela();
 
 ---
 
+## 16/12/2026 — Fotos das telas novas (pedido meu)
+
+- 4 fotos novas para os slides, com uma **ficha fictícia** (Maria da Silva, 68 anos): o resumo preenchido, o resumo da **página inteira**, o resumo **depois de atualizar** (mesma UBS) e o **histórico com 3 atendimentos** (hospital, UPA e UBS, cada um com a sua cor).
+- Estão em `docs/esbocos/` (20 a 23) e na pasta **Esboços** da Área de Trabalho (`esboco-30` a `esboco-33`).
+- **Erro no caminho:** na foto da página inteira, o **menu de baixo** apareceu **no meio** da imagem (ele fica "grudado" na tela). Refiz escondendo o menu só durante a foto.
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):

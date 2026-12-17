@@ -34,4 +34,15 @@ Fotos das telas, tiradas em 16/12/2026, na ordem das mudanças.
 | `18-historico-atendimento-aberto.png` | Um atendimento antigo aberto: lugar indicado, data e QR Code. |
 | `19-historico-vazio.png` | Histórico ainda vazio. |
 
+## Telas novas (16/12/2026, noite)
+
+Com uma ficha fictícia preenchida (Maria da Silva, 68 anos).
+
+| Foto | O que mostra |
+|---|---|
+| `20-resumo-ficha-preenchida.png` | Resumo de agora, com a ficha preenchida (sem a frase sobre servidor). |
+| `21-resumo-ficha-preenchida-pagina-inteira.png` | O mesmo resumo, a página inteira: QR Code, "Resumo da Annie" e a anamnese. |
+| `22-resumo-depois-de-atualizar-mesma-ubs.png` | Depois de atualizar a página: o mesmo resumo e a mesma UBS (bug corrigido). |
+| `23-historico-tres-atendimentos.png` | Histórico com 3 atendimentos, cada um com a cor do lugar: hospital (vermelho), UPA (amarelo), UBS (azul). |
+
 Todos os dados e unidades nas telas são fictícios.
