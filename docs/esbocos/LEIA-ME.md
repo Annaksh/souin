@@ -50,5 +50,6 @@ Com uma ficha fictícia preenchida (Maria da Silva, 68 anos).
 | `27-mapa-caminho-ate-hospital.png` | Mapa com o filtro Hospital: o caminho vai até o alfinete vermelho. |
 | `28-anel-no-botao-192.png` | Tela de emergência: o anel vermelho pulsando em volta de "Ligar para o SAMU (192)". |
 | `29-inicio-annie-organizada.png` | Início reorganizado: a Annie com o balão dela, uma pergunta só e um botão só. |
+| `30-annie-viva-no-inicio.png` | Annie viva no início, em 3 momentos: primeiro a Annie, depois o balão sai dela, por último a frase e o botão. |
 
 Todos os dados e unidades nas telas são fictícios.

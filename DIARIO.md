@@ -3402,6 +3402,27 @@ Linha por linha:
 ### O que aprendi
 - No CSS, a regra mais **específica** vence. Se a força for igual, vence a que vem **depois**.
 
+## 17/12/2026 — Annie viva no início (escolhido por mim)
+
+### Onde mudou
+- `css/app.css`. Não teve JavaScript.
+
+### O que mudou
+- Quando o início abre, a Annie dá um **"oi"**: inclina a cabeça para um lado e para o outro.
+- Depois ela fica **respirando** de leve: sobe um pouquinho e cresce um tiquinho, devagar, sem parar.
+- O **balão** dela aparece logo depois, crescendo a partir da pontinha (perto da Annie), com um pulinho no fim. Por último entram a frase e o botão, um depois do outro.
+- Quem pede "menos movimento" no celular vê tudo parado e já pronto.
+
+### Como funciona (CSS)
+- `animation: annie-oi 1s 0.3s ..., annie-respira 4s 1.3s ... infinite;`: duas animações na mesma Annie. A primeira (o "oi") dura 1 segundo e começa aos 0,3 s. A segunda (respirar) começa aos 1,3 s, quando o "oi" acaba, e repete para sempre (`infinite`).
+- `transform-origin: 50% 100%`: o ponto em que a Annie "gira" fica embaixo, no meio, como o pescoço. Por isso parece que ela inclina a cabeça, e não que roda inteira no ar.
+- O balão usa `transform-origin: 0 100%` (canto de baixo, à esquerda, onde fica a pontinha). Por isso ele parece **sair** da Annie.
+- Os atrasos (0,6 s o balão, 0,9 s a frase, 1,1 s o botão) fazem tudo entrar em fila, como numa conversa.
+- Toda vez que a pessoa volta para o início, a tela é mostrada de novo e as animações recomeçam sozinhas.
+
+### Testes
+- A Annie tem as duas animações ("oi" e respirar sem parar); o balão sai dela; a frase e o botão entram depois; no fim, tudo fica visível. Com "menos movimento", tudo fica parado e visível. Passou.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -3480,4 +3501,4 @@ Linha por linha:
 - [ ] **Testar o QR Code com outro celular de verdade** (no teste do computador já funcionou) (ele só abre o PDF em outro aparelho quando o site estiver na internet)
 - [ ] 20/12: escrever a descrição da entrega (problema, como ajuda, relevância, tecnologias)
 - [ ] 21/12: revisar tudo e enviar o e-mail para comunidade.techgirls@gmail.com
-- [ ] Mais animações no app: Annie viva no início, Annie falando, toque nos botões, resultado aparecendo, menu, ficha (o anel no SAMU 192 e o mapa ficaram prontos em 17/12)
+- [ ] Mais animações no app: Annie falando, toque nos botões, resultado aparecendo, menu, ficha (prontos em 17/12: mapa, anel no SAMU 192 e Annie viva no início)
