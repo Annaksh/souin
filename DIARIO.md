@@ -4614,6 +4614,19 @@ No `app.html`, o link único virou onze, nesta ordem: geral, nome, inicio, ficha
 ### O que aprendi
 - Ligar a Vercel ao GitHub muda **de onde** ela pega os arquivos: do GitHub, e não mais do meu computador. Então tudo o que o site precisa (inclusive a lista do que esconder) tem que estar no GitHub.
 
+## 17/12/2026 — Testei tudo no meu celular (feito por mim)
+
+### O que eu testei
+- Com o site no ar (souin.vercel.app), testei **sozinha, no meu celular de verdade**:
+  - a **voz** da Annie (🔊 Ouvir e Ler tudo);
+  - o **microfone** (🎤), respondendo falando;
+  - as **animações** e o visual novo (botões afundando, ficha abrindo e fechando, menu, resultado chegando);
+  - o **QR Code** do resumo, lido por **outro celular**, que abriu o PDF.
+- **Tudo funcionando.**
+
+### O que aprendi
+- Alguns testes só dão para fazer de verdade com o site na internet e num celular: voz, microfone e o QR Code lido por outro aparelho. No computador, eles eram feitos "de mentira".
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -4637,9 +4650,9 @@ No `app.html`, o link único virou onze, nesta ordem: geral, nome, inicio, ficha
   - [x] **URGENTE:** "Sim, tem alguma dessas" tem que levar para a **EMERGÊNCIA (192)**, e não para "Procure a UBS" — feito em 16/12
   - [x] Escolher a voz da Annie no Chrome — feito em 17/12 (Google português, 1,2, tom 0,85)
   - [x] ~~Ouvir se as perguntas da Annie ficaram com cara de pergunta~~ — **decidido por mim (17/12): a voz fica como está.** Já é um grande avanço para o meu primeiro hackathon, e a entonação depende da voz do navegador, não do meu front-end.
-  - [ ] Ouvir a voz da Annie no celular (lá as vozes são outras)
-  - [ ] **Amanhã:** testar o 🎤 e o 🔊 da conversa nova num celular de verdade (no teste foi com voz e microfone de mentira)
-- [ ] Testar o visual novo e as animações no meu celular e ir ajustando
+  - [x] Ouvir a voz da Annie no celular — testado por mim em 17/12, funcionando
+  - [x] Testar o 🎤 e o 🔊 da conversa num celular de verdade — testado por mim em 17/12, funcionando
+- [x] Testar o visual novo e as animações no meu celular — testado por mim em 17/12, funcionando
 - [x] **Ficha: salvar de verdade** no celular (`localStorage`) e fazer o "Apagar ficha" funcionar — feito em 16/12
 - [x] **Números úteis** na tela inicial, para tocar e ligar — feito em 17/12
   - 192 SAMU (urgência médica), 193 Bombeiros (acidentes e resgate), 188 CVV (apoio emocional, 24h), 136 Disque Saúde (dúvidas sobre o SUS)
@@ -4695,8 +4708,8 @@ No `app.html`, o link único virou onze, nesta ordem: geral, nome, inicio, ficha
 - [ ] Mostrar a regra do "melhor lugar" (ficha) para alguém da saúde revisar
 - [x] ~~Pensar se o "Apagar ficha" também deve apagar o nome guardado~~ — o nome não é mais guardado (16/12)
 - [x] A **ficha** começa vazia para cada pessoa — feito em 16/12 (nada fica guardado no aparelho)
-- [ ] **Testar o QR Code com outro celular de verdade** (no teste do computador já funcionou) (ele só abre o PDF em outro aparelho quando o site estiver na internet)
+- [x] **Testar o QR Code com outro celular de verdade** — testado por mim em 17/12: o outro celular abriu o PDF
 - [ ] 20/12: escrever a descrição da entrega (problema, como ajuda, relevância, tecnologias)
 - [ ] 21/12: revisar tudo e enviar o e-mail para comunidade.techgirls@gmail.com
 - [x] Mais animações no app — todas feitas em 17/12: mapa, anel no SAMU 192, Annie viva no início, Annie falando, toque nos botões, resultado aparecendo, menu e ficha
-- [ ] Testar todas as animações no meu celular
+- [x] Testar todas as animações no meu celular — testado por mim em 17/12, funcionando
