@@ -3850,6 +3850,40 @@ document.addEventListener("touchstart", function () {}, { passive: true });
 - Dá para colocar **duas animações** no mesmo elemento, separadas por vírgula, cada uma com seu tempo.
 - O JavaScript só precisa "etiquetar"; a parte visual fica toda no CSS.
 
+## 17/12/2026 — Menu animado (escolhido por mim)
+
+### Onde mudou
+- `css/app.css` (bloco novo "menu animado", no fim). **Só CSS**, nada de JavaScript desta vez.
+- Foto: `docs/esbocos/35-menu-com-pontinho.png` (e `esboco-45` na pasta Esboços)
+
+### O que mudou
+1. **O menu chega subindo** quando aparece (depois da tela do nome), com uma molinha no fim.
+2. **O item da tela aberta** (Início, Mapa ou Ficha) dá um **pulinho** e ganha um **pontinho** creme embaixo.
+3. **A Annie do meio dá um tchauzinho** (balança para os lados) a cada 6 segundos, chamando para conversar. Na tela da conversa ela fica **quieta**, porque já está conversando.
+
+### Como funciona (CSS)
+- **Subindo:** o menu já usava `transform: translateX(-50%)` para ficar no meio da tela. A animação começa com `translate(-50%, 120%)` (no meio, mas **escondido lá embaixo**) e termina em `translateX(-50%)` (no lugar). Se eu esquecesse o `-50%`, o menu ia "pular" para o lado durante a animação.
+- **Só uma vez:** o menu fica escondido (`display: none`) na tela do nome. Quando ele aparece, a animação roda. Trocar de tela depois não esconde o menu, então ela não repete.
+- **Pontinho:** é um `::after` (um "pedacinho extra" que o CSS cria sem precisar mexer no HTML) com `scale: 0` (tamanho zero, invisível). No item aceso ele vira `scale: 1`, com a molinha.
+- **Pulinho:** a animação `item-pula` sobe o ícone 6px e volta. Ela roda quando a regra "esta tela está aberta" começa a valer.
+- **Tchauzinho:** a animação dura 6 segundos, mas a Annie só se mexe nos primeiros 12% (menos de 1 segundo). No resto do tempo ela fica parada. É assim que se faz um movimento "de vez em quando" só com CSS.
+- Usei `translate` e `rotate` (separados), em vez de `transform`, para não brigar com outras animações, como no toque nos botões.
+
+### Um erro no caminho
+- Primeiro dei à animação da Annie o nome `annie-chama`, mas já existia uma **classe** com esse nome (o pedaço da tela inicial). Funcionaria, mas ia confundir. Troquei para `annie-tchau`.
+
+### Testes
+- Navegador automático (Chromium):
+  - menu: no começo estava passando um pouquinho do lugar (a molinha) e depois parou certinho;
+  - pontinho: aceso no Início (tamanho 1) e apagado no Mapa (0); depois de tocar no Mapa, o ícone dele estava no meio do pulinho (subido 6px);
+  - Annie: acenando no mapa e parada na conversa;
+  - nenhum erro na página.
+- Falta testar **no meu celular**.
+
+### O que aprendi
+- Um movimento "de vez em quando" se faz com uma animação longa que só se mexe num pedacinho do tempo.
+- O `::after` cria um enfeite sem mexer no HTML.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -3931,4 +3965,4 @@ document.addEventListener("touchstart", function () {}, { passive: true });
 - [ ] **Testar o QR Code com outro celular de verdade** (no teste do computador já funcionou) (ele só abre o PDF em outro aparelho quando o site estiver na internet)
 - [ ] 20/12: escrever a descrição da entrega (problema, como ajuda, relevância, tecnologias)
 - [ ] 21/12: revisar tudo e enviar o e-mail para comunidade.techgirls@gmail.com
-- [ ] Mais animações no app: menu, ficha (prontos em 17/12: mapa, anel no SAMU 192, Annie viva no início, Annie falando, toque nos botões e resultado aparecendo)
+- [ ] Mais animações no app: ficha (prontos em 17/12: mapa, anel no SAMU 192, Annie viva no início, Annie falando, toque nos botões, resultado aparecendo e menu)

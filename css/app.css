@@ -1797,3 +1797,70 @@ button.resposta {
     entrar 0.45s 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
     anel-192 1.8s 1.4s ease-out infinite;
 }
+
+/* ---------- menu animado ---------- */
+
+/* 1. o menu chega subindo quando aparece (depois da tela do nome) */
+.menu {
+  animation: menu-sobe 0.6s 0.2s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+@keyframes menu-sobe {
+  from { opacity: 0; transform: translate(-50%, 120%); }
+  to { opacity: 1; transform: translateX(-50%); }
+}
+
+/* 2. o item da tela aberta dá um pulinho e ganha um pontinho embaixo */
+.menu__item {
+  position: relative;
+}
+
+.menu__item::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--creme);
+  scale: 0; /* escondido até o item ficar aceso */
+  transition: scale 0.3s cubic-bezier(0.34, 1.8, 0.64, 1);
+}
+
+.app:has(#mapa:target) .menu__item[href="#mapa"]::after,
+.app:has(#ficha:target) .menu__item[href="#ficha"]::after,
+.app:has(#inicio:target) .menu__item[href="#inicio"]::after {
+  scale: 1;
+}
+
+.app:has(#mapa:target) .menu__item[href="#mapa"] svg,
+.app:has(#ficha:target) .menu__item[href="#ficha"] svg,
+.app:has(#inicio:target) .menu__item[href="#inicio"] svg {
+  animation: item-pula 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes item-pula {
+  0% { translate: 0 0; }
+  40% { translate: 0 -6px; }
+  100% { translate: 0 0; }
+}
+
+/* 3. a Annie do meio dá um tchauzinho a cada 6 segundos, chamando para conversar
+   (na conversa ela fica quieta: já está conversando) */
+.menu__annie .annie {
+  transform-origin: 50% 100%;
+  animation: annie-tchau 6s 2s ease-in-out infinite;
+}
+
+.app:has(#conversa:target) .menu__annie .annie {
+  animation: none;
+}
+
+@keyframes annie-tchau {
+  0%, 12%, 100% { rotate: 0deg; }
+  3% { rotate: -10deg; }
+  6% { rotate: 8deg; }
+  9% { rotate: -4deg; }
+}

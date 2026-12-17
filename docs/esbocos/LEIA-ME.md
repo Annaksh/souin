@@ -55,5 +55,6 @@ Com uma ficha fictícia preenchida (Maria da Silva, 68 anos).
 | `32-toque-nos-botoes.png` | Toque nos botões: a primeira resposta está apertada, um pouco menor e mais escura. |
 | `33-resultado-chegando.png` | Fim da conversa (exemplo UPA): o balão do resultado chega com a faixa e o brilho na cor do lugar. |
 | `34-emergencia-em-cascata.png` | Tela de emergência no meio da animação: a Annie e o título já apareceram, o resto vem em seguida. |
+| `35-menu-com-pontinho.png` | Menu com o Mapa aberto: o item fica aceso e ganha um pontinho embaixo. |
 
 Todos os dados e unidades nas telas são fictícios.
