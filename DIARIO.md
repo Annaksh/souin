@@ -4024,6 +4024,39 @@ document.addEventListener("keydown", function (evento) {
 ### O que aprendi
 - O CSS não sabe contar. Quando a animação depende de um número ("preencheu tudo?"), o JavaScript conta e só cola uma etiqueta.
 
+## 17/12/2026 — Números úteis no início (ideia minha)
+
+### Onde mudou
+- `app.html` (tela de início, embaixo do cartão da Annie)
+- `css/app.css` (bloco novo "números úteis", no fim)
+- Foto: `docs/esbocos/40-numeros-uteis.png` (e `esboco-50` na pasta Esboços)
+
+### O que mudou
+- Era uma ideia que eu tinha deixado para depois. Agora a tela de início tem **"Números úteis"**: quatro cartões, dois por linha, que **ligam ao serem tocados**:
+  - **192 SAMU**: urgência médica (vermelho)
+  - **193 Bombeiros**: acidentes e resgate
+  - **188 CVV**: apoio emocional, 24h
+  - **136 Disque Saúde**: dúvidas sobre o SUS
+- Cada um tem uma **faixa colorida** do lado e o número grande na mesma cor. As cores são as mesmas dos lugares do app (vermelho da emergência, laranja-escuro da UPA, azul da UBS e verde de "cuidar em casa").
+- Os cartões **entram um depois do outro**, logo depois da Annie, e **afundam ao toque**, como os outros botões.
+
+### Como funciona (HTML e CSS, sem JavaScript)
+- Cada cartão é um link com `href="tel:192"`. O `tel:` faz o celular **abrir a ligação** com o número já digitado. É o mesmo truque que o botão do SAMU já usava.
+- `grid-template-columns: 1fr 1fr` = **duas colunas do mesmo tamanho** (`1fr` = "uma parte do espaço").
+- A cor de cada cartão vem de uma variável `--cor`: a classe `numero--samu` troca para vermelho, `numero--cvv` para azul etc. A faixa e o número usam essa mesma cor.
+
+### Testes
+- Navegador automático (Chromium), em 400, 360 e 320px:
+  - os 4 cartões ligam para o número certo (`tel:192`, `tel:193`, `tel:188`, `tel:136`);
+  - nada escorrega para o lado;
+  - rolando até o fim, o último cartão fica **acima do menu** (não fica escondido atrás dele);
+  - em 320px os textos quebram em duas linhas, mas cabem;
+  - nenhum erro na página.
+- Falta testar **no meu celular**, tocando de verdade para ver se abre a ligação.
+
+### O que aprendi
+- Nem tudo precisa de JavaScript: um link `tel:` já faz o celular ligar.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -4051,7 +4084,7 @@ document.addEventListener("keydown", function (evento) {
   - [ ] **Amanhã:** testar o 🎤 e o 🔊 da conversa nova num celular de verdade (no teste foi com voz e microfone de mentira)
 - [ ] Testar o visual novo e as animações no meu celular e ir ajustando
 - [x] **Ficha: salvar de verdade** no celular (`localStorage`) e fazer o "Apagar ficha" funcionar — feito em 16/12
-- [ ] **Números úteis** na tela inicial, para tocar e ligar (deixei para depois)
+- [x] **Números úteis** na tela inicial, para tocar e ligar — feito em 17/12
   - 192 SAMU (urgência médica), 193 Bombeiros (acidentes e resgate), 188 CVV (apoio emocional, 24h), 136 Disque Saúde (dúvidas sobre o SUS)
 - [ ] **Triagem por áudio, para idosos e pessoas que não sabem ler** (ideia minha)
   - Problema: formulário com muito texto afasta idosos e quem tem pouco estudo.

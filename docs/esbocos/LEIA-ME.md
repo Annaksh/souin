@@ -60,5 +60,6 @@ Com uma ficha fictícia preenchida (Maria da Silva, 68 anos).
 | `37-site-pontinhos-no-celular.png` | O mesmo no celular (360px): logo, 192, "Abrir o app" e os três pontinhos numa linha só. |
 | `38-ficha-abrindo.png` | Ficha abrindo: a Annie e o balão já chegaram e o primeiro cartão está entrando. |
 | `39-ficha-parte-feita.png` | Ficha com o nome escrito: o ícone de "Sobre você" ficou verde e ganhou o selinho ✓. |
+| `40-numeros-uteis.png` | Início com os números úteis: 192 SAMU, 193 Bombeiros, 188 CVV e 136 Disque Saúde, para tocar e ligar. |
 
 Todos os dados e unidades nas telas são fictícios.

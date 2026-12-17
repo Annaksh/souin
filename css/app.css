@@ -1955,3 +1955,75 @@ button.resposta {
   40% { scale: 1.06; }
   100% { scale: 1; }
 }
+
+/* ---------- números úteis (no início) ---------- */
+
+.numeros {
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.numeros h2 {
+  color: var(--verde-escuro);
+  font-size: 1.05rem;
+}
+
+/* dois por linha */
+.numeros__lista {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* cada número é um cartão que liga ao ser tocado */
+.numero {
+  --cor: var(--verde);
+  display: grid;
+  gap: 1px;
+  padding: 12px 14px;
+  border-left: 5px solid var(--cor);
+  border-radius: 16px;
+  background: var(--cartao);
+  box-shadow: var(--sombra);
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.numero--samu { --cor: var(--emergencia); }
+.numero--bombeiros { --cor: var(--upa); }
+.numero--cvv { --cor: var(--ubs); }
+.numero--disque { --cor: var(--casa); }
+
+.numero b {
+  color: var(--cor);
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.numero span {
+  font-weight: 700;
+}
+
+.numero small {
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+}
+
+/* entram depois da Annie, um depois do outro, e afundam ao toque */
+.numeros h2 {
+  animation: entrar 0.45s 1.3s ease both;
+}
+
+.numero {
+  animation: entrar 0.45s 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: scale 0.35s cubic-bezier(0.34, 1.8, 0.64, 1);
+}
+.numero:nth-child(2) { animation-delay: 1.5s; }
+.numero:nth-child(3) { animation-delay: 1.6s; }
+.numero:nth-child(4) { animation-delay: 1.7s; }
+
+.numero:active {
+  scale: 0.95;
+  transition-duration: 0.08s;
+}
