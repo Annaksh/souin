@@ -2235,6 +2235,19 @@ function lugarPelaFicha() {
 
 ---
 
+## 16/12/2026 — README mudado pelo site do GitHub (**feito por mim, sozinho(a)**)
+
+### O que mudei
+- No site do GitHub, mudei o título do `README.md` e melhorei a formatação (2 commits: "Change project title to 'SOUIN?'" e "Fix README header and improve formatting").
+
+### O que aconteceu depois (e o que aprendi)
+- Quando o computador tentou enviar o commit seguinte, o GitHub **recusou** ("git pull before pushing again"). Motivo: o GitHub tinha os meus 2 commits novos, que o computador ainda não tinha.
+- A solução foi `git pull --rebase`: **puxa** o que está no GitHub e coloca o commit do computador **por cima**. Depois disso, o `git push` funcionou.
+- É como duas pessoas escrevendo no mesmo caderno: antes de escrever a página nova, eu leio o que a outra escreveu.
+- Dica: quando eu mudar algo direto no site do GitHub, é bom avisar, para o computador puxar antes.
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
