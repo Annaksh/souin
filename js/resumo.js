@@ -225,15 +225,46 @@ function itensDoResumo() {
   });
 }
 
-// O lugar indicado vem da tela de resultado; a unidade, da lista do mapa.
+// ---------- 2c. o melhor lugar, pela própria ficha ----------
+// Não depende da conversa com a Annie: olha as queixas que a pessoa marcou.
+// É uma regra simples e cuidadosa (não é diagnóstico).
+
+var TITULOS = {
+  casa: "Cuide-se em casa",
+  ubs: "Procure a UBS",
+  upa: "Vá à UPA 24h",
+  emergencia: "Ligue 192 ou vá à emergência"
+};
 var TIPO_NO_MAPA = { ubs: "ubs", upa: "upa", emergencia: "hospital" };
 
-function lerLugar() {
-  var cartao = document.querySelector("#resultado .resultado");
-  var nivel = ["casa", "ubs", "upa", "emergencia"].find(function (n) {
-    return cartao.classList.contains("resultado--" + n);
-  });
-  var lugar = { nivel: nivel, titulo: document.querySelector("#titulo-resultado").textContent.trim(), unidade: "" };
+// Decide o nível e o porquê, do mais grave para o mais leve.
+function escolherNivel() {
+  var queixas = valoresMarcados("queixa");
+  var temOutra = escrito("queixa-outra") !== "";
+  var forca = valoresMarcados("queixa-forca")[0] || "";
+  var evolucao = valoresMarcados("queixa-evolucao")[0] || "";
+  var idade = parseInt(escrito("idade"), 10); // NaN se estiver vazio
+
+  var alertas = queixas.filter(function (q) { return ALERTAS.indexOf(q) !== -1; });
+  if (alertas.length > 0) {
+    return ["emergencia", "Você marcou " + emLista(alertas).toLowerCase() + ", que pode ser emergência."];
+  }
+  if (forca === "Forte") return ["upa", "Você marcou que o que sente está forte."];
+  if (queixas.indexOf("Machucado ou corte") !== -1) return ["upa", "Machucado ou corte precisa ser visto logo."];
+  if (queixas.length === 0 && !temOutra) {
+    return ["ubs", "Sem queixa marcada: a UBS cuida das consultas e do acompanhamento."];
+  }
+  var idadeComum = isNaN(idade) || (idade >= 2 && idade < 60);
+  if (forca === "Leve" && evolucao !== "Piorando" && idadeComum) {
+    return ["casa", "Queixa leve e sem sinais de alerta. Se piorar, procure a UBS."];
+  }
+  return ["ubs", "Queixa sem sinais de alerta: a UBS do bairro cuida disso."];
+}
+
+function lugarPelaFicha() {
+  var escolha = escolherNivel();
+  var nivel = escolha[0];
+  var lugar = { nivel: nivel, titulo: TITULOS[nivel], motivo: escolha[1], unidade: "" };
   var unidade = document.querySelector("#mapa .unidade--" + TIPO_NO_MAPA[nivel]);
   if (unidade) {
     lugar.unidade = semVazios([
@@ -248,7 +279,7 @@ function lerTudo() {
   var anamnese = escreverAnamnese();
   return {
     data: new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }),
-    lugar: lerLugar(),
+    lugar: lugarPelaFicha(),
     itens: itensDoResumo(),
     anamnese: anamnese,
     fichaVazia: anamnese === ""
@@ -275,6 +306,7 @@ async function montarResumo() {
   tela.querySelector(".resumo__cartao").style.setProperty("--cor", "var(" + CORES_CSS[dados.lugar.nivel] + ")");
   tela.querySelector(".resumo__lugar").textContent = dados.lugar.titulo;
   tela.querySelector(".resumo__unidade").textContent = dados.lugar.unidade;
+  tela.querySelector(".resumo__motivo").textContent = dados.lugar.motivo;
   tela.querySelector(".resumo__qr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
   tela.querySelector(".resumo__vazia").hidden = !lido.fichaVazia;
 

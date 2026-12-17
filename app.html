@@ -321,9 +321,6 @@
         </article>
         <div class="resultado__acoes">
           <a class="botao botao--largo" href="#inicio">Ver UBS perto de mim</a>
-          <a class="botao botao--claro botao--largo" href="#resumo"
-            >Gerar resumo para a unidade</a
-          >
           <a class="resultado__denovo" href="#inicio">Começar de novo</a>
         </div>
       </section>
@@ -502,7 +499,7 @@
           </div>
         </header>
 
-        <form class="ficha" action="#inicio">
+        <form class="ficha" action="#resumo">
           <!-- quanto já foi preenchido (o ficha.js atualiza) -->
           <div class="progresso ficha__progresso" style="--feito: 0%">
             <span class="progresso__barra" aria-hidden="true"
@@ -1374,20 +1371,21 @@
         aria-labelledby="titulo-resumo"
       >
         <header class="resumo__topo">
-          <a class="voltar-redondo" href="#resultado" aria-label="Voltar"
+          <a class="voltar-redondo" href="#ficha" aria-label="Voltar para a ficha"
             ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
               <path d="m15 6-6 6 6 6" /></svg
           ></a>
           <div>
             <h1 id="titulo-resumo">Resumo para a unidade</h1>
-            <p>Feito agora, no seu celular</p>
+            <p>Feito agora, com a sua ficha</p>
           </div>
         </header>
 
         <div class="cartao resumo__cartao">
-          <p class="resumo__rotulo">Lugar indicado agora</p>
+          <p class="resumo__rotulo">Melhor lugar para ir agora</p>
           <p class="resumo__lugar"></p>
           <p class="resumo__unidade"></p>
+          <p class="resumo__motivo"></p>
           <div class="resumo__qr" role="img" aria-label="QR Code que abre o PDF do resumo"></div>
           <p class="resumo__dica">
             Na recepção, mostre este código. Com a câmera do celular, eles
@@ -1407,6 +1405,7 @@
           <button class="botao botao--claro botao--largo" type="button" data-acao="baixar">
             Baixar PDF
           </button>
+          <a class="resumo__editar" href="#ficha">Editar minha ficha</a>
         </div>
 
         <section class="cartao resumo__itens" aria-labelledby="titulo-itens">

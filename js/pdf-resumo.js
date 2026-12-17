@@ -171,13 +171,20 @@ function criarPDF(dados, qr) {
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9);
-  doc.text("LUGAR INDICADO AGORA", x + 6, topo + 9);
+  doc.text("MELHOR LUGAR PARA IR AGORA", x + 6, topo + 9);
   doc.setFontSize(18);
   var tituloLugar = doc.splitTextToSize(paraPDF(dados.lugar.titulo), larguraCaixa - 12);
   doc.text(tituloLugar, x + 6, topo + 19);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
-  doc.text(doc.splitTextToSize(paraPDF(dados.lugar.unidade), larguraCaixa - 12), x + 6, topo + 19 + tituloLugar.length * 8);
+  var linhasUnidade = doc.splitTextToSize(paraPDF(dados.lugar.unidade), larguraCaixa - 12);
+  var yUnidade = topo + 19 + tituloLugar.length * 8;
+  doc.text(linhasUnidade, x + 6, yUnidade);
+  if (dados.lugar.motivo) {
+    // o porquê do lugar, em negrito, embaixo da unidade
+    doc.setFont("helvetica", "bold");
+    doc.text(doc.splitTextToSize(paraPDF(dados.lugar.motivo), larguraCaixa - 12), x + 6, yUnidade + linhasUnidade.length * 5 + 3);
+  }
 
   // o resumo da Annie e a anamnese
   var y = topo + tamanho + 16;

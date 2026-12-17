@@ -1343,6 +1343,20 @@ body:has(.tela:target) .splash {
   font-size: 0.95rem;
 }
 
+/* o porquê do lugar (vem da ficha) */
+.resumo__motivo {
+  margin-top: 4px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.resumo__editar {
+  justify-self: center;
+  padding: 6px;
+  color: var(--verde);
+  font-weight: 700;
+}
+
 /* o QR fica num quadrado branco, para a câmera ler bem */
 .resumo__qr {
   width: min(100%, 240px);

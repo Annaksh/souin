@@ -22,6 +22,7 @@ async function abrirResumo() {
   document.querySelector(".folha__lugar").classList.add("folha__lugar--" + dados.lugar.nivel);
   document.querySelector(".folha__titulo").textContent = dados.lugar.titulo;
   document.querySelector(".folha__unidade").textContent = dados.lugar.unidade;
+  document.querySelector(".folha__motivo").textContent = dados.lugar.motivo || "";
   document.querySelector(".folha__anamnese").textContent =
     dados.anamnese || "A pessoa não preencheu a ficha.";
   mostrarItens(document.querySelector(".folha__lista"), dados.itens);

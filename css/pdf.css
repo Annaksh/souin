@@ -71,8 +71,14 @@
   margin: 6px 0 2px;
 }
 
-.folha__unidade {
+.folha__unidade,
+.folha__motivo {
   margin: 0;
+}
+
+.folha__motivo {
+  margin-top: 8px;
+  font-weight: 700;
 }
 
 .folha__acoes {

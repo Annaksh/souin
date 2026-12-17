@@ -2130,6 +2130,111 @@ mostrarNome();
 
 ---
 
+## 16/12/2026 — "Salvar ficha" já abre o resumo, e o melhor lugar vem da ficha (decidido por mim)
+
+### Por que mudei
+Antes, o resumo (o PDF com QR Code) só saía **depois da conversa com a Annie**, pelo botão "Gerar resumo para a unidade" do resultado. E o "lugar indicado" vinha dessa conversa.
+**Decidi assim:**
+- A **ficha** e a **conversa com a Annie** são coisas **separadas**. Conversa com a Annie quem quiser.
+- Quando eu toco em **"Salvar ficha"** (mesmo sem ter preenchido tudo), o app **abre na hora** o resumo: o QR Code, o **melhor lugar para ir** e a ficha.
+- O melhor lugar é escolhido **pela própria ficha**, sem depender da conversa.
+
+### Onde mudou
+- `app.html`:
+  - o formulário da ficha agora vai para `#resumo` (antes ia para `#inicio`);
+  - no resultado da conversa, **saiu** o botão "Gerar resumo para a unidade";
+  - no resumo: a seta de voltar leva para a **ficha**, o rótulo virou **"Melhor lugar para ir agora"**, entrou o **porquê** do lugar e o link **"Editar minha ficha"**.
+- `js/resumo.js`: a função antiga `lerLugar` (que lia a tela do resultado da conversa) virou `escolherNivel` + `lugarPelaFicha`.
+- `pdf.html`, `js/pdf-pagina.js`, `css/pdf.css` e `js/pdf-resumo.js`: a página do QR e o PDF também mostram o **porquê**.
+- `index.html`: os textos do site agora contam que o resumo sai ao **salvar a ficha**.
+
+### A regra do melhor lugar (do mais grave para o mais leve)
+| Se a ficha tem... | Lugar | Porquê que aparece |
+|---|---|---|
+| Dor no peito ou falta de ar | **Ligue 192 ou vá à emergência** | "Você marcou dor no peito, que pode ser emergência." |
+| Intensidade **forte** | **Vá à UPA 24h** | "Você marcou que o que sente está forte." |
+| Machucado ou corte | **Vá à UPA 24h** | "Machucado ou corte precisa ser visto logo." |
+| Nenhuma queixa | **Procure a UBS** | "Sem queixa marcada: a UBS cuida das consultas e do acompanhamento." |
+| Queixa **leve**, **sem piorar**, pessoa de **2 a 59 anos** (ou sem idade) | **Cuide-se em casa** | "Queixa leve e sem sinais de alerta. Se piorar, procure a UBS." |
+| Qualquer outro caso | **Procure a UBS** | "Queixa sem sinais de alerta: a UBS do bairro cuida disso." |
+
+- Crianças pequenas (menos de 2 anos) e pessoas de 60 anos ou mais **nunca** recebem "em casa": vão para a UBS, por cuidado.
+- **Não é diagnóstico.** É uma regra simples e cuidadosa, para orientar. Antes de apresentar, vale mostrar a regra para alguém da saúde.
+
+### Como funciona (JavaScript) — `escolherNivel()`
+```js
+function escolherNivel() {
+  var queixas = valoresMarcados("queixa");
+  var temOutra = escrito("queixa-outra") !== "";
+  var forca = valoresMarcados("queixa-forca")[0] || "";
+  var evolucao = valoresMarcados("queixa-evolucao")[0] || "";
+  var idade = parseInt(escrito("idade"), 10);
+
+  var alertas = queixas.filter(function (q) { return ALERTAS.indexOf(q) !== -1; });
+  if (alertas.length > 0) {
+    return ["emergencia", "Você marcou " + emLista(alertas).toLowerCase() + ", que pode ser emergência."];
+  }
+  if (forca === "Forte") return ["upa", "Você marcou que o que sente está forte."];
+  if (queixas.indexOf("Machucado ou corte") !== -1) return ["upa", "Machucado ou corte precisa ser visto logo."];
+  if (queixas.length === 0 && !temOutra) {
+    return ["ubs", "Sem queixa marcada: a UBS cuida das consultas e do acompanhamento."];
+  }
+  var idadeComum = isNaN(idade) || (idade >= 2 && idade < 60);
+  if (forca === "Leve" && evolucao !== "Piorando" && idadeComum) {
+    return ["casa", "Queixa leve e sem sinais de alerta. Se piorar, procure a UBS."];
+  }
+  return ["ubs", "Queixa sem sinais de alerta: a UBS do bairro cuida disso."];
+}
+```
+Linha por linha:
+- `valoresMarcados("queixa")`: a lista das queixas marcadas, por exemplo `["Febre", "Tosse"]` (a mesma função do Resumo da Annie).
+- `escrito("queixa-outra") !== ""`: "a pessoa escreveu **alguma coisa** em 'Outra queixa'?". Dá **verdadeiro** ou **falso**.
+- `valoresMarcados("queixa-forca")[0] || ""`: a intensidade marcada (Leve, Moderada ou Forte). Como só dá para marcar uma, pego a **primeira** (`[0]`). Se não marcou nada, fica `""` (vazio).
+- `parseInt(escrito("idade"), 10)`: transforma o texto da idade em **número** ("68" vira 68). O `10` quer dizer "número do jeito normal, com os dígitos de 0 a 9". Se o campo estiver vazio, o resultado é `NaN` ("não é um número").
+- `queixas.filter(...)`: a **peneira** que fica só com as queixas de alerta (as da lista `ALERTAS`).
+- `if (alertas.length > 0)`: o `.length` é **quantos itens** a lista tem. Se tem pelo menos um alerta...
+- `return ["emergencia", "..."]`: devolve uma **dupla**: o nível e o porquê. O `return` **encerra** a função na hora: as regras de baixo nem são olhadas. Por isso a ordem é **do mais grave para o mais leve**. É como uma **triagem de verdade**: primeiro se olha o que pode ser grave.
+- `emLista(alertas).toLowerCase()`: "Dor no peito e Falta de ar" vira "dor no peito e falta de ar", para caber no meio da frase.
+- `forca === "Forte"`: o `===` compara se é **exatamente igual**.
+- `queixas.indexOf("Machucado ou corte") !== -1`: "achou 'Machucado ou corte' na lista?" (o `indexOf` devolve -1 quando **não** acha).
+- `queixas.length === 0 && !temOutra`: "**nenhuma** queixa marcada **e** (`&&`) **não** (`!`) escreveu outra".
+- `isNaN(idade)`: "a idade **não** é um número?" (ou seja, a pessoa não escreveu a idade).
+- `idade >= 2 && idade < 60`: de 2 até 59 anos.
+- `var idadeComum = isNaN(idade) || (...)`: a idade é "comum" se **não foi informada** **ou** (`||`) está entre 2 e 59.
+- `forca === "Leve" && evolucao !== "Piorando" && idadeComum`: as **três** coisas precisam ser verdade ao mesmo tempo para ficar **em casa**.
+- A última linha é o "**senão**" de tudo: se nenhuma regra de cima serviu, vai para a UBS.
+
+### Como funciona (JavaScript) — `lugarPelaFicha()`
+```js
+function lugarPelaFicha() {
+  var escolha = escolherNivel();
+  var nivel = escolha[0];
+  var lugar = { nivel: nivel, titulo: TITULOS[nivel], motivo: escolha[1], unidade: "" };
+  var unidade = document.querySelector("#mapa .unidade--" + TIPO_NO_MAPA[nivel]);
+  if (unidade) { ... }
+  return lugar;
+}
+```
+- `escolha[0]` é o nível (por exemplo, `"upa"`) e `escolha[1]` é o porquê.
+- `TITULOS[nivel]`: procura o título na "tabela" `TITULOS`. Com `"upa"`, vem "Vá à UPA 24h". É como procurar uma palavra no **dicionário**.
+- `TIPO_NO_MAPA[nivel]`: diz qual tipo de unidade procurar no mapa (a emergência usa o hospital). Para "casa" não existe tipo, então não aparece unidade nenhuma.
+- O resto pega o nome e a distância da unidade na lista do mapa, como já era antes.
+
+### Testes (8 casos, todos certos)
+- Dor no peito → emergência; tosse forte → UPA; machucado → UPA; nada marcado → UBS; tosse leve aos 30 anos → em casa; tosse leve aos 70 anos → UBS; febre leve piorando → UBS; febre moderada → UBS.
+- Tocar em "Salvar ficha" levou direto ao resumo, com o aviso "Ficha salva neste celular ✓".
+- A página do QR e o PDF mostraram "Melhor lugar para ir agora" e o porquê. O PDF continua com 1 página.
+- "Editar minha ficha" voltou para a ficha, com tudo ainda preenchido.
+- O resultado da conversa não tem mais o botão do resumo.
+- Nenhum erro de JavaScript.
+
+### O que aprendi
+- A **ordem dos `if`** importa: com `return`, a primeira regra que serve é a que vale. Por isso o mais grave vem primeiro.
+- `parseInt` transforma texto em número; `isNaN` pergunta se **não** é número.
+- Separar as partes do app (ficha × conversa) deixa cada uma mais simples.
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -2189,6 +2294,7 @@ mostrarNome();
 - [ ] 20/12: publicar para todos (Vercel ou HostGator) e deixar o repositório do GitHub **público** (já criado, privado, em 16/12)
 - [x] Tirar o endereço público `souin.vercel.app` — feito em 16/12
 - [x] Abrir o site para todos: **https://souin.vercel.app** — feito em 16/12
+- [ ] Mostrar a regra do "melhor lugar" (ficha) para alguém da saúde revisar
 - [ ] Pensar se o "Apagar ficha" também deve apagar o nome guardado (hoje o nome fica numa gaveta separada)
 - [ ] **Testar o QR Code com outro celular de verdade** (no teste do computador já funcionou) (ele só abre o PDF em outro aparelho quando o site estiver na internet)
 - [ ] 20/12: escrever a descrição da entrega (problema, como ajuda, relevância, tecnologias)
