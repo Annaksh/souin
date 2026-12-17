@@ -2550,6 +2550,79 @@ O mapa tinha 4 unidades. Agora tem **8** (todas **fictícias**), com o pino no d
 
 ---
 
+## 16/12/2026 — A unidade do resumo é sorteada (decidido por mim)
+
+### Por que mudei
+Toda ficha dava a **mesma** unidade (por exemplo, sempre a "UBS Jardim das Flores"). Mas o Souin trabalha com **pessoas fictícias** e **lugares fictícios**, sem localização de verdade, então não dá para saber o que é mais perto de cada pessoa.
+**Decidi:** a unidade é **sorteada** entre as do tipo certo.
+
+### Como ficou
+- O **tipo** de lugar continua vindo da ficha (UBS, UPA ou hospital, pela regra do "melhor lugar").
+- A **unidade** é sorteada entre as unidades daquele tipo no mapa. Por exemplo, para UBS: Jardim das Flores, Vila Nova, Parque das Árvores ou Bela Vista.
+- O sorteio vale a **visita inteira**: se a pessoa tocar em "Editar minha ficha" e salvar de novo, a unidade (e o QR Code) **não muda** à toa. Uma pessoa nova ganha um sorteio novo.
+- **Cuidado que tive:** o **Hospital Infantil** só entra no sorteio para quem tem **menos de 14 anos**. Um adulto com dor no peito não pode ser mandado para um hospital de crianças. Para isso, o cartão dele no `app.html` ganhou `data-publico="crianca"`.
+- A ordem da lista do mapa **não importa mais** para o resumo (antes ele pegava a primeira da lista).
+
+### Onde mudou
+- `js/resumo.js`: as funções novas `eCrianca()` e `sortearUnidade()`, usadas pela `lugarPelaFicha()`.
+- `app.html`: o `data-publico="crianca"` no Hospital Infantil.
+
+### Como funciona (JavaScript)
+```js
+var sorteadas = {};
+```
+- Uma "caixinha" vazia que guarda **o que já foi sorteado** nesta visita, por tipo. Fica só na memória da página (o "quadro branco"): quando a página fecha, ela some.
+
+```js
+function eCrianca() {
+  var idade = parseInt(escrito("idade"), 10);
+  return !isNaN(idade) && idade < 14;
+}
+```
+- Lê a idade como número. É criança se a idade **foi escrita** (`!isNaN`) **e** (`&&`) é **menor que 14**. Sem idade, conta como adulto (o mais seguro: o Hospital Municipal atende todo mundo).
+
+```js
+function sortearUnidade(tipo) {
+  var chave = tipo + (eCrianca() ? "-crianca" : "");
+  if (!sorteadas[chave]) {
+    var opcoes = Array.from(document.querySelectorAll("#mapa .unidade--" + tipo));
+    if (!eCrianca()) {
+      opcoes = opcoes.filter(function (opcao) {
+        return opcao.dataset.publico !== "crianca";
+      });
+    }
+    if (opcoes.length === 0) return null;
+    sorteadas[chave] = opcoes[Math.floor(Math.random() * opcoes.length)];
+  }
+  return sorteadas[chave];
+}
+```
+- `var chave = tipo + (...)`: o nome da gaveta na caixinha, por exemplo `"ubs"` ou `"hospital-crianca"`. Criança e adulto têm sorteios **separados** (se a pessoa mudar a idade, sorteia de novo).
+- `if (!sorteadas[chave])`: "**ainda não** sorteei este tipo?". Só sorteia na primeira vez; depois devolve o mesmo.
+- `Array.from(document.querySelectorAll(...))`: pega **todas** as unidades desse tipo no mapa e transforma numa lista de verdade (para poder usar o `filter`).
+- `opcoes.filter(...)`: para adultos, a **peneira** tira as unidades com `data-publico="crianca"`.
+- **O sorteio**, por partes:
+  - `Math.random()`: um número "da sorte" entre **0** e **0,999...** (nunca chega a 1);
+  - `* opcoes.length`: multiplica pela quantidade de opções. Com 4 UBS, dá um número entre 0 e 3,999...;
+  - `Math.floor(...)`: **arredonda para baixo**: vira 0, 1, 2 ou 3, que são as posições da lista;
+  - `opcoes[...]`: pega a unidade daquela posição.
+  - É como **tirar um papelzinho de dentro de um chapéu**.
+
+### Testes
+- 400 sorteios para cada tipo: as 4 UBS saíram cerca de **100 vezes cada**; as 2 UPAs, cerca de **200 vezes cada**. Sorteio **justo**.
+- Adulto (ou sem idade) com dor no peito: **sempre** Hospital Municipal (400 de 400).
+- Criança de 8 anos: Hospital Infantil ou Hospital Municipal.
+- Editar a ficha e salvar de novo: a **mesma** unidade e o **mesmo** QR Code.
+- "Em casa": nenhuma unidade. Nenhum erro.
+- No primeiro teste, com só 12 pessoas, a UBS Jardim das Flores não saiu nenhuma vez. Era **azar** do sorteio (acontece em cerca de 3 de cada 100 vezes): com 400 sorteios, ela saiu 97 vezes.
+
+### O que aprendi
+- `Math.floor(Math.random() * quantidade)` sorteia uma posição de uma lista.
+- Com poucos sorteios, a sorte engana; para saber se é justo, é preciso **muitos** sorteios.
+- Sorteio também precisa de **regras de cuidado** (criança × adulto).
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):

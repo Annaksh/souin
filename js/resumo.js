@@ -261,11 +261,39 @@ function escolherNivel() {
   return ["ubs", "Queixa sem sinais de alerta: a UBS do bairro cuida disso."];
 }
 
+// As unidades são fictícias (sem localização de verdade), então a unidade
+// é SORTEADA entre as do tipo certo. O sorteio vale a visita inteira:
+// editar a ficha não troca a unidade; uma pessoa nova ganha outro sorteio.
+var sorteadas = {}; // tipo -> unidade sorteada nesta visita
+
+// Quem tem menos de 14 anos é criança (pode ir ao Hospital Infantil).
+function eCrianca() {
+  var idade = parseInt(escrito("idade"), 10);
+  return !isNaN(idade) && idade < 14;
+}
+
+function sortearUnidade(tipo) {
+  var chave = tipo + (eCrianca() ? "-crianca" : "");
+  if (!sorteadas[chave]) {
+    var opcoes = Array.from(document.querySelectorAll("#mapa .unidade--" + tipo));
+    // unidade só para crianças (data-publico="crianca") não entra para adultos
+    if (!eCrianca()) {
+      opcoes = opcoes.filter(function (opcao) {
+        return opcao.dataset.publico !== "crianca";
+      });
+    }
+    if (opcoes.length === 0) return null;
+    sorteadas[chave] = opcoes[Math.floor(Math.random() * opcoes.length)];
+  }
+  return sorteadas[chave];
+}
+
 function lugarPelaFicha() {
   var escolha = escolherNivel();
   var nivel = escolha[0];
   var lugar = { nivel: nivel, titulo: TITULOS[nivel], motivo: escolha[1], unidade: "" };
-  var unidade = document.querySelector("#mapa .unidade--" + TIPO_NO_MAPA[nivel]);
+  var tipo = TIPO_NO_MAPA[nivel];
+  var unidade = tipo ? sortearUnidade(tipo) : null; // em casa: nenhuma unidade
   if (unidade) {
     lugar.unidade = semVazios([
       unidade.querySelector("b").textContent.trim(),
