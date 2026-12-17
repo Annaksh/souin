@@ -2608,7 +2608,20 @@ function sortearUnidade(tipo) {
   - `opcoes[...]`: pega a unidade daquela posição.
   - É como **tirar um papelzinho de dentro de um chapéu**.
 
+```js
+ficha.addEventListener("reset", function () {
+  sorteadas = {};
+});
+```
+- **O erro que quase passou:** a "caixinha" `sorteadas` só ficava vazia quando a página **recarregava**. Mas uma pessoa nova também pode começar **sem recarregar**: quando alguém toca em "Apagar ficha", ou volta pelo botão "voltar" do navegador. Nesses casos, a pessoa nova ia herdar a unidade sorteada para a pessoa de antes.
+- `ficha`: o formulário da ficha (ele foi criado no `ficha.js`, que roda antes do `resumo.js`, por isso dá para usar aqui).
+- `.addEventListener("reset", ...)`: "fique de olho: quando a ficha for **zerada**, faça isto". Toda vez que a ficha é limpa, a função `limparFicha()` do `ficha.js` chama `ficha.reset()`, e esse `reset()` dispara o aviso `"reset"`.
+- `sorteadas = {};`: troca a caixinha cheia por uma **caixinha vazia nova**. No próximo resumo, o sorteio acontece de novo.
+- O caminho: "Apagar ficha" → `limparFicha()` → `ficha.reset()` → aviso `"reset"` → caixinha esvaziada → sorteio novo.
+- Comparação: é como **devolver os papelzinhos ao chapéu** quando entra outra pessoa na fila.
+
 ### Testes
+- Ficha zerada: o sorteio recomeça (testado com um mapa de mentira: adulto só recebeu o hospital de adultos; criança recebeu os dois hospitais; sem zerar, a mesma UBS 50 de 50 vezes).
 - 400 sorteios para cada tipo: as 4 UBS saíram cerca de **100 vezes cada**; as 2 UPAs, cerca de **200 vezes cada**. Sorteio **justo**.
 - Adulto (ou sem idade) com dor no peito: **sempre** Hospital Municipal (400 de 400).
 - Criança de 8 anos: Hospital Infantil ou Hospital Municipal.
@@ -2620,6 +2633,8 @@ function sortearUnidade(tipo) {
 - `Math.floor(Math.random() * quantidade)` sorteia uma posição de uma lista.
 - Com poucos sorteios, a sorte engana; para saber se é justo, é preciso **muitos** sorteios.
 - Sorteio também precisa de **regras de cuidado** (criança × adulto).
+- Tudo o que é "da pessoa" precisa ser **zerado junto** quando chega outra pessoa: não só a ficha e o nome, mas também o sorteio.
+- `form.reset()` dispara um aviso `"reset"` que outros arquivos podem escutar.
 
 ---
 

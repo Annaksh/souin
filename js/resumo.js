@@ -266,6 +266,11 @@ function escolherNivel() {
 // editar a ficha não troca a unidade; uma pessoa nova ganha outro sorteio.
 var sorteadas = {}; // tipo -> unidade sorteada nesta visita
 
+// Ficha limpa (ao entrar, "voltar" ou "Apagar ficha") = pessoa nova = novo sorteio.
+ficha.addEventListener("reset", function () {
+  sorteadas = {};
+});
+
 // Quem tem menos de 14 anos é criança (pode ir ao Hospital Infantil).
 function eCrianca() {
   var idade = parseInt(escrito("idade"), 10);
