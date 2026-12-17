@@ -1,0 +1,26 @@
+/* Página de apresentação: o que vale para a página toda.
+   Os arquivos são carregados nesta ordem no index.html:
+   geral, topo, destaque, secoes, rodape. */
+
+.site {
+  --lateral: max(6%, calc((100% - 1120px) / 2));
+}
+
+/* ---------- animações usadas em várias partes ---------- */
+
+@keyframes pulo {
+  40% { transform: translateY(-8px); }
+  70% { transform: translateY(1px); }
+}
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@keyframes flutuar {
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes respirar {
+  50% { transform: scale(1.04) rotate(-2deg); }
+}

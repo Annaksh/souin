@@ -1,0 +1,334 @@
+/* Página de apresentação: as seções (O Souin, Como funciona, A Annie, Resumo e Mapa) */
+
+.secao {
+  padding: 88px var(--lateral);
+}
+
+.secao h2 {
+  margin: 14px 0 18px;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.secao p {
+  color: var(--texto-suave);
+  font-size: 1.1rem;
+}
+
+.secao p + p {
+  margin-top: 14px;
+}
+
+/* cartão com o nome Souin */
+.nome-souin {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 44px 32px;
+  border-radius: 32px;
+  background: var(--salvia);
+  text-align: center;
+}
+
+.nome-souin__palavra {
+  color: var(--verde-escuro) !important;
+  font-size: clamp(3.5rem, 7vw, 5.5rem) !important;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.nome-souin__palavra span {
+  color: var(--verde-medio);
+}
+
+.nome-souin__lugares {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  list-style: none;
+}
+
+.nome-souin__lugares li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--creme);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.nome-souin__lugares li::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cor);
+}
+
+.secao--verde {
+  border-radius: 48px;
+  margin: 0 2%;
+  background: var(--verde-escuro);
+  color: var(--creme);
+}
+
+.secao--verde p {
+  color: var(--salvia);
+}
+
+.secao--bege {
+  background: var(--bege);
+}
+
+.secao--bege .etiqueta {
+  background: var(--creme);
+}
+
+.etiqueta--clara {
+  background: var(--verde);
+  color: var(--creme);
+}
+
+.nota {
+  margin-top: 14px;
+  padding-left: 14px;
+  border-left: 3px solid var(--verde-claro);
+  font-size: 0.98rem !important;
+}
+
+/* passos */
+.passos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 26px;
+  list-style: none;
+}
+
+.passo {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 28px;
+  border-radius: var(--raio);
+  background: var(--cartao);
+  box-shadow: var(--sombra);
+}
+
+.passo__numero {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--salvia);
+  color: var(--verde-escuro);
+  font-weight: 700;
+}
+
+.passo h3 {
+  font-size: 1.25rem;
+}
+
+.passo p {
+  font-size: 1rem;
+}
+
+/* a Annie */
+.annie-intro {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.lista-check {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+  list-style: none;
+}
+
+.lista-check li {
+  display: flex;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.lista-check li::before {
+  content: "✓";
+  color: var(--verde-claro);
+  font-weight: 700;
+}
+
+.expressoes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  list-style: none;
+}
+
+.expressoes li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 22px 12px 18px;
+  border-radius: var(--raio);
+  background: var(--verde);
+  text-align: center;
+}
+
+.expressoes svg {
+  width: 120px;
+  height: 132px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--salvia);
+}
+
+.expressoes span {
+  color: var(--salvia);
+  font-size: 0.9rem;
+}
+
+/* duas colunas (resumo e mapa) */
+.duas-colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 56px;
+}
+
+.duas-colunas--invertida > :first-child {
+  order: 2;
+}
+
+.folha {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 420px);
+  justify-self: center;
+  padding: 26px;
+  border-radius: var(--raio);
+  background: var(--cartao);
+  box-shadow: 0 24px 48px rgb(49 76 59 / 16%);
+  transform: rotate(1.5deg);
+}
+
+.folha header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--bege);
+}
+
+.folha header span {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+.folha dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  font-size: 0.95rem;
+}
+
+.folha dt {
+  color: var(--texto-suave);
+}
+
+.folha dd {
+  font-weight: 500;
+}
+
+.folha footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 2px solid var(--bege);
+}
+
+.folha__resultado {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--ubs);
+  color: var(--creme);
+  font-weight: 700;
+}
+
+.folha__nota {
+  font-size: 0.8rem !important;
+}
+
+.mapa {
+  width: 100%;
+  border-radius: 22px;
+  box-shadow: var(--sombra);
+}
+
+/* ---------- seções em telas menores ---------- */
+
+/* tablet e notebook pequeno: as colunas viram uma só */
+@media (max-width: 1000px) {
+  .annie-intro,
+  .duas-colunas {
+    grid-template-columns: 1fr;
+  }
+
+  .duas-colunas--invertida > :first-child {
+    order: 0;
+  }
+
+  .passos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- animações das seções ---------- */
+
+/* cartões sobem um pouco quando o mouse passa */
+.passo,
+.expressoes li,
+.nome-souin__lugares li,
+.folha {
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.passo:hover,
+.expressoes li:hover,
+.folha:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgb(49 76 59 / 18%);
+}
+.nome-souin__lugares li:hover {
+  transform: scale(1.08);
+}
+.expressoes li:hover svg {
+  animation: pulo 0.6s ease;
+}
+
+/* as animações de dentro do mapa ficam no base.css (o app usa também) */
+
+/* as partes da página aparecem quando você rola até elas
+   (só nos navegadores que sabem fazer isso; nos outros fica parado) */
+@supports (animation-timeline: view()) {
+  .secao h2,
+  .secao .etiqueta,
+  .passo,
+  .expressoes li,
+  .nome-souin,
+  .folha,
+  .mapa {
+    animation: subir linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}

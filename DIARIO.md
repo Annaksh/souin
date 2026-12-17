@@ -4499,6 +4499,55 @@ abrirGrupo(grupos[0], true);
 - Os celulares da página de apresentação são **menores** que um celular de verdade. Testar só em 320px não bastava.
 - `position: sticky` é o jeito de fazer um topo que gruda sem tirar ele do lugar.
 
+## 17/12/2026 — CSS do site separado e organizado (pedido meu)
+
+### Onde mudou
+- **Saiu:** `css/site.css` (um arquivo só, com 879 linhas)
+- **Entrou:** a pasta `css/site/`, com um arquivo para cada parte da página de apresentação
+- `index.html` (os links do CSS, no `<head>`)
+- `docs/especificacao-app-annie.md` e `docs/site-e-app-separados-plano.md` (o nome novo dos arquivos)
+
+### O problema
+- O `css/site.css` tinha **tudo junto**: topo, destaque, carrossel, seções e rodapé.
+- Pior: as regras de **tablet e celular** e as **animações** ficavam todas **no fim do arquivo**, longe da parte a que pertenciam. Para mexer no topo, por exemplo, era preciso olhar em quatro lugares diferentes.
+
+### O que mudou
+Agora cada parte tem o seu arquivo, e **cada arquivo traz junto** as regras de tablet e celular e as animações daquela parte:
+
+| Arquivo | O que tem |
+|---|---|
+| `css/site/geral.css` | a largura das margens da página (`--lateral`) e as animações usadas em várias partes (pulo, subir, flutuar, respirar) |
+| `css/site/topo.css` | logo (e a animação dela caindo), links, botão do 192, "Abrir o app", os três pontinhos e as versões de tablet e celular do topo |
+| `css/site/destaque.css` | o começo da página, o QR Code, o carrossel de celulares e as animações deles |
+| `css/site/secoes.css` | O Souin, Como funciona, A Annie, Resumo e Mapa, com as versões de tablet e as animações ao rolar |
+| `css/site/rodape.css` | o rodapé |
+
+No `index.html`, o link único virou cinco:
+
+```html
+<link rel="stylesheet" href="css/site/geral.css" />
+<link rel="stylesheet" href="css/site/topo.css" />
+<link rel="stylesheet" href="css/site/destaque.css" />
+<link rel="stylesheet" href="css/site/secoes.css" />
+<link rel="stylesheet" href="css/site/rodape.css" />
+```
+- **A ordem importa.** Quando duas regras mexem na mesma coisa, ganha a que vem **depois**. Por isso o `geral` vem primeiro (é a base) e os outros vêm na ordem em que aparecem na página.
+- O `css/base.css` continua separado, porque é **dividido com o app** (cores, fonte, botões).
+
+### Como fiz sem quebrar nada
+- Para não errar copiando à mão, usei um programinha que **cortou o arquivo antigo** nas linhas certas e montou os arquivos novos. Antes de cortar, ele conferia se cada corte começava no comentário certo.
+- Contei as regras: antes eram 154 aberturas de chave `{` e depois 157. As 3 a mais são as regras de tablet e celular que antes estavam juntas e agora estão divididas entre o topo, o destaque e as seções.
+- **Antes de mudar**, "fotografei" o estilo final de **cada elemento** da página (669 elementos) em **10 larguras** (de 1400px até 360px), com e sem animação. **Depois de mudar**, fotografei de novo e comparei.
+
+### Um susto no caminho
+- A primeira comparação disse que **todos** os elementos estavam diferentes. Mas não era verdade: o navegador só tinha listado as variáveis (`--verde`, `--lateral`...) **em outra ordem**. Comparando sem ligar para a ordem, sobraram uns 20 elementos com diferença de **centésimos de pixel**.
+- Para saber se isso era de verdade, fotografei **a versão antiga duas vezes**: ela também dava diferença com ela mesma. Ou seja, é só a **fonte da internet** carregando num momento um pouco diferente.
+- No fim: **nenhuma diferença maior que meio pixel** entre a versão antiga e a nova, em nenhuma largura, e as animações ficaram iguais.
+
+### O que aprendi
+- Separar o CSS **por parte da página** (e não por tipo de regra) facilita achar as coisas: tudo do topo fica no arquivo do topo.
+- Ao reorganizar código, o objetivo é **não mudar nada na tela**. Comparar antes e depois prova isso.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):

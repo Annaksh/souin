@@ -30,7 +30,7 @@
 - [ ] Teste (com servidor): o Edge diz que o app **pode ser instalado** (nenhum erro de instalação); o `sw.js` fica ativo; depois de mudar um arquivo, a página nova aparece.
 - [ ] Criar os ícones a partir do `img/icone.svg`, o manifest e o `sw.js`; ligar nas duas páginas (`<link rel="manifest">`, `apple-touch-icon`, registro do `sw.js`).
 
-### Tarefa 3: "Instalar o Souin" (`index.html`, `js/site.js`, `css/site.css`)
+### Tarefa 3: "Instalar o Souin" (`index.html`, `js/site.js`, `css/site/destaque.css`)
 - [ ] Teste: com o aviso de instalação do navegador (de mentira) → o botão aparece e chama a instalação; com iPhone (de mentira) → aparece o passo a passo; com o app já aberto como app instalado → nada aparece.
 - [ ] Fazer o botão e o passo a passo.
 

@@ -1,0 +1,8 @@
+/* Página de apresentação: o rodapé */
+
+.rodape {
+  padding: 36px var(--lateral) 48px;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  text-align: center;
+}

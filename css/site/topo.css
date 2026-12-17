@@ -1,0 +1,301 @@
+/* Página de apresentação: o topo (logo, links, botões e os três pontinhos) */
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 14px var(--lateral);
+  background: rgb(247 243 234 / 88%);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--bege);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  font-family: var(--fonte);
+  transition: transform 0.3s;
+}
+
+.marca:hover .logo {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.logo__ponto {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.marca:hover .logo__ponto {
+  animation: pulo 0.6s ease;
+}
+
+.marca__ponto {
+  color: var(--verde-claro);
+}
+
+.topo__links {
+  display: flex;
+  gap: 26px;
+  margin-left: auto;
+}
+
+.topo__links a {
+  position: relative;
+  padding: 4px 0;
+  color: var(--texto-suave);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+/* a linha embaixo do link: começa com largura zero e cresce do meio */
+.topo__links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--verde-escuro);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.topo__links a:hover,
+.topo__links a.ativo {
+  color: var(--verde-escuro);
+}
+
+.topo__links a:hover::after,
+.topo__links a.ativo::after {
+  transform: scaleX(1);
+}
+
+/* os dois botões do topo, lado a lado */
+.topo__acoes {
+  display: flex;
+  gap: 10px;
+}
+
+/* pílula de emergência: contorno vermelho, enche de vermelho no mouse */
+.botao--emergencia {
+  border-color: var(--emergencia);
+  background: transparent;
+  color: var(--emergencia);
+}
+
+.botao--emergencia svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.botao--emergencia:hover {
+  border-color: var(--emergencia);
+  background: var(--emergencia);
+  color: var(--creme);
+}
+
+.botao--emergencia:hover svg {
+  animation: tremer 0.5s ease;
+}
+
+@keyframes tremer {
+  20%, 60% { transform: rotate(-14deg); }
+  40%, 80% { transform: rotate(14deg); }
+}
+
+/* ao clicar num link, a página desce devagar
+   e para um pouco antes, para o topo não cobrir o título */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+/* o topo encolhe e ganha sombra nos primeiros 120px de rolagem
+   (só nos navegadores que sabem fazer isso; nos outros fica igual) */
+@supports (animation-timeline: scroll()) {
+  .topo {
+    animation: encolher linear both;
+    animation-timeline: scroll();
+    animation-range: 0 120px;
+  }
+}
+
+@keyframes encolher {
+  to {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    background: rgb(247 243 234 / 96%);
+    box-shadow: 0 8px 24px rgb(49 76 59 / 12%);
+  }
+}
+
+/* a logo do topo cai, balança e o nome aparece do lado */
+.logo {
+  transform-origin: 50% 100%;
+  animation:
+    cair-logo 0.6s 0.2s cubic-bezier(0.55, 0, 1, 0.45) both,
+    balancar 1s 0.8s ease-out;
+}
+.marca > span {
+  animation: subir 0.6s 1.5s ease both;
+}
+
+@keyframes cair-logo {
+  from { transform: translateY(-120px); }
+}
+
+@keyframes balancar {
+  0% { transform: scale(1.12, 0.88); }
+  20% { transform: rotate(-12deg); }
+  40% { transform: rotate(9deg); }
+  60% { transform: rotate(-5deg); }
+  80% { transform: rotate(2deg); }
+}
+
+/* ---------- topo em tela estreita: os links viram uma lista nos três pontinhos ---------- */
+
+.topo__mais {
+  display: none; /* tela larga: os links cabem, o botão nem aparece */
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--verde-escuro);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.topo__mais svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.topo__mais:hover,
+.topo__mais[aria-expanded="true"] {
+  background: var(--bege);
+}
+
+@media (max-width: 1150px) {
+  .topo__mais {
+    display: grid;
+  }
+
+  .topo__acoes {
+    margin-left: auto;
+  }
+
+  /* a lista fica escondida, pendurada embaixo do topo, no canto direito */
+  .topo__links {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: var(--lateral);
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 220px;
+    padding: 8px;
+    border-radius: 18px;
+    background: var(--cartao);
+    box-shadow: 0 14px 34px rgb(49 76 59 / 18%);
+  }
+
+  .topo--aberto .topo__links {
+    display: flex;
+    animation: lista-abre 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .topo__links a {
+    padding: 12px 16px;
+    border-radius: 12px;
+  }
+
+  /* na lista, o link marcado ganha um fundo em vez da linha embaixo */
+  .topo__links a::after {
+    display: none;
+  }
+
+  .topo__links a:hover,
+  .topo__links a.ativo {
+    background: var(--bege);
+  }
+}
+
+@keyframes lista-abre {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+}
+
+/* ---------- topo no celular ---------- */
+
+/* celular: o topo cabe na tela */
+@media (max-width: 600px) {
+  .topo {
+    gap: 10px;
+  }
+
+  .topo__acoes {
+    gap: 8px;
+  }
+
+  .topo__acoes .botao {
+    padding-inline: 14px;
+  }
+
+  /* o 192 vira só o ícone do telefone; o leitor de tela ainda lê o texto */
+  .topo__acoes .botao--emergencia span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* com os três pontinhos, tudo precisa caber numa linha só */
+  .topo__acoes .botao {
+    white-space: nowrap;
+  }
+
+  .topo__mais {
+    width: 38px;
+  }
+}
+
+/* celular bem estreito: o nome "Souin" do lado do logo some (o logo "SU." fica;
+   o leitor de tela ainda lê o nome) */
+@media (max-width: 420px) {
+  .topo {
+    gap: 6px;
+  }
+
+  .topo__acoes {
+    gap: 6px;
+  }
+
+  .marca > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
