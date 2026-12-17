@@ -35,7 +35,6 @@ function aoMudar(evento) {
   }
 
   contarPartes();
-  salvar(); // guarda a cada mudança: se fechar o app, nada se perde
 }
 
 // Conta as partes com alguma coisa marcada, escrita ou escolhida.
@@ -71,60 +70,32 @@ botaoMais.addEventListener("click", function () {
 ficha.addEventListener("change", aoMudar);
 ficha.addEventListener("input", aoMudar);
 
-// ---------- guardar no celular ----------
+// ---------- a ficha começa sempre em branco ----------
+// Nada fica guardado no aparelho: cada pessoa que entra encontra a ficha vazia.
+// (Os dados ficam só enquanto a pessoa usa o app, e vão para o resumo.)
 
-var CHAVE = "souin-ficha"; // o nome da "gaveta" no localStorage
-
-// Guarda tudo o que está marcado ou escrito, como uma lista de [nome, valor].
-function salvar() {
-  var respostas = Array.from(new FormData(ficha));
-  try {
-    localStorage.setItem(CHAVE, JSON.stringify(respostas));
-  } catch (erro) {
-    // celular sem espaço ou modo anônimo: segue sem guardar
-  }
+// Apaga a ficha que versões antigas do app guardavam no aparelho.
+try {
+  localStorage.removeItem("souin-ficha");
+} catch (erro) {
+  // navegador que não deixa usar o localStorage: não tinha nada guardado
 }
 
-// Ao abrir o app, coloca de volta o que estava guardado.
-function carregar() {
-  var respostas;
-  try {
-    respostas = JSON.parse(localStorage.getItem(CHAVE)) || [];
-  } catch (erro) {
-    respostas = [];
+// Deixa todos os campos vazios e só uma linha de remédio.
+function limparFicha() {
+  ficha.reset(); // volta todos os campos para vazio
+  while (listaRemedios.children.length > 1) {
+    listaRemedios.lastElementChild.remove(); // tira as linhas extras de remédio
   }
-
-  // primeiro cria as linhas de remédio que faltam
-  var quantosRemedios = respostas.filter(function (resposta) {
-    return resposta[0] === "remedio-nome";
-  }).length;
-  for (var i = 1; i < quantosRemedios; i++) adicionarRemedio();
-
-  // depois preenche cada resposta no seu lugar
-  var usados = {}; // quantos campos com o mesmo nome já foram preenchidos
-  respostas.forEach(function (resposta) {
-    var nome = resposta[0];
-    var valor = resposta[1];
-    var campos = ficha.querySelectorAll('[name="' + nome + '"]');
-    if (campos.length === 0) return;
-
-    if (campos[0].type === "checkbox" || campos[0].type === "radio") {
-      // opções: marca a que tem o mesmo valor
-      campos.forEach(function (campo) {
-        if (campo.value === valor) campo.checked = true;
-      });
-    } else {
-      // campos de escrever: o 1º valor vai no 1º campo, o 2º no 2º...
-      var posicao = usados[nome] || 0;
-      if (campos[posicao]) campos[posicao].value = valor;
-      usados[nome] = posicao + 1;
-    }
-  });
-
   contarPartes();
 }
 
-carregar();
+// "pageshow": a página apareceu na tela, inclusive pelo "voltar" do navegador,
+// que às vezes mostra a página do jeito que estava, com os dados de antes.
+window.addEventListener("pageshow", function (evento) {
+  if (evento.persisted) limparFicha(); // persisted = voltou pelo "voltar"
+});
+limparFicha();
 
 // ---------- recadinho, "Salvar ficha" e "Apagar ficha" ----------
 
@@ -141,19 +112,11 @@ function mostrarRecado(texto) {
 }
 
 ficha.addEventListener("submit", function () {
-  salvar();
-  mostrarRecado("Ficha salva neste celular ✓");
+  mostrarRecado("Resumo pronto ✓");
 });
 
 ficha.querySelector(".ficha__apagar").addEventListener("click", function () {
-  if (!confirm("Apagar toda a ficha deste celular?")) return;
-  try {
-    localStorage.removeItem(CHAVE);
-  } catch (erro) {}
-  ficha.reset(); // volta todos os campos para vazio
-  while (listaRemedios.children.length > 1) {
-    listaRemedios.lastElementChild.remove(); // tira as linhas extras de remédio
-  }
-  contarPartes();
+  if (!confirm("Apagar tudo o que foi preenchido?")) return;
+  limparFicha();
   mostrarRecado("Ficha apagada");
 });

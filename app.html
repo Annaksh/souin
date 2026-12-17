@@ -479,7 +479,7 @@
         </div>
       </section>
 
-      <!-- 5. Ficha de saúde (fica salva só no celular) -->
+      <!-- 5. Ficha de saúde (começa em branco; nada fica guardado) -->
       <section
         class="tela tela--ficha"
         id="ficha"
@@ -499,7 +499,7 @@
           </div>
         </header>
 
-        <form class="ficha" action="#resumo">
+        <form class="ficha" action="#resumo" autocomplete="off">
           <!-- quanto já foi preenchido (o ficha.js atualiza) -->
           <div class="progresso ficha__progresso" style="--feito: 0%">
             <span class="progresso__barra" aria-hidden="true"
@@ -1186,7 +1186,7 @@
 
           <button class="botao botao--largo" type="submit">Salvar ficha</button>
           <p class="ficha__nota">
-            Fica salva só no seu celular.
+            Nada fica guardado: quem entrar depois encontra a ficha em branco.
             <button class="ficha__apagar" type="button">Apagar ficha</button>
           </p>
         </form>

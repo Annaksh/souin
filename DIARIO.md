@@ -2312,6 +2312,77 @@ limparNome();
 
 ---
 
+## 16/12/2026 — A ficha também começa em branco para cada pessoa (decidido por mim)
+
+### O problema
+A ficha ficava **guardada no aparelho** (`localStorage`). Quem entrava depois no mesmo celular ou PC via a ficha de **outra pessoa**: nome, queixas, remédios...
+**Decidi:** sempre que uma pessoa nova acessar, a ficha tem que estar **em branco**.
+
+### Mudança de ideia (importante)
+- Antes eu tinha decidido "a ficha fica salva só no celular" (ver o dia 16/12, "A ficha agora fica salva no celular").
+- **Agora mudei:** a ficha **não fica mais guardada**. Os dados ficam **só enquanto a pessoa usa o app** e vão para o resumo (PDF e QR Code). Quem precisar de novo preenche de novo.
+- Motivo: o app vai ser usado em aparelhos **compartilhados** (o PC da apresentação, o celular de um parente) e dado de saúde de uma pessoa **não pode aparecer** para outra.
+
+### Onde mudou
+- `js/ficha.js`:
+  - **saíram** as funções `salvar()` e `carregar()` (as que usavam o `localStorage`);
+  - **entrou** a função `limparFicha()`, que deixa tudo vazio;
+  - o app **apaga** a ficha que a versão anterior tinha guardado nos aparelhos;
+  - o recado do "Salvar ficha" virou **"Resumo pronto ✓"**;
+  - a pergunta do "Apagar ficha" virou "Apagar tudo o que foi preenchido?".
+- `js/nome.js`: o mesmo cuidado com o botão "voltar" do navegador.
+- `app.html`:
+  - o formulário ganhou `autocomplete="off"`, para o navegador **não sugerir** o que outra pessoa digitou;
+  - a nota embaixo do botão virou "Nada fica guardado: quem entrar depois encontra a ficha em branco."
+
+### Como funciona (JavaScript) — o pedaço novo do `js/ficha.js`
+```js
+try {
+  localStorage.removeItem("souin-ficha");
+} catch (erro) {
+}
+```
+- **Tira** do "armário" do aparelho a ficha que a versão antiga guardou. O `try/catch` evita erro nos navegadores que não deixam usar o `localStorage`.
+
+```js
+function limparFicha() {
+  ficha.reset();
+  while (listaRemedios.children.length > 1) {
+    listaRemedios.lastElementChild.remove();
+  }
+  contarPartes();
+}
+```
+- `ficha.reset()`: o `reset` é uma ferramenta pronta dos formulários. Ela volta **todos os campos** para como estavam no HTML: vazios e desmarcados. É como **sacudir uma lousa mágica**.
+- `while (...)`: o `while` quer dizer "**enquanto**". Enquanto a lista de remédios tiver **mais de uma linha** (`children.length > 1`), tira a **última** (`lastElementChild.remove()`). Para quando sobra só uma linha. É como tirar pratos de uma pilha até sobrar um.
+- `contarPartes()`: atualiza a barrinha de progresso para "0 de 10 partes".
+
+```js
+window.addEventListener("pageshow", function (evento) {
+  if (evento.persisted) limparFicha();
+});
+limparFicha();
+```
+- `limparFicha();` (sozinho, no fim): limpa assim que o app abre.
+- `"pageshow"`: acontece quando a página aparece na tela. O `evento.persisted` é **verdadeiro** só quando a página voltou **pelo botão "voltar"** do navegador, que às vezes mostra a página **congelada**, do jeito que estava, com os dados de antes. Nesse caso, limpa também.
+- **Erro que evitei:** na primeira versão, eu limpava em **todo** `pageshow`. Mas ele também acontece quando a página **termina de carregar** (depois das imagens e das fontes). Se a pessoa já tivesse começado a digitar, ia **perder** o que digitou. Com o `if (evento.persisted)`, só limpa no caso do "voltar".
+
+### Testes
+- Uma ficha antiga guardada no aparelho: o app abriu **vazio** e apagou a ficha antiga.
+- Preenchi a "Pessoa Um" com 2 remédios e toquei em "Salvar ficha": abriu o resumo ("Resumo pronto ✓", "Pessoa Um, 33 anos").
+- "Editar minha ficha" **na mesma visita**: os dados continuaram lá (para corrigir alguma coisa).
+- **Nova pessoa abrindo o app:** ficha **vazia**, 1 linha de remédio, "0 de 10 partes".
+- Botão "voltar" do navegador e recarregar a página: ficha **vazia**.
+- Nada guardado no aparelho (`localStorage` vazio). Nenhum erro de JavaScript.
+- Erro no meu teste (não no app): ir de `app.html` para `app.html#ficha` **só troca a tela**, não abre o app de novo. Para imitar uma pessoa nova, o teste teve que abrir uma página em branco no meio.
+
+### O que aprendi
+- Dado de saúde em aparelho **compartilhado** é perigoso: o mais seguro é **não guardar**.
+- `reset()` limpa um formulário inteiro de uma vez.
+- `while` = "enquanto": repete até a condição deixar de ser verdade.
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -2347,6 +2418,7 @@ limparNome();
   - Pontos para pensar antes de fazer:
     - Informação de saúde é **dado sensível** pela LGPD (a lei de proteção de dados). **Decidido por mim: todos os exemplos vão ser fictícios.**
     - **Decidido por mim: a ficha fica salva só no celular da pessoa** (com `localStorage`), sem login e sem senha. Escolhi o jeito mais fácil.
+      - **Mudei em 16/12:** a ficha **não fica mais guardada**. Cada pessoa que entra encontra a ficha em branco (aparelhos compartilhados).
       - Correção do que eu achava: a HostGator **tem** PHP e banco de dados MySQL, então login de verdade até seria possível. Mas seria preciso aprender PHP e segurança de senha, e eu passaria a guardar dados de saúde de outras pessoas (responsabilidade grande pela LGPD). Não cabe até 21/12.
       - Vantagem para a apresentação: "seus dados de saúde **não ficam guardados em servidor nenhum**".
       - O **PDF** é gerado pelo próprio navegador, com uma biblioteca grátis. **Mudança (16/12, decidido por mim):** o **QR Code** agora leva um **link com os dados dentro**, e esse link **abre o PDF** no celular de quem lê. Os dados saem do celular só dentro do link, sem banco de dados.
@@ -2373,7 +2445,7 @@ limparNome();
 - [x] Abrir o site para todos: **https://souin.vercel.app** — feito em 16/12
 - [ ] Mostrar a regra do "melhor lugar" (ficha) para alguém da saúde revisar
 - [x] ~~Pensar se o "Apagar ficha" também deve apagar o nome guardado~~ — o nome não é mais guardado (16/12)
-- [ ] Decidir se a **ficha** também deve começar vazia para cada pessoa (hoje ela fica salva no aparelho)
+- [x] A **ficha** começa vazia para cada pessoa — feito em 16/12 (nada fica guardado no aparelho)
 - [ ] **Testar o QR Code com outro celular de verdade** (no teste do computador já funcionou) (ele só abre o PDF em outro aparelho quando o site estiver na internet)
 - [ ] 20/12: escrever a descrição da entrega (problema, como ajuda, relevância, tecnologias)
 - [ ] 21/12: revisar tudo e enviar o e-mail para comunidade.techgirls@gmail.com

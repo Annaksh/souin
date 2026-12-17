@@ -44,5 +44,7 @@ function limparNome() {
   nomeAgora = "";
   mostrarNome();
 }
-window.addEventListener("pageshow", limparNome);
+window.addEventListener("pageshow", function (evento) {
+  if (evento.persisted) limparNome(); // persisted = voltou pelo "voltar"
+});
 limparNome();
