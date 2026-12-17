@@ -2723,6 +2723,21 @@ O foco principal do Souin é a **Annie** e a conversa com ela. Mas, na tela inic
 
 ---
 
+## 16/12/2026 — Pasta de esboços para os slides (pedido meu)
+
+### O que fiz
+- Criei a pasta `docs/esbocos/` com **fotos das telas** de cada mudança de hoje, para usar nos slides da apresentação. A lista de qual foto é qual está em `docs/esbocos/LEIA-ME.md`.
+- Tem "antes e depois": o início antes e depois, e o "Sim" da conversa antes (ia para a UBS) e depois (vai para o 192).
+
+### Como as fotos foram feitas
+- As fotos de "antes" vieram das **versões antigas salvas no git**: cada commit guarda uma "foto" do projeto inteiro, então dá para abrir o app como ele era naquele momento.
+- **Erro no caminho:** as primeiras fotos que tirei hoje (para conferir as mudanças) estavam numa **pasta temporária**, fora do projeto, e várias saíram **cortadas na direita**. Por isso refiz todas em tamanho inteiro antes de guardar.
+
+### O que aprendi
+- O git não serve só para guardar: dá para **voltar no tempo** e ver o app como era, ótimo para mostrar a evolução numa apresentação.
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
