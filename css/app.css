@@ -842,6 +842,30 @@ body:has(.tela:target) .splash {
   .conversa__ler { padding: 5px 9px; font-size: 0.78rem; }
 }
 
+/* Annie falando: enquanto a voz lê, ela balança de leve e solta "ondas";
+   o balão que está sendo lido ganha um contorno verde */
+.annie-falando .conversa__topo .annie {
+  transform-origin: 50% 100%;
+  animation:
+    annie-fala 0.5s ease-in-out infinite alternate,
+    ondas-fala 1.4s ease-out infinite;
+}
+
+@keyframes annie-fala {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg) translateY(-2px); }
+}
+
+@keyframes ondas-fala {
+  from { box-shadow: 0 0 0 0 rgb(109 140 115 / 60%); }
+  to { box-shadow: 0 0 0 10px rgb(109 140 115 / 0%); }
+}
+
+.balao--lendo {
+  outline: 2px solid var(--verde-medio);
+  outline-offset: 2px;
+}
+
 /* barra de progresso: ocupa a linha de baixo inteira do topo */
 .progresso {
   display: flex;

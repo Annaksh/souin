@@ -3423,6 +3423,101 @@ Linha por linha:
 ### Testes
 - A Annie tem as duas animações ("oi" e respirar sem parar); o balão sai dela; a frase e o botão entram depois; no fim, tudo fica visível. Com "menos movimento", tudo fica parado e visível. Passou.
 
+## 17/12/2026 — Annie falando (escolhido por mim)
+
+### Onde mudou
+- `js/ligacoes.js` (a parte do 🔊) e `css/app.css`.
+
+### O que mudou
+- Enquanto a voz lê (pelo "🔊 Ler tudo" ou pelo "Ouvir" de um balão), a **Annie do topo da conversa balança de leve**, como quem fala, e solta **ondas verdes** em volta.
+- O **balão que está sendo lido** ganha um contorno verde.
+- Quando a voz termina, quando a pessoa toca para parar ou quando sai da conversa, tudo volta ao normal.
+
+### Como funciona (JavaScript)
+
+```js
+var telaConversa = document.getElementById("conversa");
+var vezDaFala = 0; // cada fala nova ganha um número; só a última vale
+
+function mostrarFalando(balao) {
+  telaConversa.classList.add("annie-falando");
+  if (balao) balao.classList.add("balao--lendo");
+}
+
+function esconderFalando() {
+  telaConversa.classList.remove("annie-falando");
+  document.querySelectorAll(".balao--lendo").forEach(function (balao) {
+    balao.classList.remove("balao--lendo");
+  });
+}
+
+function pararDeFalar() {
+  vezDaFala++; // o "terminou" da fala antiga não vale mais
+  if (temVoz) speechSynthesis.cancel();
+  botaoLerTudo.setAttribute("aria-pressed", "false");
+  esconderFalando();
+}
+
+function falar(texto, aoTerminar, balao) {
+  if (!temVoz) {
+    mostrarRecado("Este navegador não lê em voz alta.");
+    return;
+  }
+  pararDeFalar(); // para o que estava falando antes
+  var minhaVez = vezDaFala;
+  var fala = new SpeechSynthesisUtterance(texto);
+  fala.lang = "pt-BR";
+  fala.rate = 0.95;
+  fala.onend = fala.onerror = function () {
+    if (minhaVez !== vezDaFala) return; // já começou outra fala
+    esconderFalando();
+    if (aoTerminar) aoTerminar();
+  };
+  mostrarFalando(balao);
+  speechSynthesis.speak(fala);
+}
+```
+
+Linha por linha:
+1. `var telaConversa = document.getElementById("conversa");`: acha a tela da conversa pelo `id` e guarda na gaveta `telaConversa`.
+2. `var vezDaFala = 0;`: um **contador de senhas**, como o da padaria. Cada fala nova pega a próxima senha.
+3. `function mostrarFalando(balao) {`: cria uma "receita" chamada `mostrarFalando`. O `balao` é o balão que vai ser lido (pode não ter nenhum).
+4. `telaConversa.classList.add("annie-falando");`: `classList` é a lista de classes (etiquetas) de um elemento. `add` cola a etiqueta `annie-falando` na tela. O CSS vê a etiqueta e faz a Annie balançar.
+5. `if (balao) balao.classList.add("balao--lendo");`: **se** tem um balão, cola nele a etiqueta `balao--lendo` (o contorno verde).
+6. `function esconderFalando() {`: a receita do contrário.
+7. `telaConversa.classList.remove("annie-falando");`: `remove` descola a etiqueta. A Annie para.
+8. `document.querySelectorAll(".balao--lendo").forEach(...)`: acha **todos** os balões marcados e, para cada um (`forEach`), descola a etiqueta.
+9. `function pararDeFalar() {`: a receita de parar tudo.
+10. `vezDaFala++;`: o `++` soma 1 no contador. É como chamar a próxima senha: quem tinha a senha antiga não é mais atendido.
+11. `if (temVoz) speechSynthesis.cancel();`: se o navegador sabe falar, manda a voz se calar (`cancel`).
+12. `botaoLerTudo.setAttribute("aria-pressed", "false");`: o botão "Ler tudo" volta a parecer "solto".
+13. `esconderFalando();`: usa a receita do passo 6.
+14. `function falar(texto, aoTerminar, balao) {`: a receita de falar. Recebe o texto, o que fazer quando acabar e o balão.
+15. `if (!temVoz) { ... return; }`: se o navegador **não** sabe falar, mostra um aviso e para por aqui (`return` = "volta, não faz o resto").
+16. `pararDeFalar();`: antes de falar algo novo, cala o que estava falando.
+17. `var minhaVez = vezDaFala;`: esta fala guarda a **sua** senha.
+18. `var fala = new SpeechSynthesisUtterance(texto);`: cria a "fala" com o texto (`new` = "fabrique uma nova").
+19. `fala.lang = "pt-BR"; fala.rate = 0.95;`: em português do Brasil, um pouquinho mais devagar.
+20. `fala.onend = fala.onerror = function () { ... }`: o que fazer quando a fala **acabar** (`onend`) **ou der erro** (`onerror`). Os dois recebem a mesma receita.
+21. `if (minhaVez !== vezDaFala) return;`: `!==` quer dizer "é diferente de". Se a senha desta fala não é mais a atual, outra fala já começou: não mexe em nada.
+22. `esconderFalando(); if (aoTerminar) aoTerminar();`: se ainda é a vez dela, a Annie para e faz o "quando acabar", se tiver.
+23. `mostrarFalando(balao);`: a Annie começa a "falar" na tela.
+24. `speechSynthesis.speak(fala);`: o navegador começa a ler em voz alta.
+
+**O caminho:** a pessoa toca em "Ouvir" → `falar(texto, null, balão)` → `pararDeFalar` cala a fala antiga e passa a senha → esta fala pega a senha nova → a Annie balança e o balão fica marcado → o navegador lê → acabou → confere a senha → a Annie para.
+
+**Por que a senha:** quando a pessoa toca em "Ouvir" no meio de outra fala, o navegador avisa "terminou" da fala **antiga** um pouquinho **depois** de a nova começar. Sem a senha, esse aviso atrasado faria a Annie parar enquanto a fala nova ainda estava tocando. É como na padaria: se chamaram a senha 8, quem tem a 7 e chega atrasado não é mais atendido.
+
+### Duas mudancinhas no resto
+- O "Ouvir" agora passa o balão para o `falar` (terceira informação), para ele ser marcado.
+- O "Ler tudo" só fica "apertado" **depois** de começar a falar, e só se o navegador souber falar.
+
+### Testes
+- Com uma voz "de mentira" que o teste controla: a Annie começa parada; com "Ler tudo" ela fala (balança e solta ondas); quando a voz acaba, ela para; tocando de novo em "Ler tudo", para; o "Ouvir" marca o balão; trocar de fala no meio não faz a Annie parar antes da hora; saindo da conversa, ela para. Tudo passou, e o teste antigo da voz e do microfone também.
+
+### O que aprendi
+- Os avisos do navegador ("terminou") podem chegar **atrasados**. Um contador de "vez" (senha) resolve: só a última fala manda.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -3501,4 +3596,4 @@ Linha por linha:
 - [ ] **Testar o QR Code com outro celular de verdade** (no teste do computador já funcionou) (ele só abre o PDF em outro aparelho quando o site estiver na internet)
 - [ ] 20/12: escrever a descrição da entrega (problema, como ajuda, relevância, tecnologias)
 - [ ] 21/12: revisar tudo e enviar o e-mail para comunidade.techgirls@gmail.com
-- [ ] Mais animações no app: Annie falando, toque nos botões, resultado aparecendo, menu, ficha (prontos em 17/12: mapa, anel no SAMU 192 e Annie viva no início)
+- [ ] Mais animações no app: toque nos botões, resultado aparecendo, menu, ficha (prontos em 17/12: mapa, anel no SAMU 192, Annie viva no início e Annie falando)

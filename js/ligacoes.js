@@ -36,21 +36,46 @@ function textoDoBalao(balao) {
   return partes.join(" ");
 }
 
-function pararDeFalar() {
-  if (temVoz) speechSynthesis.cancel();
-  botaoLerTudo.setAttribute("aria-pressed", "false");
+// Enquanto a voz lê, a Annie do topo "fala" (CSS: .annie-falando)
+// e o balão que está sendo lido fica marcado (.balao--lendo).
+var telaConversa = document.getElementById("conversa");
+var vezDaFala = 0; // cada fala nova ganha um número; só a última vale
+
+function mostrarFalando(balao) {
+  telaConversa.classList.add("annie-falando");
+  if (balao) balao.classList.add("balao--lendo");
 }
 
-function falar(texto, aoTerminar) {
+function esconderFalando() {
+  telaConversa.classList.remove("annie-falando");
+  document.querySelectorAll(".balao--lendo").forEach(function (balao) {
+    balao.classList.remove("balao--lendo");
+  });
+}
+
+function pararDeFalar() {
+  vezDaFala++; // o "terminou" da fala antiga não vale mais
+  if (temVoz) speechSynthesis.cancel();
+  botaoLerTudo.setAttribute("aria-pressed", "false");
+  esconderFalando();
+}
+
+function falar(texto, aoTerminar, balao) {
   if (!temVoz) {
     mostrarRecado("Este navegador não lê em voz alta.");
     return;
   }
-  speechSynthesis.cancel(); // para o que estava falando antes
+  pararDeFalar(); // para o que estava falando antes
+  var minhaVez = vezDaFala;
   var fala = new SpeechSynthesisUtterance(texto);
   fala.lang = "pt-BR";
   fala.rate = 0.95; // um pouco mais devagar, para entender bem
-  if (aoTerminar) fala.onend = aoTerminar;
+  fala.onend = fala.onerror = function () {
+    if (minhaVez !== vezDaFala) return; // já começou outra fala
+    esconderFalando();
+    if (aoTerminar) aoTerminar();
+  };
+  mostrarFalando(balao);
   speechSynthesis.speak(fala);
 }
 
@@ -69,15 +94,15 @@ botaoLerTudo.addEventListener("click", function () {
     return resposta.textContent.trim();
   });
   partes.push("Responda: " + respostas.join(", ou ") + ".");
-  botaoLerTudo.setAttribute("aria-pressed", "true");
   falar(partes.join(" "), pararDeFalar);
+  if (temVoz) botaoLerTudo.setAttribute("aria-pressed", "true");
 });
 
 // "Ouvir": lê só o balão onde o botão está. Um "ouvinte" só, na página
 // inteira, porque os balões da conversa são criados depois (conversa.js).
 document.addEventListener("click", function (evento) {
   var botao = evento.target.closest(".balao__ouvir");
-  if (botao) falar(textoDoBalao(botao.closest(".balao")));
+  if (botao) falar(textoDoBalao(botao.closest(".balao")), null, botao.closest(".balao"));
 });
 
 // Saiu da conversa: a Annie para de falar.
