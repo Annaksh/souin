@@ -11,6 +11,12 @@ Projeto feito para o **Hackathon Tech Girls #1, tema Saúde Pública**.
 
 > Este app orienta, mas **não substitui um profissional de saúde**. Os dados de unidades são fictícios.
 
+## Onde ficam os dados
+- **Nada fica guardado em servidor.** O app não tem servidor nem banco de dados.
+- A **ficha** começa em branco para cada pessoa e não fica guardada.
+- O **QR Code** leva os dados só **dentro do próprio link**, e o **PDF é montado no celular de quem lê** o código.
+- O **histórico de atendimentos** fica guardado **só no celular da pessoa** (`localStorage`) e pode ser apagado no botão "Apagar histórico".
+
 ## Tecnologias
 HTML, CSS e JavaScript puros, sem bibliotecas e sem servidor. Funciona em qualquer hospedagem.
 

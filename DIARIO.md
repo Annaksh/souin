@@ -2967,6 +2967,7 @@ lista.forEach(function (item) {
 - No fim da tela **Resumo para a unidade**, saiu a frase "Nada fica guardado em servidor: os dados vão só dentro do link do QR Code, e o PDF é montado no celular de quem lê."
 - **Onde:** `app.html`, o `<p class="ficticio resumo__nota">` foi apagado (não tinha estilo próprio no CSS).
 - Frases parecidas continuam no **PDF** (`pdf.html`) e no **site de apresentação** (`index.html`).
+- **Para a gente saber (pedido meu):** a informação saiu da tela, mas foi para o `README.md`, numa parte nova chamada **"Onde ficam os dados"**: nada em servidor, a ficha não fica guardada, o QR Code leva os dados dentro do link, o PDF é montado no celular de quem lê, e o histórico fica só no celular da pessoa.
 
 ---
 
