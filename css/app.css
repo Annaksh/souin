@@ -2074,3 +2074,71 @@ button.resposta {
   scale: 0.95;
   transition-duration: 0.08s;
 }
+
+/* ---------- ficha que abre e fecha ---------- */
+/* fechada, cada parte mostra só o título e o resumo do que foi marcado */
+
+.ficha__grupo {
+  scroll-margin-top: 64px; /* ao abrir, a barra de progresso não cobre o título */
+}
+
+.ficha__grupo:not(.ficha__grupo--aberto) > :not(legend) {
+  display: none;
+}
+
+/* ao abrir, o conteúdo desce suave */
+.ficha__grupo--aberto > :not(legend) {
+  animation: entrar 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* o título inteiro é o botão de abrir e fechar */
+.ficha__abrir {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ficha__textos {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+/* o resumo fica numa linha só; o que não cabe vira "..." */
+.ficha__resumo {
+  overflow: hidden;
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ficha__grupo--aberto .ficha__resumo {
+  display: none; /* aberta, o que foi marcado já está à vista */
+}
+
+/* a setinha: aponta para baixo fechada e para cima aberta */
+.ficha__seta {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin: 0 6px 4px 0;
+  border-right: 2px solid var(--verde-medio);
+  border-bottom: 2px solid var(--verde-medio);
+  rotate: 45deg;
+  transition: rotate 0.3s ease, margin 0.3s ease;
+}
+
+.ficha__grupo--aberto .ficha__seta {
+  margin: 4px 6px 0 0;
+  rotate: 225deg;
+}

@@ -63,5 +63,7 @@ Com uma ficha fictícia preenchida (Maria da Silva, 68 anos).
 | `40-numeros-uteis.png` | Início com os números úteis: 192 SAMU, 193 Bombeiros, 188 CVV e 136 Disque Saúde, para tocar e ligar. |
 | `41-historico-lixeira.png` | Histórico com uma lixeira do lado de cada atendimento, para apagar um por vez. |
 | `42-menu-com-historico.png` | Menu de baixo com o Histórico no lugar do 192 (aceso, com o pontinho). |
+| `43-ficha-abre-e-fecha.png` | Ficha com todas as partes fechadas: cada uma mostra o título e o resumo do que foi marcado. |
+| `44-ficha-queixas-aberta.png` | Ficha com só a parte de Queixas aberta, com algumas opções marcadas. |
 
 Todos os dados e unidades nas telas são fictícios.

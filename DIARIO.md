@@ -4279,6 +4279,174 @@ function botaoLixeira(item, linha) {
 - Num roteiro de saúde, a **ordem** das regras decide tudo: a primeira que bate ganha.
 - Um texto fixo pode virar uma receita quando precisa mudar conforme a resposta.
 
+## 17/12/2026 — Ficha que abre e fecha (ideia minha)
+
+### Onde mudou
+- `js/ficha.js` (parte nova "cada parte da ficha abre e fecha" e uma linha na `contarPartes`)
+- `css/app.css` (bloco novo "ficha que abre e fecha", no fim)
+- Fotos: `docs/esbocos/43-ficha-abre-e-fecha.png` e `44-ficha-queixas-aberta.png` (e `esboco-53` e `esboco-54` na pasta Esboços)
+
+### O problema (eu percebi)
+- A ficha estava boa, mas as opções de marcar (as pílulas) estavam **desorganizadas**. Só a parte de **Queixas** tinha **27 pílulas** e mais de **1.200px** de altura (quase duas telas de celular). A ficha inteira passava de **5.000px**.
+
+### O que eu escolhi
+- Entre 4 jeitos (grupos com título, grade arrumada, grupos + grade, abrir e fechar), **escolhi o "abrir e fechar"**: todas as opções continuam, mas cada parte começa **fechada**.
+
+### O que mudou
+- Cada parte da ficha mostra só **o ícone, o título, um resumo e uma setinha**.
+  - O resumo é **o que já foi marcado ou escrito**, por exemplo "Maria, 30", "O+" ou "Febre, Tosse, Há 1 ou 2 dias, Leve". Se não couber, termina em "...".
+  - Sem nada preenchido, aparece "Toque para preencher".
+- **Tocando no título**, a parte abre (o conteúdo desce suave) e a setinha vira para cima. Tocando de novo, fecha.
+- **Só uma parte fica aberta por vez**: abrir uma fecha a outra. Assim a ficha não vira uma lista enorme.
+- Ao abrir, a tela **rola até o título** da parte. Ele para logo abaixo da barra de progresso, que não cobre o título.
+- "Sobre você" já começa aberta.
+- Fechada, a ficha toda ficou com uns **1.200px** (antes eram mais de 5.000px).
+- Tudo o que já existia continua: o ícone fica verde com o ✓ quando a parte está preenchida, a barra "X de 10 partes", e a conversa com a Annie continua preenchendo a ficha (o resumo aparece sozinho).
+
+### Como funciona (JavaScript), linha por linha
+
+**1. O resumo de uma parte**
+
+```js
+function resumoDoGrupo(grupo) {
+  var partes = [];
+```
+- Uma receita que recebe **uma parte** da ficha (`grupo`) e devolve um texto com tudo o que foi preenchido nela.
+- `var partes = []` começa uma **lista vazia**, onde vamos juntando os pedaços.
+
+```js
+  grupo.querySelectorAll("input:checked").forEach(function (campo) {
+    partes.push(campo.value);
+  });
+```
+- `querySelectorAll("input:checked")` pega **todas as opções marcadas** dessa parte (as pílulas marcadas).
+- `forEach` = "para cada uma delas".
+- `partes.push(campo.value)` **coloca o valor** (por exemplo "Febre") no fim da lista.
+
+```js
+  grupo.querySelectorAll(CAMPOS).forEach(function (campo) {
+    if (campo.value.trim() === "") return;
+    partes.push(campo.tagName === "SELECT" ? campo.selectedOptions[0].textContent.trim() : campo.value.trim());
+  });
+```
+- `CAMPOS` são os **campos de escrever** e as **listas de escolher** (já existia lá em cima no arquivo).
+- `if (campo.value.trim() === "") return;` = "se o campo está **vazio**, pula ele" (o `return` aqui só pula **este** campo e vai para o próximo).
+- Se o campo é uma **lista de escolher** (`SELECT`), pega o **texto** da opção escolhida (o que a pessoa vê). Senão, pega **o que foi escrito**.
+
+```js
+  return partes.join(", ");
+}
+```
+- `join(", ")` **junta a lista num texto só**, com vírgula entre os pedaços: `["Febre", "Tosse"]` vira `"Febre, Tosse"`.
+- Comparação: é como fazer a **lista de compras** olhando o carrinho: anota o que está lá dentro, separado por vírgula.
+
+**2. Atualizar todos os resumos**
+
+```js
+function atualizarResumos() {
+  grupos.forEach(function (grupo) {
+    var resumo = grupo.querySelector(".ficha__resumo");
+    if (resumo) resumo.textContent = resumoDoGrupo(grupo) || "Toque para preencher";
+  });
+}
+```
+- Para **cada parte**, acha o lugar do resumo e escreve nele o texto da receita de cima.
+- `|| "Toque para preencher"` = "se o resumo veio **vazio**, escreve isso no lugar".
+- `if (resumo)` evita erro caso o lugar do resumo ainda não exista.
+- Essa receita é chamada dentro da `contarPartes`, que já rodava **toda vez** que algo muda na ficha. Então o resumo está **sempre em dia**, até quando é a conversa com a Annie que preenche.
+
+**3. Abrir ou fechar uma parte**
+
+```js
+function abrirGrupo(grupo, abrir) {
+  grupo.classList.toggle("ficha__grupo--aberto", abrir);
+  grupo.querySelector(".ficha__abrir").setAttribute("aria-expanded", abrir ? "true" : "false");
+}
+```
+- Mesmo jeito do menu dos três pontinhos do site: **cola ou descola** a etiqueta `ficha__grupo--aberto` (o CSS esconde o conteúdo das partes sem essa etiqueta) e avisa o **leitor de tela** se está aberta ou fechada (`aria-expanded`).
+
+**4. Transformar o título num botão**
+
+```js
+grupos.forEach(function (grupo) {
+  var legenda = grupo.querySelector("legend");
+  var icone = legenda.querySelector(".ficha__icone");
+  var nome = document.createElement("b");
+  nome.textContent = legenda.textContent.trim();
+```
+- Para cada parte, pega o **título** (`legend`) e o **ícone** que já estava nele.
+- Cria um `b` (texto em negrito) com o **nome** da parte, por exemplo "Queixas".
+
+```js
+  var resumo = document.createElement("span");
+  resumo.className = "ficha__resumo";
+  var textos = document.createElement("span");
+  textos.className = "ficha__textos";
+  textos.append(nome, resumo);
+  var seta = document.createElement("span");
+  seta.className = "ficha__seta";
+  seta.setAttribute("aria-hidden", "true");
+```
+- Cria o lugar do **resumo** e uma caixinha (`textos`) com o nome **em cima** e o resumo **embaixo**.
+- Cria a **setinha** (desenhada pelo CSS). `aria-hidden` = "o leitor de tela pode ignorar, é só enfeite".
+
+```js
+  var botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "ficha__abrir";
+  botao.append(icone, textos, seta);
+  legenda.replaceChildren(botao);
+```
+- Cria um **botão** e coloca dentro dele, nesta ordem: ícone, textos, setinha.
+- `legenda.replaceChildren(botao)` **troca tudo** o que tinha no título por esse botão. Por que um botão? Porque assim dá para tocar, usar o teclado (Tab e Enter) e o leitor de tela entende que é algo que **abre**.
+- Comparação: é como trocar a **etiqueta de uma gaveta** por uma etiqueta com **puxador**: continua dizendo o que tem dentro, mas agora dá para abrir.
+
+```js
+  botao.addEventListener("click", function () {
+    var abrir = !grupo.classList.contains("ficha__grupo--aberto");
+    grupos.forEach(function (outra) { abrirGrupo(outra, false); });
+    abrirGrupo(grupo, abrir);
+    if (abrir) grupo.scrollIntoView({ block: "start", behavior: "smooth" });
+  });
+  abrirGrupo(grupo, false);
+});
+abrirGrupo(grupos[0], true);
+```
+- **Quando tocar no título:**
+  - `abrir` = o **contrário** de como está agora (o `!` inverte): fechada → vai abrir; aberta → vai fechar.
+  - `grupos.forEach(... abrirGrupo(outra, false))` **fecha todas**.
+  - `abrirGrupo(grupo, abrir)` abre (ou deixa fechada) **só esta**.
+  - `scrollIntoView(...)` **rola a tela** até o começo da parte, devagar (`smooth`). Só quando abre.
+- `abrirGrupo(grupo, false)` no fim: toda parte **começa fechada**.
+- `abrirGrupo(grupos[0], true)`: a primeira parte (`[0]`, "Sobre você") **começa aberta**.
+- Comparação: é um **armário com várias gavetas, onde só dá para abrir uma por vez**. Abrir uma empurra as outras de volta.
+
+### O caminho
+1. A página carrega → cada título vira um botão, todas as partes fecham e "Sobre você" abre.
+2. A pessoa toca em "Queixas" → todas fecham, Queixas abre e a tela rola até ela.
+3. Ela marca "Febre" → `aoMudar` → `contarPartes` → `atualizarResumos` → o resumo de Queixas vira "Febre".
+4. Ela toca em "Tipo de sangue" → Queixas fecha (mostrando "Febre" no resumo) e Tipo de sangue abre.
+
+### Como funciona (CSS)
+- `.ficha__grupo:not(.ficha__grupo--aberto) > :not(legend) { display: none; }` = "nas partes **sem** a etiqueta de aberta, esconde tudo **menos o título**". O `:not(...)` quer dizer "que **não** é".
+- A **setinha** é um quadradinho com só duas bordas (direita e de baixo) girado 45°: vira um "v". Aberta, gira para 225°: vira um "^".
+- O resumo usa `text-overflow: ellipsis` para terminar em "..." quando não cabe numa linha.
+
+### Testes
+- Navegador automático (Chromium):
+  - ficha com tudo fechado: uns **1.200px** (antes, mais de 5.000px);
+  - tocando em "Queixas": só ela ficou aberta;
+  - marcando Febre, Tosse, Há 1 ou 2 dias e Leve: o resumo mostrou "Febre, Tosse, Há 1 ou 2 dias, Leve";
+  - escrevendo Maria e 30: o resumo de "Sobre você" mostrou "Maria, 30";
+  - escolhendo O+: o resumo do sangue mostrou "O+";
+  - os ícones das partes preenchidas ficaram verdes com o ✓, e a barra mostrou "3 de 10 partes";
+  - nenhum erro na página.
+- Falta testar **no meu celular**.
+
+### O que aprendi
+- Um "acordeão" (partes que abrem e fecham) deixa uma tela comprida organizada **sem tirar nenhuma opção**.
+- Dá para criar botões pelo JavaScript e trocar o conteúdo de um elemento com `replaceChildren`.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):

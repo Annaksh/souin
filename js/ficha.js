@@ -53,6 +53,7 @@ function contarPartes() {
   progresso.style.setProperty("--feito", (feitas / grupos.length) * 100 + "%");
   // tudo preenchido: o CSS faz um brilho passar pela barra
   progresso.classList.toggle("progresso--completo", feitas === grupos.length);
+  atualizarResumos(); // o que aparece em cada parte fechada
 }
 
 // "+ Adicionar outro remédio": copia a primeira linha, vazia, no fim da lista.
@@ -71,6 +72,66 @@ botaoMais.addEventListener("click", function () {
 
 ficha.addEventListener("change", aoMudar);
 ficha.addEventListener("input", aoMudar);
+
+// ---------- cada parte da ficha abre e fecha ----------
+// Fechada, a parte mostra só o título e o que já foi marcado ou escrito.
+// Só uma fica aberta por vez, para a ficha não virar uma lista enorme.
+
+// "Febre, Tosse, Há 1 ou 2 dias": tudo o que foi marcado ou escrito na parte
+function resumoDoGrupo(grupo) {
+  var partes = [];
+  grupo.querySelectorAll("input:checked").forEach(function (campo) {
+    partes.push(campo.value);
+  });
+  grupo.querySelectorAll(CAMPOS).forEach(function (campo) {
+    if (campo.value.trim() === "") return;
+    partes.push(campo.tagName === "SELECT" ? campo.selectedOptions[0].textContent.trim() : campo.value.trim());
+  });
+  return partes.join(", ");
+}
+
+function atualizarResumos() {
+  grupos.forEach(function (grupo) {
+    var resumo = grupo.querySelector(".ficha__resumo");
+    if (resumo) resumo.textContent = resumoDoGrupo(grupo) || "Toque para preencher";
+  });
+}
+
+function abrirGrupo(grupo, abrir) {
+  grupo.classList.toggle("ficha__grupo--aberto", abrir);
+  grupo.querySelector(".ficha__abrir").setAttribute("aria-expanded", abrir ? "true" : "false");
+}
+
+// O título de cada parte vira um botão: ícone, nome, resumo e a setinha.
+grupos.forEach(function (grupo) {
+  var legenda = grupo.querySelector("legend");
+  var icone = legenda.querySelector(".ficha__icone");
+  var nome = document.createElement("b");
+  nome.textContent = legenda.textContent.trim();
+  var resumo = document.createElement("span");
+  resumo.className = "ficha__resumo";
+  var textos = document.createElement("span");
+  textos.className = "ficha__textos";
+  textos.append(nome, resumo);
+  var seta = document.createElement("span");
+  seta.className = "ficha__seta";
+  seta.setAttribute("aria-hidden", "true");
+
+  var botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "ficha__abrir";
+  botao.append(icone, textos, seta);
+  legenda.replaceChildren(botao);
+
+  botao.addEventListener("click", function () {
+    var abrir = !grupo.classList.contains("ficha__grupo--aberto");
+    grupos.forEach(function (outra) { abrirGrupo(outra, false); }); // fecha as outras
+    abrirGrupo(grupo, abrir);
+    if (abrir) grupo.scrollIntoView({ block: "start", behavior: "smooth" });
+  });
+  abrirGrupo(grupo, false);
+});
+abrirGrupo(grupos[0], true); // "Sobre você" já começa aberta
 
 // ---------- a ficha começa sempre em branco ----------
 // A ficha não fica guardada: cada pessoa que entra encontra a ficha vazia.
