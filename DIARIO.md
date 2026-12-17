@@ -3271,6 +3271,101 @@ if (!sim || !nao) {
 
 ---
 
+## 17/12/2026 — A página de apresentação aparece no celular, com QR Code de verdade
+
+### Onde mudou
+- `index.html`: tirei o pulo automático do celular para o app; o botão "APP" virou "Abrir o app"; o carrossel mostra o **Mapa** no lugar do "Resultado" (essa tela não existe mais); o QR Code de enfeite virou uma caixa vazia que o JavaScript preenche.
+- `js/site.js`: desenha o QR Code de verdade e segura a página no topo enquanto as telinhas do carrossel carregam.
+- `css/site.css`: regras para o celular (até 600 px de largura) e o `overflow: clip` no destaque.
+
+### O que mudou
+- Agora `souin.vercel.app` mostra **sempre** a página de apresentação, no computador e no celular. Para usar, a pessoa toca em "Abrir o app" (ou vai direto em `souin.vercel.app/app.html`).
+- No computador aparece um **QR Code de verdade**: apontando a câmera do celular, abre o app.
+- No celular o QR some (quem já está no celular só toca no botão), e o botão do 192 do topo vira só o ícone do telefone, para tudo caber.
+
+### Como funciona (JavaScript): o QR Code de verdade
+
+```js
+var caixaQR = document.querySelector(".qr__codigo--real");
+if (caixaQR && window.qrcode) {
+  var linkDoApp = new URL("app.html", location.href).href;
+  var qr = qrcode(0, "M");
+  qr.addData(linkDoApp);
+  qr.make();
+  caixaQR.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  caixaQR.dataset.link = linkDoApp;
+}
+```
+
+Linha por linha:
+1. `var caixaQR = document.querySelector(".qr__codigo--real");`: `var` cria uma "gaveta" com o nome `caixaQR`. `document` é a página inteira. `querySelector` procura **o primeiro** elemento com a classe `qr__codigo--real` (o quadradinho onde o QR vai ficar). É como procurar na estante o primeiro livro com uma etiqueta.
+2. `if (caixaQR && window.qrcode) {`: `if` quer dizer "se". `&&` quer dizer "e também". Só continua **se** a caixa existe **e** se a biblioteca do QR (`qrcode.js`) carregou. Se faltar um dos dois, pula tudo e nada quebra.
+3. `var linkDoApp = new URL("app.html", location.href).href;`: `location.href` é o endereço da página aberta agora. `new URL("app.html", ...)` monta o endereço do app **a partir** dele, como dizer "a sala ao lado desta". Na Vercel vira `https://souin.vercel.app/app.html`; na HostGator, o endereço de lá. Por isso o QR nunca aponta para o site errado. `.href` pega o endereço pronto, como texto.
+4. `var qr = qrcode(0, "M");`: cria um QR em branco. O `0` deixa a biblioteca escolher o tamanho certo para o texto. O `"M"` é o nível de correção: o QR ainda funciona mesmo com uns 15% manchados.
+5. `qr.addData(linkDoApp);`: coloca o endereço dentro do QR.
+6. `qr.make();`: monta os quadradinhos pretos e brancos.
+7. `caixaQR.innerHTML = qr.createSvgTag({ ... });`: `createSvgTag` transforma o QR em um desenho SVG (desenho que não perde qualidade quando aumenta). `innerHTML =` coloca esse desenho **dentro** da caixa. `cellSize: 4` é o tamanho de cada quadradinho, `margin: 0` tira a borda branca (a caixa já tem a dela) e `scalable: true` deixa o desenho esticar para caber.
+8. `caixaQR.dataset.link = linkDoApp;`: guarda o endereço num "bilhetinho" (`data-link`) preso na caixa. Serve para o teste conferir para onde o QR leva.
+
+**O caminho:** a página carrega → o `site.js` acha a caixa → monta o endereço do app → desenha o QR → coloca na caixa.
+
+### Como funciona (JavaScript): a página não "desce sozinha"
+
+**O problema:** as telinhas do carrossel são o app de verdade, abertas com `#` no endereço (`app.html#mapa`). Quando o navegador abre um endereço com `#`, ele rola até aquela parte e, sem querer, rolava **a página de fora** junto. No celular, a página abria já descida e torta para o lado.
+
+```js
+var mexeu = false;
+["wheel", "touchstart", "keydown", "mousedown"].forEach(function (evento) {
+  addEventListener(evento, function () {
+    mexeu = true;
+  }, { passive: true });
+});
+addEventListener("scroll", function () {
+  if (!mexeu && !location.hash && scrollY > 0) scrollTo({ top: 0, behavior: "instant" });
+});
+```
+
+Linha por linha:
+1. `var mexeu = false;`: uma gaveta que começa com "não" (`false`). Ela vai lembrar se **a pessoa** já mexeu na página.
+2. `["wheel", "touchstart", "keydown", "mousedown"]`: uma lista com os jeitos de mexer: rodinha do mouse, encostar o dedo na tela, apertar uma tecla, clicar.
+3. `.forEach(function (evento) { ... })`: "para cada um da lista, faça isto". O `evento` é o nome da vez (primeiro `"wheel"`, depois `"touchstart"`...).
+4. `addEventListener(evento, function () { mexeu = true; }, ...)`: põe um "vigia" na página. Quando aquilo acontece, a gaveta `mexeu` vira "sim" (`true`).
+5. `{ passive: true }`: avisa o navegador que o vigia só **olha**, não impede a rolagem. Assim a rolagem continua lisa no celular.
+6. `addEventListener("scroll", function () { ... })`: outro vigia, agora para **qualquer** rolagem da página.
+7. `if (!mexeu && !location.hash && scrollY > 0)`: o `!` quer dizer "não". Se a pessoa **não** mexeu, **e** o endereço **não** tem `#` (ninguém pediu para ir a uma parte da página), **e** a página saiu do topo (`scrollY > 0`)...
+8. `scrollTo({ top: 0, behavior: "instant" })`: ...volta para o topo **na hora**, sem animação.
+
+**Comparação:** é como uma criança empurrando o carrinho de compras enquanto você ainda não pegou nele. O vigia segura o carrinho no lugar. Quando **você** pega no carrinho (rola, toca, clica), ele larga e deixa você levar para onde quiser.
+
+### Erros no caminho
+- Primeiro tentei voltar para o topo quando cada telinha **terminava de carregar**. Não funcionou: o teste mostrou que a descida começa **depois** do carregar, e devagar (rolagem suave). Troquei por "desfazer qualquer rolagem até a pessoa mexer".
+- O texto do destaque também ficava cortado para o lado. O destaque tinha `overflow: hidden` (esconde o que sobra, mas ainda deixa rolar por dentro). Troquei por `overflow: clip`, que esconde e **não** deixa rolar.
+- Antes, o teste de "passa da largura?" dava certo sem querer: o celular pulava para o app e nem chegava a ver a página.
+
+### O que aprendi
+- Um `#` no endereço de um `iframe` (a janelinha com outra página dentro) pode rolar a página de fora.
+- `overflow: hidden` × `overflow: clip`: os dois escondem, mas só o `clip` impede de rolar por dentro.
+- O QR sempre deve ser montado a partir do endereço atual (`location.href`), e não com o endereço escrito à mão.
+
+## 17/12/2026 — Mapa: o caminho e o pontinho piscando vão até o lugar certo (pedido meu)
+
+### Onde mudou
+- `app.html` (desenho do mapa) e `css/app.css`. Não teve JavaScript.
+
+### O que mudou
+- Antes, a linha pontilhada que "anda" ia **sempre** até a UBS azul, mesmo com o filtro UPA ou Hospital.
+- Agora são **três caminhos** e **três anéis piscando**, um para cada tipo: UBS (azul), UPA 24h (laranja) e Hospital (vermelho). Só aparece o do filtro escolhido. Em "Todas", vai até a UBS mais perto.
+- Como o botão "Ver no mapa" do resumo já marca o filtro certo (UBS, UPA ou Hospital), o mapa agora acende o caminho da cor do resultado.
+
+### Como funciona (CSS)
+- Cada caminho tem a sua classe: `mapa__caminho--ubs`, `mapa__caminho--upa`, `mapa__caminho--hospital` (e os anéis: `mapa__alvo--...`).
+- O CSS esconde o da UPA e o do Hospital. Quando o filtro UPA está marcado (`:has(#filtro-upa:checked)`), ele esconde o da UBS e mostra o da UPA. O mesmo vale para o Hospital.
+- O anel usa a mesma animação `radar` do pontinho "você": cresce e some, de novo e de novo.
+- Quem pede "menos movimento" no celular vê o anel parado (regra que já existia no `base.css`).
+
+### Testes
+- Com cada filtro (Todas, UBS, UPA 24h, Hospital): só um caminho e só um anel aparecem, do tipo certo, e o anel está animado. Tudo passou.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -3335,9 +3430,9 @@ if (!sim || !nao) {
 - [ ] 17/12: testar todos os caminhos e ajustar a triagem
 - [ ] 18/12: "Unidades por perto" com dados **fictícios** (horário e "movimento agora")
 - [ ] **Separar a página de apresentação e o app** (ideia minha, desenho pronto em `docs/site-e-app-separados-design.md`):
-  - [ ] Tirar o pulo automático do celular para o app (a página aparece no celular também)
-  - [ ] Botão "Instalar o Souin" na página (e passo a passo para iPhone)
-  - [ ] Trocar a telinha "Resultado" do carrossel (não existe mais) pelo Mapa
+  - [x] Tirar o pulo automático do celular para o app (a página aparece no celular também) — feito em 17/12
+  - [ ] 19–20/12: botão "Instalar o Souin" na página (e passo a passo para iPhone)
+  - [x] Trocar a telinha "Resultado" do carrossel (não existe mais) pelo Mapa — feito em 17/12
   - [ ] 19/12: virar app instalável (PWA: manifest e service worker) e testar no celular
 - [ ] **Subir o `souin-para-hostgator.zip` na HostGator** e testar o link com https (o da Vercel já está no ar)
 - [ ] 20/12: publicar para todos (Vercel e HostGator) e deixar o repositório do GitHub **público** (já criado, privado, em 16/12)
@@ -3349,3 +3444,4 @@ if (!sim || !nao) {
 - [ ] **Testar o QR Code com outro celular de verdade** (no teste do computador já funcionou) (ele só abre o PDF em outro aparelho quando o site estiver na internet)
 - [ ] 20/12: escrever a descrição da entrega (problema, como ajuda, relevância, tecnologias)
 - [ ] 21/12: revisar tudo e enviar o e-mail para comunidade.techgirls@gmail.com
+- [ ] Mais animações no app (Annie viva no início, Annie falando, toque nos botões, anel no SAMU 192, resultado aparecendo, menu, ficha)

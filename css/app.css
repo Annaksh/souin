@@ -1264,6 +1264,32 @@ button.resposta {
   opacity: 0.2;
 }
 
+/* caminho pontilhado e anel piscando: vão até o tipo do filtro
+   (em "Todas", até a UBS mais perto) */
+.mapa__alvo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radar 2.4s ease-out infinite;
+}
+
+.tela--mapa .mapa__caminho--upa,
+.tela--mapa .mapa__caminho--hospital,
+.tela--mapa .mapa__alvo--upa,
+.tela--mapa .mapa__alvo--hospital,
+.tela--mapa:has(#filtro-upa:checked) .mapa__caminho--ubs,
+.tela--mapa:has(#filtro-upa:checked) .mapa__alvo--ubs,
+.tela--mapa:has(#filtro-hospital:checked) .mapa__caminho--ubs,
+.tela--mapa:has(#filtro-hospital:checked) .mapa__alvo--ubs {
+  display: none;
+}
+
+.tela--mapa:has(#filtro-upa:checked) .mapa__caminho--upa,
+.tela--mapa:has(#filtro-upa:checked) .mapa__alvo--upa,
+.tela--mapa:has(#filtro-hospital:checked) .mapa__caminho--hospital,
+.tela--mapa:has(#filtro-hospital:checked) .mapa__alvo--hospital {
+  display: inline;
+}
+
 .mapa__nota {
   margin-top: 10px;
 }

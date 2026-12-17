@@ -1108,7 +1108,13 @@
             stroke-width="14"
             fill="none"
           />
-          <path class="mapa__caminho" d="M195 119 V70 H124" />
+          <!-- um caminho e um anel piscando para cada tipo; o filtro escolhe qual aparece -->
+          <path class="mapa__caminho mapa__caminho--ubs" d="M195 119 V70 H124" />
+          <path class="mapa__caminho mapa__caminho--upa" d="M195 143 V190 H284" />
+          <path class="mapa__caminho mapa__caminho--hospital" d="M195 119 V70 H334" />
+          <circle class="mapa__alvo mapa__alvo--ubs" cx="110" cy="56" r="16" fill="#3A6690" />
+          <circle class="mapa__alvo mapa__alvo--upa" cx="300" cy="166" r="16" fill="#946512" />
+          <circle class="mapa__alvo mapa__alvo--hospital" cx="350" cy="56" r="16" fill="#B3261E" />
           <circle class="mapa__radar" cx="195" cy="131" r="20" fill="#314C3B" />
           <circle cx="195" cy="131" r="10" fill="#314C3B" />
           <g class="pino pino--ubs">
