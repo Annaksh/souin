@@ -2665,6 +2665,35 @@ Na conversa com a Annie, os dois botões ("Sim, tem alguma dessas" e "Não, nenh
 
 ---
 
+## 16/12/2026 — A conversa com a Annie virou o destaque do início (ideia minha)
+
+### Por que mudei (decidido por mim)
+O foco principal do Souin é a **Annie** e a conversa com ela. Mas, na tela inicial, a conversa estava "escondida" no meio de muita coisa:
+- os atalhos **"Minha ficha"** e **"Mapa"** repetiam o que **já existe no menu de baixo**;
+- o **"Onde ser atendido"** (Em casa, UBS, UPA 24h, Emergência) não mudava nada na vida da pessoa: os cartões só levavam ao mapa, e o 192 já está no botão vermelho do topo.
+
+### Como ficou
+- Topo igual: logo **Souin**, botão **192**, "Boa noite!" e "Que bom te ver."
+- Logo abaixo, o **cartão da Annie, grande e centralizado**: a Annie maior (112 px em vez de 64 px), a pergunta **"Como você está se sentindo hoje?"** em letra maior, um convite novo ("Me conte o que você sente. Eu te ajudo a achar o lugar certo para ser atendido.") e o botão **"Conversar com a Annie"** mais alto, com o microfone ao lado.
+- Saíram: os atalhos (Minha ficha e Mapa) e o "Onde ser atendido".
+- **Ficou por enquanto:** o "Perto de você" (decidir depois se tiro).
+
+### Onde mudou
+- `app.html`: tirei os blocos `atalhos` e `lugares` da tela `#inicio`; o cartão `annie-chama` ganhou a frase de convite e a classe nova `annie-chama__avatar`.
+- `css/app.css`: o cartão da Annie passou de "Annie ao lado do balão" (`display: flex`) para "tudo empilhado e centralizado" (`display: grid` + `justify-items: center` + `text-align: center`). Apaguei os estilos `.atalho...` e `.lugar...`, que não eram mais usados.
+- Sem JavaScript nesta mudança.
+
+### Testes
+- Fotos da tela inicial antes e depois, no navegador sem janela.
+- **Erro no caminho:** com a janela de 390 px e de 320 px, as fotos saíam **cortadas na direita**. Não era o app: esse navegador sem janela não aceita janela tão estreita e corta a foto. Com a janela de 520 px, a tela apareceu inteira e certa.
+
+### O que aprendi
+- Menos coisas na tela = o principal aparece mais. Se uma coisa já existe no menu, não precisa repetir.
+- `display: flex` põe as coisas **lado a lado**; `display: grid` com uma coluna só põe uma **embaixo da outra**.
+- Quando apago um pedaço do HTML, apago também o CSS dele, para não sobrar "lixo".
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -2681,6 +2710,8 @@ Na conversa com a Annie, os dois botões ("Sim, tem alguma dessas" e "Não, nenh
   - [x] **Telas de pergunta:** dar mais vida (um elemento visual) e deixar o "Voltar" fácil de achar
   - [x] **Rodapé:** acabar com o espaço vazio grande antes dele
   - [ ] Ver se tiro o 2º parágrafo do topo, que repete o passo 03
+  - [x] Tirar os atalhos (Minha ficha, Mapa) e o "Onde ser atendido" do início e aumentar a conversa com a Annie — feito em 16/12
+  - [ ] Decidir se tiro também o "Perto de você" do início
 - [x] Ligar os botões soltos (mapa filtrado, voz, microfone) — feito em 16/12
 - [ ] **POR ÚLTIMO (decidido por mim): arrumar a conversa com a Annie** — textos, nomes e o que ela fala
   - [x] **URGENTE:** "Sim, tem alguma dessas" tem que levar para a **EMERGÊNCIA (192)**, e não para "Procure a UBS" — feito em 16/12

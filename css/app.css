@@ -353,28 +353,39 @@ body:has(.tela:target) .splash {
   box-shadow: var(--sombra);
 }
 
-/* cartão em que a Annie chama para conversar */
+/* cartão em que a Annie chama para conversar: o destaque da tela */
 .annie-chama {
   display: grid;
-  gap: 16px;
+  gap: 18px;
+  padding: 26px 20px 20px;
 }
 
 .annie-chama__fala {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
 }
 
-.annie-chama__fala .avatar {
-  border-color: var(--bege);
+.annie-chama__avatar {
+  width: 112px;
+  height: 112px;
+  padding-top: 10px;
+  border: 4px solid var(--bege);
 }
 
 .annie-chama__fala .balao {
   background: var(--bege);
   box-shadow: none;
-  font-size: 1.15rem;
+  font-size: 1.45rem;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.25;
+}
+
+.annie-chama__convite {
+  max-width: 30ch;
+  color: var(--texto-suave);
+  line-height: 1.45;
 }
 
 .annie-chama__acoes {
@@ -385,129 +396,21 @@ body:has(.tela:target) .splash {
 
 .annie-chama__acoes .botao:first-child {
   flex: 1;
+  min-height: 58px;
   padding-inline: 16px;
+  font-size: 1.1rem;
 }
 
 .botao--redondo {
   flex: none;
-  width: 52px;
-  height: 52px;
+  width: 58px;
+  height: 58px;
   padding: 0;
-}
-
-/* atalhos para a ficha e o mapa */
-.atalhos {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.atalho {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  padding: 14px 12px;
-  border-radius: 18px;
-  background: var(--verde-escuro);
-  color: var(--creme);
-  text-decoration: none;
-  line-height: 1.25;
-}
-
-.atalho b {
-  display: block;
-}
-
-.atalho small {
-  color: var(--salvia);
-  font-size: 0.8rem;
-}
-
-.atalho__icone {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--verde);
 }
 
 .secao-titulo {
   margin-top: 8px;
   font-size: 1.1rem;
-}
-
-/* os 4 lugares em grade de 2 em 2, sem rolar para o lado */
-.lugares {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  list-style: none;
-}
-
-.lugar {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-  padding: 14px;
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--cor) 10%, var(--cartao));
-  color: var(--texto-suave);
-  font-size: 0.9rem;
-}
-
-.lugar b {
-  margin-top: 8px;
-  color: var(--cor);
-  font-size: 1.05rem;
-}
-
-.lugar__icone {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--cor);
-  color: #fff;
-}
-
-/* cartão que liga: o link cobre o cartão todo, então tocar em
-   qualquer parte dele faz a ligação */
-.lugar--liga {
-  position: relative;
-  transition: transform 0.1s;
-}
-
-.lugar__link {
-  color: inherit;
-  text-decoration: none;
-}
-
-.lugar__link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.lugar--liga:active {
-  transform: scale(0.97);
-}
-
-.lugar--liga:has(.lugar__link:focus-visible) {
-  outline: 3px solid var(--cor);
-  outline-offset: 2px;
-}
-
-.lugar--liga strong {
-  color: var(--emergencia);
-}
-
-.lugar__icone .icone {
-  width: 21px;
-  height: 21px;
 }
 
 /* unidade mais perto */
@@ -556,10 +459,9 @@ body:has(.tela:target) .splash {
 
 /* celular bem estreito: tudo um pouco mais compacto */
 @media (max-width: 340px) {
-  .annie-chama__fala .avatar { width: 48px; height: 48px; }
-  .annie-chama__fala .balao { font-size: 1.05rem; }
-  .annie-chama__acoes .botao:first-child { padding-inline: 10px; font-size: 0.95rem; }
-  .atalho { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .annie-chama__avatar { width: 92px; height: 92px; }
+  .annie-chama__fala .balao { font-size: 1.2rem; }
+  .annie-chama__acoes .botao:first-child { padding-inline: 10px; font-size: 1rem; }
 }
 
 .ficticio {
