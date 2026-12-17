@@ -250,6 +250,7 @@ var TIPO_NO_MAPA = { ubs: "ubs", upa: "upa", emergencia: "hospital" };
 function escolherNivel() {
   var queixas = valoresMarcados("queixa");
   var temOutra = escrito("queixa-outra") !== "";
+  var desde = valoresMarcados("queixa-desde")[0] || "";
   var forca = valoresMarcados("queixa-forca")[0] || "";
   var evolucao = valoresMarcados("queixa-evolucao")[0] || "";
   var idade = parseInt(escrito("idade"), 10); // NaN se estiver vazio
@@ -262,6 +263,9 @@ function escolherNivel() {
   if (queixas.indexOf("Machucado ou corte") !== -1) return ["upa", "Machucado ou corte precisa ser visto logo."];
   if (queixas.length === 0 && !temOutra) {
     return ["ubs", "Sem queixa marcada: a UBS cuida das consultas e do acompanhamento."];
+  }
+  if (desde === "Há semanas") {
+    return ["ubs", "O que você sente já dura semanas: vale uma consulta na UBS."];
   }
   var idadeComum = isNaN(idade) || (idade >= 2 && idade < 60);
   if (forca === "Leve" && evolucao !== "Piorando" && idadeComum) {

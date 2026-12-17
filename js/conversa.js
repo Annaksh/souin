@@ -75,16 +75,22 @@ var PASSOS = {
     }
   },
   queixas: {
-    fala: "O que você está sentindo? Pode tocar em mais de um.",
+    fala: function (r) {
+      return (r.quem === "outra" ? "O que essa pessoa está sentindo?" : "O que você está sentindo?") + " Pode tocar em mais de um.";
+    },
     tipo: "varias",
     vai: "desde"
   },
   desde: {
-    fala: "Desde quando?",
+    fala: function (r) {
+      return r.quem === "outra" ? "Desde quando essa pessoa sente isso?" : "Desde quando você sente isso?";
+    },
     opcoes: function () { return emOpcoes(opcoesDaFicha("queixa-desde"), { vai: "forca" }); }
   },
   forca: {
-    fala: "E a força do que você sente?",
+    fala: function (r) {
+      return r.quem === "outra" ? "Quão forte está o que essa pessoa sente?" : "Quão forte está o que você sente?";
+    },
     opcoes: function () { return emOpcoes(opcoesDaFicha("queixa-forca"), { vai: "evolucao" }); }
   },
   evolucao: {
@@ -119,7 +125,7 @@ function emOpcoes(lista, destino) {
 // Os finais de saúde mental (textos do roteiro antigo). Não mexem na ficha.
 var FINAIS_MENTE = {
   mente_crise: {
-    fala: "Você não precisa passar por isso sozinho. Converse agora com alguém preparado para te ouvir: o CVV atende pelo 188, de graça, 24 horas. Se estiver em perigo agora, ligue 192.",
+    fala: "Você não precisa passar por isso sem ajuda. Converse agora com alguém preparado para te ouvir: o CVV atende pelo 188, de graça, 24 horas. Se estiver em perigo agora, ligue 192.",
     ligar: [["188", "Ligar para o CVV (188)", true], ["192", "Ligar para o SAMU (192)", false]]
   },
   mente_caps: {

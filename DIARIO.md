@@ -4209,6 +4209,76 @@ function botaoLixeira(item, linha) {
 ### O que aprendi
 - Um mesmo botão repetido em vários lugares ocupa espaço que poderia ser de outra coisa importante.
 
+## 17/12/2026 — Revisão do roteiro das perguntas (escolhido por mim)
+
+### Onde mudou
+- `js/conversa.js` (as falas das perguntas "queixas", "desde" e "força", e o final de crise)
+- `js/resumo.js` (a regra que escolhe o lugar, na receita `escolherNivel`)
+- `app.html` (duas frases: na tela do nome e no início)
+
+### O que a revisão achou
+- O roteiro estava bem montado: pergunta dos **sinais de alerta antes** de tudo, o caminho emocional pergunta com cuidado sobre **risco de vida** e oferece o CVV (188) e o 192, e bebês e idosos nunca recebem "cuide-se em casa".
+- Foram encontrados 6 pontos. **Escolhi fazer 4** (os textos e a regra das semanas). Os outros dois ficaram para pensar (ver Próximas ideias).
+
+### O que mudou
+1. **Para outra pessoa:** quando o atendimento é "Para outra pessoa", a Annie agora diz "O que **essa pessoa** está sentindo?", "Desde quando **essa pessoa** sente isso?" e "Quão forte está o que **essa pessoa** sente?". Antes ela falava "você" mesmo assim.
+2. **Palavras neutras:**
+   - "Você não precisa passar por isso **sozinho**" → "Você não precisa passar por isso **sem ajuda**".
+   - "o melhor lugar para você **ser atendido**" e "o lugar certo para **ser atendido**" → "para **o seu atendimento**".
+3. **Perguntas mais naturais:** "Desde quando?" → "Desde quando você sente isso?"; "E a força do que você sente?" → "Quão forte está o que você sente?".
+4. **Regra nova: sintoma que dura semanas vai para a UBS.** Antes, quem marcava "Há semanas" + "Leve" + "Igual" recebia "Cuide-se em casa". Agora recebe "Procure a UBS", com o motivo "O que você sente já dura semanas: vale uma consulta na UBS". Se estiver **forte**, continua indo para a UPA (a regra do "forte" vem antes).
+
+### Como funciona (JavaScript)
+
+**As falas que mudam conforme a pessoa**
+
+```js
+  queixas: {
+    fala: function (r) {
+      return (r.quem === "outra" ? "O que essa pessoa está sentindo?" : "O que você está sentindo?") + " Pode tocar em mais de um.";
+    },
+```
+- Antes, `fala` era um **texto fixo** (entre aspas). Agora é uma **receita** (`function`) que monta o texto na hora.
+- `r` são as **respostas anteriores** da conversa. `r.quem` é o que a pessoa respondeu em "Para quem é o atendimento?": `"mim"` ou `"outra"`.
+- `r.quem === "outra" ? A : B` é o "se/senão numa linha": se for para outra pessoa, usa a frase A; senão, a frase B.
+- O `+` junta o pedaço que é igual nos dois casos (" Pode tocar em mais de um.").
+- A pergunta da idade **já funcionava assim** ("Quantos anos essa pessoa tem?"). Só copiei a mesma ideia para as outras.
+- Comparação: é como um **formulário com espaço em branco**: "O que ____ está sentindo?". A receita preenche o espaço com "você" ou "essa pessoa".
+
+**A regra das semanas**
+
+```js
+  var desde = valoresMarcados("queixa-desde")[0] || "";
+```
+- `valoresMarcados("queixa-desde")` pega o que está marcado em "Desde quando" na ficha (vem numa lista).
+- `[0]` pega **o primeiro** da lista (só dá para marcar um).
+- `|| ""` = "se não tiver nada marcado, usa um texto vazio" (para não dar erro depois).
+
+```js
+  if (desde === "Há semanas") {
+    return ["ubs", "O que você sente já dura semanas: vale uma consulta na UBS."];
+  }
+```
+- "Se marcou **Há semanas**, a resposta é **UBS**, com esse motivo."
+- `return` **termina a receita na hora**: as regras de baixo (inclusive a do "cuide-se em casa") nem são olhadas.
+- **A ordem importa.** A receita olha do mais grave para o mais leve: sinais de alerta (192) → forte (UPA) → machucado (UPA) → **semanas (UBS)** → leve (casa) → o resto (UBS). Coloquei a regra das semanas **antes** do "leve", senão o "leve" ganharia primeiro.
+- Comparação: é como uma **fila de perguntas no posto**: a primeira que responder "sim" decide.
+
+### Testes
+- Falas no caso "para mim" e "para outra pessoa": saíram certas nos dois.
+- Conversa de verdade pelo caminho "Para outra pessoa" (Rosa, 72 anos): a Annie perguntou "O que essa pessoa está sentindo?".
+- Regra, com tosse e pessoa de 30 anos (dados fictícios):
+  - há semanas, leve, igual → **UBS** (antes era casa)
+  - há 1 ou 2 dias, leve, igual → **casa** (continua igual)
+  - há semanas, **forte** → **UPA** (o forte vem antes)
+  - há 3 dias ou mais, leve, piorando → UBS
+  - há semanas, leve, melhorando, 70 anos → UBS
+- Nenhum erro na página.
+
+### O que aprendi
+- Num roteiro de saúde, a **ordem** das regras decide tudo: a primeira que bate ganha.
+- Um texto fixo pode virar uma receita quando precisa mudar conforme a resposta.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -4272,7 +4342,10 @@ function botaoLixeira(item, linha) {
   - Solução: cruzar a gravidade com as unidades próximas. Caso leve (verde): agendar na UBS do bairro. Caso médio (amarelo/laranja): mostrar a UPA mais perto com **menos espera**. Combina com o item "Unidades por perto" do dia 18/12.
 - [x] **Histórico de atendimentos** (ideia minha) — feito em 16/12
 - [x] Apagar **um** atendimento do histórico por vez — feito em 17/12 (lixeira do lado de cada um)
-- [ ] Revisar o roteiro das perguntas e os textos dos resultados
+- [x] Revisar o roteiro das perguntas — feito em 17/12 (textos e regra das semanas)
+- [ ] Pensar (e mostrar para alguém da saúde) as duas sugestões que deixei de fora na revisão:
+  - mais sinais de alerta: convulsão, fraqueza ou dormência de um lado do corpo, inchaço na boca ou garganta
+  - bebê com menos de 3 meses e febre ir para a UPA (hoje vai para a UBS)
 - [ ] 17/12: testar todos os caminhos e ajustar a triagem
 - [ ] 18/12: "Unidades por perto" com dados **fictícios** (horário e "movimento agora")
 - [ ] **Separar a página de apresentação e o app** (ideia minha, desenho pronto em `docs/site-e-app-separados-design.md`):
