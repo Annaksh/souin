@@ -33,6 +33,12 @@ function salvarNoHistorico(id, dados) {
   gravarHistorico(lista);
 }
 
+// Apaga só um atendimento: fica com todos, menos o que tem esse id.
+function apagarDoHistorico(id) {
+  var lista = lerHistorico().filter(function (item) { return item.id !== id; });
+  gravarHistorico(lista);
+}
+
 function apagarHistorico() {
   try {
     localStorage.removeItem(CHAVE_HISTORICO);
@@ -82,11 +88,28 @@ function montarHistorico() {
       abrirDoHistorico(item.dados); // está no resumo.js
     });
     var linha = document.createElement("li");
-    linha.append(botao);
+    linha.className = "historico__linha";
+    linha.append(botao, botaoLixeira(item, linha));
     listaHistorico.append(linha);
   });
   telaHistorico.querySelector(".historico__vazio").hidden = lista.length > 0;
   telaHistorico.querySelector(".historico__apagar").hidden = lista.length === 0;
+}
+
+// A lixeira do lado de cada atendimento: apaga só aquele.
+function botaoLixeira(item, linha) {
+  var lixeira = document.createElement("button");
+  lixeira.type = "button";
+  lixeira.className = "historico__lixeira";
+  lixeira.setAttribute("aria-label", "Apagar o atendimento de " + soData(item.dados.data) + ", " + ondeFoi(item.dados.lugar));
+  lixeira.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>';
+  lixeira.addEventListener("click", function () {
+    if (!confirm("Apagar este atendimento?")) return;
+    apagarDoHistorico(item.id);
+    linha.classList.add("historico__linha--saindo"); // o CSS faz a linha sumir
+    setTimeout(montarHistorico, 300); // depois da animação, monta a lista de novo
+  });
+  return lixeira;
 }
 
 telaHistorico.querySelector(".historico__apagar").addEventListener("click", function () {

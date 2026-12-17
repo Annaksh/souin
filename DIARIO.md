@@ -4057,6 +4057,127 @@ document.addEventListener("keydown", function (evento) {
 ### O que aprendi
 - Nem tudo precisa de JavaScript: um link `tel:` já faz o celular ligar.
 
+## 17/12/2026 — Apagar um atendimento do histórico por vez (pedido meu)
+
+### Onde mudou
+- `js/historico.js` (a receita `apagarDoHistorico`, a receita `botaoLixeira` e a linha que monta cada item)
+- `css/app.css` (linha do histórico, a lixeira e a animação de sair)
+- Foto: `docs/esbocos/41-historico-lixeira.png` (e `esboco-51` na pasta Esboços)
+
+### O que mudou
+- Antes só dava para **apagar tudo** ("Apagar histórico").
+- Agora cada atendimento tem uma **lixeira** do lado. Tocando nela, o app pergunta **"Apagar este atendimento?"**. Se a pessoa confirmar, **só aquele** sai: a linha desliza para o lado e some.
+- O "Apagar histórico" continua lá, para apagar tudo de uma vez.
+- Para quem usa leitor de tela, cada lixeira diz **qual** atendimento apaga, por exemplo "Apagar o atendimento de 16/12/2026, UPA Centro".
+
+### Como funciona (JavaScript), linha por linha
+
+**1. Apagar só um da lista guardada**
+
+```js
+function apagarDoHistorico(id) {
+  var lista = lerHistorico().filter(function (item) { return item.id !== id; });
+  gravarHistorico(lista);
+}
+```
+- Cada atendimento guardado tem um `id`, um **número de etiqueta** diferente (já existia, criado pelo `novoIdAtendimento`).
+- `lerHistorico()` pega a lista guardada no celular.
+- `.filter(...)` é a **peneira**: passa por cada item e só deixa ficar os que respondem "sim".
+- A pergunta é `item.id !== id`: "a etiqueta deste item é **diferente** da que eu quero apagar?". `!==` quer dizer **"diferente de"**.
+  - Os outros itens respondem "sim" (são diferentes) e **ficam**.
+  - O item a apagar responde "não" (é igual) e **sai**.
+- `gravarHistorico(lista)` guarda a lista nova no celular, já sem aquele item.
+- Comparação: é como **tirar uma ficha de um fichário** pelo número dela. As outras continuam no lugar.
+
+**2. A lixeira de cada linha**
+
+```js
+function botaoLixeira(item, linha) {
+```
+- Uma receita que **fabrica** a lixeira de um atendimento. Ela recebe o `item` (o atendimento) e a `linha` (o pedaço da tela onde ele aparece).
+
+```js
+  var lixeira = document.createElement("button");
+  lixeira.type = "button";
+  lixeira.className = "historico__lixeira";
+```
+- `document.createElement("button")` **cria um botão novo** (ainda fora da tela).
+- `type = "button"` diz que é um botão comum (não envia formulário).
+- `className` cola a etiqueta que o CSS usa para desenhar a lixeira.
+
+```js
+  lixeira.setAttribute("aria-label", "Apagar o atendimento de " + soData(item.dados.data) + ", " + ondeFoi(item.dados.lugar));
+```
+- `aria-label` é o **nome que o leitor de tela fala**, já que a lixeira é só um desenho, sem texto.
+- O `+` junta os pedaços: "Apagar o atendimento de " + "16/12/2026" + ", " + "UPA Centro".
+- `soData` e `ondeFoi` são receitas que já existiam: uma pega só a data, a outra só o nome do lugar.
+
+```js
+  lixeira.innerHTML = '<svg ...><path d="..." /></svg>';
+```
+- Coloca **o desenho da lixeira** dentro do botão. O `d="..."` são as linhas do desenho (a tampa, o balde e os risquinhos).
+- Aqui pode usar `innerHTML` sem perigo, porque o desenho é **fixo**, escrito por nós. Os textos que vêm do histórico continuam entrando com `textContent`, que é o jeito seguro.
+
+```js
+  lixeira.addEventListener("click", function () {
+    if (!confirm("Apagar este atendimento?")) return;
+```
+- "**Quando** tocarem na lixeira, faça isto."
+- `confirm(...)` abre a **caixinha de pergunta** do celular, com "OK" e "Cancelar". Responde sim (OK) ou não (Cancelar).
+- `!` inverte: se a pessoa **cancelou**, `return` **para tudo aqui**, e nada é apagado.
+
+```js
+    apagarDoHistorico(item.id);
+```
+- Chama a receita da peneira, com a etiqueta **deste** atendimento.
+
+```js
+    linha.classList.add("historico__linha--saindo");
+```
+- Cola na linha a etiqueta que faz o CSS **deslizar a linha para o lado e apagar** (a animação `linha-sai`, de 0,3 segundo).
+
+```js
+    setTimeout(montarHistorico, 300);
+  });
+  return lixeira;
+}
+```
+- `setTimeout(receita, 300)` = "**espere 300 milésimos** (0,3 segundo) e depois rode `montarHistorico`".
+- Por quê esperar? Para dar tempo da animação acontecer **antes** de a lista ser montada de novo (já sem o item).
+- Comparação: é como o **timer do micro-ondas**. Você aperta agora, e ele faz a coisa depois.
+- **Por que `setTimeout` e não "esperar a animação acabar"?** Quem desliga as animações no celular não tem animação nenhuma, então "esperar acabar" ficaria esperando **para sempre**. O timer funciona nos dois casos.
+- `return lixeira` **entrega** o botão pronto para quem pediu.
+
+**3. Onde a lixeira entra**
+
+```js
+    var linha = document.createElement("li");
+    linha.className = "historico__linha";
+    linha.append(botao, botaoLixeira(item, linha));
+```
+- Cada atendimento é um item de lista (`li`).
+- `append(botao, botaoLixeira(...))` coloca **dois botões** dentro da linha: o atendimento (que reabre o resumo, como antes) e, do lado, a lixeira fabricada pela receita.
+
+### O caminho
+1. A pessoa abre o histórico → `montarHistorico` monta uma linha para cada atendimento, cada uma com sua lixeira.
+2. Toca na lixeira do de 16/12 → aparece "Apagar este atendimento?".
+3. **Cancelar** → nada acontece.
+4. **OK** → `apagarDoHistorico("b2")` tira ele da lista guardada → a linha desliza e some → depois de 0,3 s a lista é montada de novo, só com os que sobraram.
+5. Se não sobrar nenhum → aparece a mensagem de histórico vazio e o "Apagar histórico" some (isso já existia).
+
+### Testes
+- Navegador automático (Chromium), com 3 atendimentos **fictícios** (UBS Vila Nova, UPA Centro, Cuide em casa):
+  - **Cancelar** na lixeira da UPA: os 3 continuaram;
+  - **OK** na lixeira da UPA: a linha ganhou a animação de sair e, depois, sobraram só UBS Vila Nova e Cuide em casa, na tela **e** no que fica guardado no celular;
+  - apagando os outros dois: a lista ficou vazia, a mensagem de vazio apareceu e o "Apagar histórico" sumiu;
+  - o nome da lixeira para o leitor de tela saiu certo: "Apagar o atendimento de 16/12/2026, UPA Centro";
+  - nenhum erro na página.
+- Falta testar **no meu celular**.
+
+### O que aprendi
+- Para apagar um item de uma lista, a gente não "arranca" ele: **peneira** a lista e guarda só os que ficam (`filter`).
+- `setTimeout` espera um tempinho antes de fazer algo. Ajuda quando a gente quer que a animação aconteça primeiro.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -4119,7 +4240,7 @@ document.addEventListener("keydown", function (evento) {
   - Problema: o app diz "procure atendimento", mas não diz **onde**.
   - Solução: cruzar a gravidade com as unidades próximas. Caso leve (verde): agendar na UBS do bairro. Caso médio (amarelo/laranja): mostrar a UPA mais perto com **menos espera**. Combina com o item "Unidades por perto" do dia 18/12.
 - [x] **Histórico de atendimentos** (ideia minha) — feito em 16/12
-- [ ] Apagar **um** atendimento do histórico por vez (hoje só dá para apagar tudo)
+- [x] Apagar **um** atendimento do histórico por vez — feito em 17/12 (lixeira do lado de cada um)
 - [ ] Revisar o roteiro das perguntas e os textos dos resultados
 - [ ] 17/12: testar todos os caminhos e ajustar a triagem
 - [ ] 18/12: "Unidades por perto" com dados **fictícios** (horário e "movimento agora")
