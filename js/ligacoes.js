@@ -16,8 +16,8 @@ document.addEventListener("click", function (evento) {
 var temVoz = "speechSynthesis" in window;
 var botaoLerTudo = document.querySelector(".conversa__ler");
 
-// A Annie é menina: vozes femininas em português, da mais natural para a mais simples.
-var vozesPreferidas = ["Francisca", "Thalita", "Google português do Brasil", "Luciana", "Maria"];
+// A Annie é menina: vozes femininas em português. A primeira foi a que eu escolhi.
+var vozesPreferidas = ["Google português do Brasil", "Francisca", "Thalita", "Luciana", "Maria"];
 var vozesMasculinas = /Daniel|Ant[oô]nio|Felipe|Donato|F[aá]bio|J[uú]lio|Humberto|Nicolau|Val[eé]rio/i;
 var vozDaAnnie = null;
 
@@ -94,8 +94,8 @@ function falar(texto, aoTerminar, balao) {
   var fala = new SpeechSynthesisUtterance(texto);
   fala.lang = "pt-BR";
   if (vozDaAnnie) fala.voice = vozDaAnnie;
-  fala.rate = 1.1; // um pouco mais rápida que o normal: soa mais viva
-  fala.pitch = 1.1; // tom um pouco mais agudo, de menina
+  fala.rate = 1.2; // escolhido por mim no teste de vozes
+  fala.pitch = 0.85; // tom um pouco mais grave: soa menos robô
   fala.onend = fala.onerror = function () {
     if (minhaVez !== vezDaFala) return; // já começou outra fala
     esconderFalando();

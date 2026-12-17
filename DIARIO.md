@@ -3648,6 +3648,37 @@ E na hora de falar (dentro de `falar`):
 - Se o app não escolhe a voz, quem escolhe é o navegador, e cada um escolhe diferente.
 - A lista de vozes do Chrome chega atrasada, então é preciso escolher de novo quando ela chegar.
 
+## 17/12/2026 — Escolhi a voz da Annie (feito por mim)
+
+### Onde mudou
+- `js/ligacoes.js`
+
+### O que mudou
+- Abri uma **página de teste de vozes** no Chrome (com todas as vozes em português, uma barrinha de velocidade e outra de tom) e **escolhi sozinha**:
+  - Voz: **Google português do Brasil**
+  - Velocidade: **1,2**
+  - Tom: **0,85** (um pouco mais grave que o normal)
+- A Google português passou a ser a **primeira** da lista de preferidas.
+
+```js
+var vozesPreferidas = ["Google português do Brasil", "Francisca", "Thalita", "Luciana", "Maria"];
+```
+- Só mudou a **ordem** da lista: a que eu escolhi vem primeiro. O resto do caminho é o mesmo da entrada anterior.
+
+```js
+  fala.rate = 1.2;
+  fala.pitch = 0.85;
+```
+- `rate` = velocidade (1 = normal). `pitch` = tom (1 = normal; abaixo de 1 fica mais grave).
+
+### Um erro no caminho
+- Achei que a voz ia ler os sinais ("ponto", "vírgula") e os números de um jeito esquisito, e cheguei a fazer uma "limpeza" do texto que trocava "192" por "1 9 2" e colocava pausas a mais.
+- **Eu disse que ela não lê os sinais** e que eu só queria que ela lesse normal, sem pausas inventadas. Então a limpeza saiu. Se alguma palavra sair errada, eu aviso.
+
+### O que aprendi
+- Antes de "consertar" algo, testar e ouvir de verdade. O que parecia problema não era.
+- Uma página de teste simples ajuda a decidir rápido coisas de gosto, como voz.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -3669,7 +3700,8 @@ E na hora de falar (dentro de `falar`):
 - [x] Ligar os botões soltos (mapa filtrado, voz, microfone) — feito em 16/12
 - [x] **Arrumar a conversa com a Annie** — feito em 17/12: conversa de verdade, que preenche a ficha e indica o lugar
   - [x] **URGENTE:** "Sim, tem alguma dessas" tem que levar para a **EMERGÊNCIA (192)**, e não para "Procure a UBS" — feito em 16/12
-  - [ ] **Ouvir a voz nova da Annie** (de menina) no Chrome e no celular e dizer se gostei
+  - [x] Escolher a voz da Annie no Chrome — feito em 17/12 (Google português, 1,2, tom 0,85)
+  - [ ] Ouvir a voz da Annie no celular (lá as vozes são outras)
   - [ ] **Amanhã:** testar o 🎤 e o 🔊 da conversa nova num celular de verdade (no teste foi com voz e microfone de mentira)
 - [ ] Testar o visual novo e as animações no meu celular e ir ajustando
 - [x] **Ficha: salvar de verdade** no celular (`localStorage`) e fazer o "Apagar ficha" funcionar — feito em 16/12
