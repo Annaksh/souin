@@ -4627,6 +4627,21 @@ No `app.html`, o link único virou onze, nesta ordem: geral, nome, inicio, ficha
 ### O que aprendi
 - Alguns testes só dão para fazer de verdade com o site na internet e num celular: voz, microfone e o QR Code lido por outro aparelho. No computador, eles eram feitos "de mentira".
 
+## 17/12/2026 — PDF com todo o código, para estudar
+
+### Onde
+- Fora do projeto: `Área de Trabalho/Hackathon Saúde/Codigo-do-Souin.pdf` (não vai para o GitHub nem para o site).
+
+### O que é
+- Um PDF de **153 páginas** com **todo o código** do Souin (37 arquivos, 7.991 linhas), organizado para estudar:
+  - **Capa**, **sumário** com o número da página de cada arquivo e um **mapa do projeto** (pastas, qual página carrega qual CSS/JS e o caminho de uma conversa, arquivo por arquivo).
+  - 9 partes: HTML → CSS geral → CSS do site → CSS do app → CSS do QR → JavaScript do app (na ordem em que carrega) → JavaScript das outras páginas → arquivos antigos que não são mais usados → configuração.
+  - Cada arquivo tem uma caixinha explicando **para que ele serve**, e o código vem colorido e com o **número da linha** (igual ao VS Code).
+  - No fim, um apêndice explica as duas **bibliotecas de fora** (QR Code e jsPDF). O código delas não foi impresso: não fomos nós que escrevemos, e uma delas é "espremida" (minificada), nem dá para ler.
+
+### O que aprendi
+- Estudar na **ordem em que o navegador carrega** os arquivos ajuda a entender quem depende de quem: o `conversa.js` vem por último porque usa as funções dos outros.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
