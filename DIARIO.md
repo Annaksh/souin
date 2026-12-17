@@ -2770,6 +2770,16 @@ O foco principal do Souin é a **Annie** e a conversa com ela. Mas, na tela inic
 
 ---
 
+## 16/12/2026 — Tirei a frase "Nada fica guardado" da ficha (decidido por mim)
+
+- No fim da **Minha ficha**, saiu a frase "Nada fica guardado: quem entrar depois encontra a ficha em branco."
+- O botão **"Apagar ficha"** continua lá, sozinho e centralizado.
+- **Onde:** `app.html`, dentro do `<p class="ficha__nota">`.
+- A ficha **continua** começando em branco para cada pessoa; só o texto que explicava isso saiu.
+- As frases parecidas do **resumo** ("Nada fica guardado em servidor...") e do **PDF** ficaram, porque falam de outra coisa (o QR Code).
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
