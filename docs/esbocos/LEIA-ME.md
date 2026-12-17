@@ -52,5 +52,6 @@ Com uma ficha fictícia preenchida (Maria da Silva, 68 anos).
 | `29-inicio-annie-organizada.png` | Início reorganizado: a Annie com o balão dela, uma pergunta só e um botão só. |
 | `30-annie-viva-no-inicio.png` | Annie viva no início, em 3 momentos: primeiro a Annie, depois o balão sai dela, por último a frase e o botão. |
 | `31-annie-falando.png` | Conversa com a voz lendo: a onda verde sai da Annie do topo enquanto ela fala. |
+| `32-toque-nos-botoes.png` | Toque nos botões: a primeira resposta está apertada, um pouco menor e mais escura. |
 
 Todos os dados e unidades nas telas são fictícios.

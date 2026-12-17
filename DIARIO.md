@@ -3763,6 +3763,46 @@ var vozesPreferidas = ["Google português do Brasil", "Francisca", "Thalita", "L
 - A voz do navegador lê o texto, mas não deixa a gente "mandar" na entonação. Dá para ajudar cortando em frases e mudando o tom.
 - Um efeito colateral bom: no Chrome, textos muito compridos às vezes **param no meio**. Cortando em frases, isso não acontece.
 
+## 17/12/2026 — Toque nos botões (escolhido por mim)
+
+### Onde mudou
+- `css/app.css` (bloco novo "toque nos botões", no fim)
+- `js/ligacoes.js` (parte 4, uma linha para o iPhone)
+- Foto: `docs/esbocos/32-toque-nos-botoes.png` (e `esboco-42` na pasta Esboços)
+
+### O que mudou
+- Ao **tocar** em qualquer botão do app (respostas, botões verdes, voltar, menu, a Annie do menu, a pílula do 192), ele **afunda um pouquinho**. Ao **soltar**, volta com uma **molinha**.
+- As **pílulas** que a gente marca (ficha, filtro do mapa, queixas da conversa) dão um **pulinho** quando são marcadas.
+- Quem desliga as animações no celular não vê nada disso (a regra que já existia no `base.css` desliga tudo).
+
+### Como funciona (CSS)
+- `scale: 0.94` deixa o botão com 94% do tamanho enquanto o dedo está em cima (`:active` = "está sendo apertado").
+- Usei **`scale`** e não **`transform`** de propósito. As respostas da conversa já entram com uma animação que usa `transform` e ela "travaria" o `transform` do toque. O `scale` é uma propriedade separada, então os dois não brigam.
+- A volta com molinha vem do `cubic-bezier(0.34, 1.8, 0.64, 1)`. O `1.8` faz o botão passar um pouquinho do tamanho normal e voltar, como uma mola.
+- Ao apertar, o tempo é **0,08 s** (afunda rápido). Ao soltar, **0,35 s** (volta devagarinho, com mola).
+- O pulinho (`@keyframes marcar`) vai de 90% → 108% → 100% do tamanho.
+
+### Como funciona (JavaScript), a linha do iPhone
+
+```js
+document.addEventListener("touchstart", function () {}, { passive: true });
+```
+- `document` é a **página inteira**.
+- `addEventListener("touchstart", ...)` quer dizer "**quando** alguém **encostar o dedo** na tela, faça isto".
+- `function () {}` é uma receita **vazia**: não faz nada!
+- `{ passive: true }` avisa o navegador: "**não vou atrapalhar a rolagem**". Assim a página continua rolando lisinha.
+- **Por que uma receita que não faz nada?** O Safari do iPhone só ativa o `:active` (o "está sendo apertado") se a página estiver **escutando toques**. É como uma campainha que só funciona se tiver alguém em casa: a gente coloca "alguém em casa" só para ela tocar.
+
+### Testes
+- Testei num navegador automático (Chromium):
+  - resposta da conversa **apertada**: tamanho 0,94. **Solta**: volta ao normal.
+  - pílula "A+" da ficha: logo depois de marcar estava em 1,06 (no meio do pulinho) e depois voltou ao normal.
+  - nenhum erro na página.
+- Falta testar **no meu celular**.
+
+### O que aprendi
+- `transform` e `scale` parecem a mesma coisa, mas são propriedades diferentes. Uma animação que trava o `transform` não trava o `scale`.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -3844,4 +3884,4 @@ var vozesPreferidas = ["Google português do Brasil", "Francisca", "Thalita", "L
 - [ ] **Testar o QR Code com outro celular de verdade** (no teste do computador já funcionou) (ele só abre o PDF em outro aparelho quando o site estiver na internet)
 - [ ] 20/12: escrever a descrição da entrega (problema, como ajuda, relevância, tecnologias)
 - [ ] 21/12: revisar tudo e enviar o e-mail para comunidade.techgirls@gmail.com
-- [ ] Mais animações no app: toque nos botões, resultado aparecendo, menu, ficha (prontos em 17/12: mapa, anel no SAMU 192, Annie viva no início e Annie falando)
+- [ ] Mais animações no app: resultado aparecendo, menu, ficha (prontos em 17/12: mapa, anel no SAMU 192, Annie viva no início, Annie falando e toque nos botões)

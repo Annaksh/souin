@@ -1691,3 +1691,45 @@ button.resposta {
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* ---------- toque nos botões ---------- */
+/* ao tocar, o botão afunda um pouquinho; ao soltar, volta com uma molinha.
+   Usa "scale" (e não "transform") para não brigar com as outras animações. */
+.app button,
+.app .botao,
+.resposta,
+.opcao span,
+.voltar-redondo,
+.menu__item,
+.menu__annie,
+.pilula-192 {
+  transition:
+    scale 0.35s cubic-bezier(0.34, 1.8, 0.64, 1), /* a molinha da volta */
+    background 0.15s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.app button:active,
+.app .botao:active,
+.resposta:active,
+.opcao:active span,
+.voltar-redondo:active,
+.menu__item:active,
+.menu__annie:active,
+.pilula-192:active {
+  scale: 0.94;
+  transition-duration: 0.08s; /* afunda rápido */
+}
+
+/* pílula marcada (ficha, filtro do mapa, queixas) dá um pulinho */
+.opcao input:checked + span,
+.chip[aria-pressed="true"] {
+  animation: marcar 0.35s ease;
+}
+
+@keyframes marcar {
+  0% { scale: 0.9; }
+  60% { scale: 1.08; }
+  100% { scale: 1; }
+}

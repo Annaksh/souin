@@ -185,3 +185,7 @@ botaoMic.addEventListener("click", function () {
   };
   ouvido.start();
 });
+
+// ---------- 4. toque nos botões ----------
+// No iPhone, o botão só "afunda" ao toque (CSS :active) se a página escutar toques.
+document.addEventListener("touchstart", function () {}, { passive: true });
