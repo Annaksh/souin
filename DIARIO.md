@@ -2971,6 +2971,89 @@ lista.forEach(function (item) {
 
 ---
 
+## 16/12/2026 — Bug: a UBS mudava depois de "atualizar" (achado por mim)
+
+### O bug
+Eu gerei a minha ficha com uma UBS e, depois de **atualizar**, a UBS do resumo era **outra**. Não pode: se gerei com uma UBS, ela tem que ficar.
+
+### Investigando (antes de mexer em qualquer coisa)
+- Primeiro testei **editar a ficha e salvar de novo** de 11 jeitos (mudar queixa, nome, idade, "Editar minha ficha"...). A UBS **ficou a mesma** em todos. Então não era isso.
+- Depois testei **atualizar a página** (o F5 do computador, ou puxar a tela para baixo no celular) com o resumo aberto. **Aí sim**: a cada atualizada, vinha outra UBS (Jardim das Flores → Vila Nova → Parque das Árvores), e ainda aparecia o aviso "Sua ficha está vazia".
+
+### A causa
+1. Atualizar a página = **entrar de novo** no app.
+2. Como eu decidi, cada entrada começa com a **ficha em branco**, e isso também zera o sorteio.
+3. Mas o endereço continua em `#resumo`, então o app montava um resumo **novo**, com a ficha vazia e um **sorteio novo**.
+- O resumo que eu tinha gerado **não se perdia**: ele estava certo no histórico. O erro era só o que aparecia na tela.
+
+### A correção
+O app agora **lembra o resumo que está na tela** enquanto a aba estiver aberta. Se atualizar a página no resumo, ele mostra **o mesmo** de novo (mesma UBS, mesmo QR Code). A ficha continua começando em branco.
+
+### Onde mudou
+- `js/resumo.js`: as funções novas `lembrarResumoNaTela()` e `resumoLembrado()`, e duas linhas que usam elas.
+
+### Como funciona (JavaScript)
+**`sessionStorage` x `localStorage`:** os dois são "gavetas" do navegador que guardam texto.
+- `localStorage` (a do histórico) é uma **gaveta de casa**: fica lá até alguém apagar.
+- `sessionStorage` é uma **gaveta de mesa de restaurante**: vale **enquanto você está sentado** (a aba aberta). Atualizar a página não esvazia; **fechar a aba** esvazia. Perfeito para "lembrar o que está na tela agora".
+
+```js
+var CHAVE_RESUMO_NA_TELA = "souin-resumo-na-tela";
+```
+- A etiqueta da gaveta.
+
+```js
+function lembrarResumoNaTela(dados) {
+  try {
+    if (dados) sessionStorage.setItem(CHAVE_RESUMO_NA_TELA, JSON.stringify(dados));
+    else sessionStorage.removeItem(CHAVE_RESUMO_NA_TELA);
+  } catch (erro) {
+  }
+}
+```
+- `if (dados)`: "**se** recebi um resumo...". Então `setItem` guarda ele na gaveta (o `JSON.stringify` dobra o resumo em texto).
+- `else ... removeItem(...)`: "**se não** (recebi `null`)": esvazia a gaveta. Isso acontece quando o resumo é de uma ficha **vazia**: não tem nada para lembrar.
+- `try/catch`: se o navegador não deixar usar a gaveta, o app segue sem lembrar, sem travar.
+
+```js
+function resumoLembrado() {
+  try {
+    return JSON.parse(sessionStorage.getItem(CHAVE_RESUMO_NA_TELA));
+  } catch (erro) {
+    return null;
+  }
+}
+```
+- Abre a gaveta e **desdobra** o texto de volta em resumo (`JSON.parse`). Se a gaveta está vazia, vem `null` (nada).
+
+```js
+mostrarModo(antigo, dados.data);
+lembrarResumoNaTela(fichaVazia ? null : dados);
+```
+- Toda vez que um resumo aparece na tela, ele é lembrado. O `? :` é um "se/senão" curtinho: "a ficha está vazia? Então lembre `null` (nada); se não, lembre os `dados`".
+
+```js
+if (location.hash === "#resumo") guardadoParaAbrir = resumoLembrado();
+aoTrocarTela();
+```
+- Isto roda **quando a página abre** (inclusive ao atualizar).
+- "Se a página abriu **já no resumo**, pegue o resumo lembrado e deixe o **bilhete** `guardadoParaAbrir`". É o mesmo bilhete do histórico: o resumo usa esses dados em vez de montar um novo da ficha vazia.
+- O caminho: atualizar → página abre em `#resumo` → `resumoLembrado()` pega o resumo da gaveta → vira bilhete → `aoTrocarTela()` → `montarResumo()` lê o bilhete → mostra a **mesma UBS e o mesmo QR**.
+- Como a ficha está em branco depois de atualizar, o resumo volta no jeito de "atendimento" (com a data, sem "Editar minha ficha").
+
+### Testes
+- Teste novo no navegador: gerei a ficha e atualizei a página 3 vezes: **a mesma UBS e o mesmo QR Code** nas 3. O histórico continuou com 1 item. A ficha continuou em branco.
+- Ficha vazia de propósito → atualizar **não** traz um resumo antigo de volta.
+- Rodei de novo os testes de antes: os 18 do histórico, os 11 jeitos de editar e o teste da gaveta. Tudo certo.
+- **Antes de corrigir**, o teste novo **falhou** (outra UBS a cada atualizada). Isso prova que ele pega o bug.
+
+### O que aprendi
+- **Investigar antes de consertar:** eu achava que era "editar a ficha", mas era "atualizar a página". Se eu tivesse mexido no sorteio, não teria resolvido nada.
+- `sessionStorage` lembra só enquanto a aba está aberta; `localStorage` lembra para sempre.
+- Uma decisão (a ficha em branco a cada entrada) pode criar um efeito que a gente não esperava em outra tela.
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):

@@ -358,6 +358,7 @@ async function montarResumo() {
     }
   }
   mostrarModo(antigo, dados.data);
+  lembrarResumoNaTela(fichaVazia ? null : dados);
   var link = linkDoPDF(await empacotar(dados));
   var qr = criarQR(link); // o QR leva o link que abre o PDF
   atual = { dados: dados, qr: qr, link: link };
@@ -392,11 +393,35 @@ function mostrarModo(antigo, data) {
   tela.querySelector(".resumo__editar").hidden = antigo; // a ficha de agora é outra
 }
 
+// Atualizar a página zera a ficha (cada entrada começa em branco). Para o
+// resumo na tela não virar outro (outra UBS), ele fica lembrado só
+// enquanto a aba estiver aberta (sessionStorage) e volta igualzinho.
+var CHAVE_RESUMO_NA_TELA = "souin-resumo-na-tela";
+
+function lembrarResumoNaTela(dados) {
+  try {
+    if (dados) sessionStorage.setItem(CHAVE_RESUMO_NA_TELA, JSON.stringify(dados));
+    else sessionStorage.removeItem(CHAVE_RESUMO_NA_TELA);
+  } catch (erro) {
+    // navegador que não deixa guardar: segue sem lembrar
+  }
+}
+
+function resumoLembrado() {
+  try {
+    return JSON.parse(sessionStorage.getItem(CHAVE_RESUMO_NA_TELA));
+  } catch (erro) {
+    return null;
+  }
+}
+
 function aoTrocarTela() {
   if (location.hash === "#resumo") montarResumo();
 }
 
 window.addEventListener("hashchange", aoTrocarTela);
+// abriu (ou atualizou) a página já no resumo: mostra o mesmo de antes
+if (location.hash === "#resumo") guardadoParaAbrir = resumoLembrado();
 aoTrocarTela();
 
 // ---------- 4. os botões ----------
