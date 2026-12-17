@@ -2762,6 +2762,14 @@ O foco principal do Souin é a **Annie** e a conversa com ela. Mas, na tela inic
 
 ---
 
+## 16/12/2026 — Fotos na minha pasta de esboços (pedido meu)
+
+- Eu já tinha uma pasta de esboços: **Área de Trabalho > Hackathon Saúde > Esboços**, com os esboços 1 a 10.
+- As fotos novas entraram lá **seguindo o meu jeito de dar nome**: `esboco-11-...` até `esboco-25-...`. Nenhuma foto antiga foi trocada.
+- A pasta repetida "Souin - esbocos" da Área de Trabalho foi apagada. As fotos também continuam em `docs/esbocos/` no projeto.
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
