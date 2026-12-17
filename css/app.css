@@ -2142,3 +2142,52 @@ button.resposta {
   margin: 4px 6px 0 0;
   rotate: 225deg;
 }
+
+/* ---------- telas bem estreitas (como os celulares da página de apresentação) ---------- */
+
+/* o topo da conversa fica grudado em cima: o nome da Annie não some ao rolar */
+.conversa__topo {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--fundo);
+}
+
+/* mapa: os filtros quebram em duas linhas em vez de sair da tela */
+@media (max-width: 360px) {
+  .filtros {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+@media (max-width: 340px) {
+  /* menu: barra mais larga, Annie menor e nomes menores, para "Histórico" caber */
+  .menu {
+    width: calc(100% - 12px);
+    bottom: 8px;
+    padding: 0 4px;
+  }
+
+  .menu__item {
+    font-size: 0.62rem;
+    padding-inline: 1px;
+  }
+
+  .menu__annie {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* conversa: o "Ler tudo" vira só o 🔊 (o leitor de tela ainda lê "Ler tudo") */
+@media (max-width: 300px) {
+  .conversa__ler-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

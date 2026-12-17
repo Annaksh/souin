@@ -4460,6 +4460,45 @@ abrirGrupo(grupos[0], true);
 ### O que continua para o fim de semana
 - Deixar o app **instalável** (PWA), a HostGator e deixar o GitHub **público**.
 
+## 17/12/2026 — Nada cortando nos celulares da página de apresentação (eu percebi)
+
+### Onde mudou
+- `css/app.css` (bloco novo "telas bem estreitas", no fim)
+- `app.html` (o texto "Ler tudo" ganhou uma etiqueta própria)
+- Fotos: `docs/esbocos/45-celular-estreito-conversa.png` e `46-celular-estreito-mapa.png` (e `esboco-55` e `esboco-56` na pasta Esboços)
+
+### O problema (eu percebi)
+- Nos celulares de demonstração da página de apresentação, as coisas estavam **cortando**. O que eu vi primeiro: o **"Histórico"** do menu passava da barra verde.
+- **Por quê:** esses celulares mostram o app de verdade com só **278px** de largura, menos que os celulares pequenos de verdade (320px), que era o menor tamanho que eu tinha testado.
+- Olhando todas as telas nessa largura, achei **três** coisas cortando:
+  1. **Menu:** "Histórico" passando da barra verde.
+  2. **Mapa:** os filtros (Todas, UBS, UPA 24h, Hospital) saindo da tela, com o "UPA 24h" cortado.
+  3. **Conversa:** o topo com o nome da Annie cortado em cima. A conversa rola sozinha para baixo quando chega mensagem nova, e o topo ia junto.
+
+### O que mudou
+1. **Menu (telas de até 340px):** a barra verde ficou um pouco mais larga, a Annie do meio um pouco menor (56px em vez de 64px) e os nomes um pouco menores. Agora "Histórico" cabe.
+2. **Mapa (telas de até 360px):** os filtros **quebram em duas linhas** em vez de sair da tela. Assim todos aparecem.
+3. **Conversa (todas as telas):** o topo (voltar, Annie, "Ler tudo" e a barra "Pergunta 1 de 8") agora fica **grudado em cima**, como em todo app de chat. A conversa rola por baixo dele.
+4. **Conversa (telas de até 300px):** o botão "Ler tudo" mostra **só o 🔊**, para caber numa linha. O leitor de tela continua lendo "Ler tudo".
+
+### Como funciona (HTML e CSS, sem JavaScript)
+- **`@media (max-width: 340px)`** = "só nas telas com **até** 340px de largura". As regras dentro dele não mudam nada nos celulares maiores.
+- **`position: sticky; top: 0`** = "role junto com a página, mas **grude no topo** quando chegar lá". Precisa de um fundo (`background`), senão a conversa apareceria por trás do topo.
+- **`flex-wrap: wrap`** = "se não couber numa linha, **quebra para a linha de baixo**", como as palavras num texto.
+- O "Ler tudo" ganhou uma etiqueta própria (`<span class="conversa__ler-texto">`) só para o CSS poder escondê-lo nas telas bem estreitas, deixando o 🔊 visível. Ele fica escondido **só para os olhos** (o mesmo truque do "so-leitor"): o leitor de tela ainda lê.
+
+### Testes
+- Navegador automático (Chromium), nas larguras 278px (a dos celulares de demonstração), 320px e 400px, nas telas Início, Conversa e Mapa:
+  - "Histórico" dentro da barra verde em todas;
+  - nada passa da largura da tela;
+  - o topo da conversa fica no alto (posição 0), mesmo depois de a conversa rolar;
+  - nenhum erro na página.
+- Antes também conferi Nome, Ficha, Histórico e Emergência em 278px: não tinham nada cortando.
+
+### O que aprendi
+- Os celulares da página de apresentação são **menores** que um celular de verdade. Testar só em 320px não bastava.
+- `position: sticky` é o jeito de fazer um topo que gruda sem tirar ele do lugar.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):

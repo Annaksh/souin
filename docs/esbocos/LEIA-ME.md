@@ -65,5 +65,7 @@ Com uma ficha fictícia preenchida (Maria da Silva, 68 anos).
 | `42-menu-com-historico.png` | Menu de baixo com o Histórico no lugar do 192 (aceso, com o pontinho). |
 | `43-ficha-abre-e-fecha.png` | Ficha com todas as partes fechadas: cada uma mostra o título e o resumo do que foi marcado. |
 | `44-ficha-queixas-aberta.png` | Ficha com só a parte de Queixas aberta, com algumas opções marcadas. |
+| `45-celular-estreito-conversa.png` | Conversa no celular estreito (278px, como na página de apresentação): topo inteiro, "Ler tudo" vira 🔊 e o menu cabe. |
+| `46-celular-estreito-mapa.png` | Mapa no celular estreito: os filtros quebram em duas linhas em vez de sair da tela. |
 
 Todos os dados e unidades nas telas são fictícios.
