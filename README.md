@@ -1,4 +1,4 @@
-# SOUIN?
+# SOUIN
 
 App web que ajuda a pessoa a descobrir **onde buscar atendimento**: em casa, na UBS, na UPA ou na emergência (192). O objetivo é diminuir a superlotação das unidades de saúde. Tem também um caminho de **saúde mental**, com CAPS, CVV (188) e um exercício de respiração.
 
