@@ -647,7 +647,7 @@ body:has(.tela:target) .splash {
 }
 
 /* aviso de emergência nas queixas: só aparece se marcar
-   dor no peito ou falta de ar */
+   um sinal de alerta (as queixas com data-alerta) */
 .queixa__alerta {
   display: none;
   padding: 12px 14px;
@@ -662,8 +662,7 @@ body:has(.tela:target) .splash {
   color: inherit;
 }
 
-.ficha__queixas:has(input[value="Dor no peito"]:checked) .queixa__alerta,
-.ficha__queixas:has(input[value="Falta de ar"]:checked) .queixa__alerta {
+.ficha__queixas:has(input[data-alerta]:checked) .queixa__alerta {
   display: block;
   animation: entrar 0.3s ease both;
 }

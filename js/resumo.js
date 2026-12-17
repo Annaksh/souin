@@ -171,7 +171,8 @@ function listaOuNada(nome, outro, fraseNada) {
   return emLista(minusculasDepois(valoresMarcados(nome)).concat(escrito(outro)));
 }
 
-var ALERTAS = ["Dor no peito", "Falta de ar"]; // as mesmas do aviso vermelho da ficha
+// os sinais de alerta (as queixas com data-alerta na ficha, que mostram o aviso vermelho)
+var ALERTAS = ["Dor no peito", "Falta de ar", "Desmaio ou confusão", "Rosto torto ou fala enrolada", "Sangramento que não para"];
 var SEM_RESPOSTA = "Não informado";
 
 function itensDoResumo() {

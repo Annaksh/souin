@@ -576,8 +576,11 @@
               <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Dor de cabeça" data-frase="cefaleia (dor de cabeça)" /><span>Dor de cabeça</span></label>
               <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Dor de garganta" data-frase="dor de garganta" /><span>Dor de garganta</span></label>
               <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Tosse" data-frase="tosse" /><span>Tosse</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Falta de ar" data-frase="falta de ar (dispneia)" /><span>Falta de ar</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Dor no peito" data-frase="dor torácica (no peito)" /><span>Dor no peito</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Falta de ar" data-frase="falta de ar (dispneia)" data-alerta /><span>Falta de ar</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Dor no peito" data-frase="dor torácica (no peito)" data-alerta /><span>Dor no peito</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Desmaio ou confusão" data-frase="síncope ou confusão mental" data-alerta /><span>Desmaio ou confusão</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Rosto torto ou fala enrolada" data-frase="desvio da face ou fala alterada" data-alerta /><span>Rosto torto ou fala enrolada</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Sangramento que não para" data-frase="sangramento ativo" data-alerta /><span>Sangramento que não para</span></label>
               <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Dor de barriga ou estômago" data-frase="dor abdominal" /><span>Dor de barriga ou estômago</span></label>
               <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Enjoo ou vômito" data-frase="náuseas ou vômitos" /><span>Enjoo ou vômito</span></label>
               <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Diarreia" data-frase="diarreia" /><span>Diarreia</span></label>
@@ -587,9 +590,9 @@
               <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Machucado ou corte" data-frase="ferimento ou trauma" /><span>Machucado ou corte</span></label>
               <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Manchas ou coceira na pele" data-frase="lesões ou coceira na pele" /><span>Manchas ou coceira na pele</span></label>
             </div>
-            <!-- aparece se marcar dor no peito ou falta de ar -->
+            <!-- aparece se marcar um sinal de alerta (data-alerta) -->
             <p class="queixa__alerta" role="alert">
-              Dor no peito ou falta de ar forte pode ser emergência.
+              Esse sinal pode ser emergência.
               <a href="tel:192">Ligue 192 agora</a>
             </p>
             <label class="ficha__campo"><span>Outra queixa</span><input type="text" name="queixa-outra" placeholder="Escreva aqui" /></label>
