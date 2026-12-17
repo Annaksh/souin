@@ -62,5 +62,6 @@ Com uma ficha fictícia preenchida (Maria da Silva, 68 anos).
 | `39-ficha-parte-feita.png` | Ficha com o nome escrito: o ícone de "Sobre você" ficou verde e ganhou o selinho ✓. |
 | `40-numeros-uteis.png` | Início com os números úteis: 192 SAMU, 193 Bombeiros, 188 CVV e 136 Disque Saúde, para tocar e ligar. |
 | `41-historico-lixeira.png` | Histórico com uma lixeira do lado de cada atendimento, para apagar um por vez. |
+| `42-menu-com-historico.png` | Menu de baixo com o Histórico no lugar do 192 (aceso, com o pontinho). |
 
 Todos os dados e unidades nas telas são fictícios.

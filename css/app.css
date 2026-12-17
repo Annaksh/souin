@@ -1590,7 +1590,8 @@ button.resposta {
 /* o item da tela aberta fica aceso */
 .app:has(#mapa:target) .menu__item[href="#mapa"],
 .app:has(#ficha:target) .menu__item[href="#ficha"],
-.app:has(#inicio:target) .menu__item[href="#inicio"] {
+.app:has(#inicio:target) .menu__item[href="#inicio"],
+.app:has(#historico:target) .menu__item[href="#historico"] {
   color: var(--creme);
 }
 
@@ -1875,13 +1876,15 @@ button.resposta {
 
 .app:has(#mapa:target) .menu__item[href="#mapa"]::after,
 .app:has(#ficha:target) .menu__item[href="#ficha"]::after,
-.app:has(#inicio:target) .menu__item[href="#inicio"]::after {
+.app:has(#inicio:target) .menu__item[href="#inicio"]::after,
+.app:has(#historico:target) .menu__item[href="#historico"]::after {
   scale: 1;
 }
 
 .app:has(#mapa:target) .menu__item[href="#mapa"] svg,
 .app:has(#ficha:target) .menu__item[href="#ficha"] svg,
-.app:has(#inicio:target) .menu__item[href="#inicio"] svg {
+.app:has(#inicio:target) .menu__item[href="#inicio"] svg,
+.app:has(#historico:target) .menu__item[href="#historico"] svg {
   animation: item-pula 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 

@@ -4178,6 +4178,37 @@ function botaoLixeira(item, linha) {
 - Para apagar um item de uma lista, a gente não "arranca" ele: **peneira** a lista e guarda só os que ficam (`filter`).
 - `setTimeout` espera um tempinho antes de fazer algo. Ajuda quando a gente quer que a animação aconteça primeiro.
 
+## 17/12/2026 — Histórico no menu, no lugar do 192 (ideia minha)
+
+### Onde mudou
+- `app.html` (o último item do menu de baixo)
+- `css/app.css` (as regras do item aceso, do pontinho e do pulinho ganharam o Histórico)
+- Foto: `docs/esbocos/42-menu-com-historico.png` (e `esboco-52` na pasta Esboços)
+
+### O problema (eu percebi)
+- O **histórico** ficava escondido: só dava para chegar nele pelo botão que aparece depois de salvar a ficha.
+- Ao mesmo tempo, o **192** aparecia **três vezes** na tela inicial: na pílula vermelha do topo, no cartão dos números úteis e no menu de baixo.
+
+### O que mudou
+- No menu de baixo, o item **"192"** virou **"Histórico"**, com um ícone de relógio com uma setinha voltando (o desenho comum de "histórico").
+- Ele funciona como os outros itens: quando o histórico está aberto, o item fica **aceso**, ganha o **pontinho** embaixo e dá o **pulinho**.
+- O 192 continua fácil de achar: a **pílula vermelha** no topo do início, o cartão **192 SAMU** dos números úteis e os botões de ligar nos resultados de emergência.
+- O botão "Ver histórico de atendimentos" da ficha continua lá também.
+
+### Como funciona (HTML e CSS, sem JavaScript)
+- O link do item trocou de `href="tel:192"` (ligar) para `href="#historico"` (abrir a tela do histórico).
+- As regras do item aceso diziam "se a tela aberta é o Início, acende o item do Início", e o mesmo para o Mapa e a Ficha. Acrescentei a mesma regra para o Histórico, nas três partes: a cor, o pontinho (`::after`) e o pulinho do ícone (`svg`).
+
+### Testes
+- Navegador automático (Chromium), em 400 e 320px:
+  - a palavra "Histórico" cabe no menu (até no celular de 320px);
+  - tocando nele, abre a tela do histórico;
+  - o item fica aceso (cor creme) e com o pontinho;
+  - nenhum erro na página.
+
+### O que aprendi
+- Um mesmo botão repetido em vários lugares ocupa espaço que poderia ser de outra coisa importante.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
