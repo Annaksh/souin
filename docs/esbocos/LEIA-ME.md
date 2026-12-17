@@ -12,4 +12,17 @@ Fotos das telas, tiradas em 16/12/2026, na ordem das mudanças.
 | `06-inicio-so-a-conversa.png` | **Agora:** o início só com a conversa com a Annie, sem o cartão cobrindo o verde do topo. |
 | `07-conversa-com-a-annie.png` | A conversa com a Annie (pergunta dos sinais de alerta). |
 
+## Como o app está agora (16/12/2026, depois de todas as mudanças)
+
+| Foto | O que mostra |
+|---|---|
+| `08-atual-boas-vindas-nome.png` | Primeira tela: a Annie se apresenta e pergunta o nome. |
+| `09-atual-inicio.png` | Início: só a conversa com a Annie. |
+| `10-atual-conversa-com-a-annie.png` | Conversa: a Annie pergunta pelos sinais de alerta. |
+| `11-atual-resultado-emergencia-192.png` | Resultado quando há sinal grave: "Ligue 192 agora". |
+| `12-atual-resultado-ubs.png` | Resultado sem sinal grave: "Procure a UBS". |
+| `13-atual-ficha-de-saude.png` | Minha ficha (começa em branco para cada pessoa). |
+| `14-atual-mapa-das-unidades.png` | Mapa com as 8 unidades fictícias, em ordem de distância. |
+| `15-atual-resumo-para-a-unidade.png` | Resumo para a unidade, com QR Code que abre o PDF (aqui com a ficha vazia). |
+
 Todos os dados e unidades nas telas são fictícios.

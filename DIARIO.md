@@ -2738,6 +2738,14 @@ O foco principal do Souin é a **Annie** e a conversa com ela. Mas, na tela inic
 
 ---
 
+## 16/12/2026 — Fotos de como o app está agora (pedido meu)
+
+- Tirei fotos das **8 telas principais** como estão depois de todas as mudanças de hoje: boas-vindas, início, conversa, os dois resultados (192 e UBS), ficha, mapa e resumo.
+- Estão em `docs/esbocos/` (números 08 a 15, com "atual" no nome) e numa cópia na **Área de Trabalho**, na pasta "Souin - esbocos", para montar os slides.
+- A foto do resumo saiu com a ficha **vazia** (aviso "Sua ficha está vazia"). Se eu quiser mostrar o resumo cheio nos slides, preciso preencher a ficha antes da foto.
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
