@@ -4593,6 +4593,27 @@ No `app.html`, o link único virou onze, nesta ordem: geral, nome, inicio, ficha
 - Quando um arquivo cresce com "remendos" no fim, vale reorganizar juntando cada remendo com a sua tela.
 - Um estilo que vale para tudo (como o toque) fica num arquivo próprio, e a **posição** dele na lista decide quem ganha.
 
+## 17/12/2026 — Vercel ligada ao GitHub (pedido meu)
+
+### Onde mudou
+- No painel da Vercel: o projeto **souin** agora está **conectado ao repositório** `Annaksh/souin` do GitHub.
+- `.vercelignore` (agora faz parte do repositório)
+
+### O que mudou
+- **Antes:** o site só era atualizado quando alguém rodava o comando de publicar (`vercel deploy --prod`) no meu computador.
+- **Agora:** **todo `git push`** para a branch `main` faz a Vercel **publicar o site sozinha**, direto do GitHub.
+
+### Um cuidado antes de conectar
+- Quem escondia o **DIARIO.md** e a pasta **docs** do site era o arquivo `.vercelignore` (a lista do que **não** vai para o site no ar). Só que ele ficava **só no meu computador**: não ia para o GitHub.
+- Com a Vercel publicando **direto do GitHub**, ela não ia enxergar essa lista, e **o meu diário ia ficar público** em souin.vercel.app/DIARIO.md.
+- Por isso, **antes de conectar**, coloquei o `.vercelignore` no repositório. Ele só tem a lista de nomes (nada pessoal), com um comentário explicando para que serve.
+
+### Testes
+- Depois de conectar, enviei esta entrada do diário com `git push` e conferi que a Vercel publicou sozinha, e que o diário continua **escondido** no site (erro 404).
+
+### O que aprendi
+- Ligar a Vercel ao GitHub muda **de onde** ela pega os arquivos: do GitHub, e não mais do meu computador. Então tudo o que o site precisa (inclusive a lista do que esconder) tem que estar no GitHub.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
