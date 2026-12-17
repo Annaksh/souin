@@ -3062,6 +3062,177 @@ aoTrocarTela();
 
 ---
 
+## 17/12/2026 — A conversa com a Annie virou de verdade (ideia minha)
+
+### O que eu queria (decidido por mim)
+- A conversa tem que ser **de verdade**: cada resposta leva a uma pergunta nova.
+- No fim, a Annie **indica o melhor lugar** e **a ficha já sai pronta** com o que a pessoa contou. Quem não preencher a ficha à mão tem a ficha feita pela conversa.
+- **Escolhi a forma A:** a conversa faz as perguntas **que a ficha precisa**, e **uma regra só** (a da ficha) escolhe o lugar. Assim a pessoa **nunca** recebe duas respostas diferentes (a Annie dizer UPA e o QR Code dizer UBS).
+- Desenho em `docs/conversa-annie-design.md` e plano em `docs/conversa-annie-plano.md`.
+
+### Como ficou
+- **O caminho:** "O que te traz aqui?" → para quem é → (nome da outra pessoa, se for o caso; pode pular) → idade → sinais de alerta → o que sente (tocar em várias queixas e em **Pronto**) → desde quando → força → melhorando/igual/piorando.
+- **No fim:** a Annie fala o lugar e a unidade ("Pelo que você me contou: Procure a UBS. Indico a UBS Bela Vista.") e mostra **Ver meu resumo com QR Code**, **Completar minha ficha** e **Começar de novo**. O resumo entra no **histórico** como sempre.
+- **Sinal de alerta:** vai direto para **"Ligue 192 agora"**, que ganhou o botão **"Ver meu resumo para levar"**.
+- **Saúde mental:** continua na conversa, com o **CVV 188**, o **192** e o **CAPS**, sem mexer na ficha.
+- **Voltar** (a seta do topo) desfaz a última resposta. Abrir a conversa de novo recomeça.
+- A barra mostra "Pergunta X de 8" de verdade.
+- **Para outra pessoa:** o resumo usa o nome **dela** (ou fica sem nome), e **não** o nome de quem abriu o app.
+- **A ficha agora tem 5 sinais de alerta:** "Dor no peito", "Falta de ar" e os novos "Desmaio ou confusão", "Rosto torto ou fala enrolada" e "Sangramento que não para". Todos mostram o aviso vermelho.
+- Saiu a tela fixa "Procure a UBS" (a de mentirinha).
+- 🔊 e 🎤 funcionam com a conversa nova: o 🎤 só responde **sim/não** nas perguntas de sim/não; nas outras, avisa para tocar na resposta. **Ainda falta testar no celular de verdade (amanhã).**
+
+### Onde mudou
+- `js/conversa.js` (**arquivo novo**): o roteiro e a montagem dos balões.
+- `app.html`: o chat começa vazio (o JS preenche), as 3 queixas de alerta novas, o botão "Ver meu resumo para levar", e saiu a tela `#resultado`.
+- `css/app.css`: saíram as animações fixas do exemplo; entraram o balão novo animado, os "chips" das queixas e o campo de digitar.
+- `js/resumo.js`: `ALERTAS` com os 5, e a função nova `nomeDoPaciente()`.
+- `js/ligacoes.js`: "Ouvir" e 🎤 funcionando com os balões criados pelo JS.
+
+### Como funciona (JavaScript)
+
+#### 1. O roteiro é um "mapa de perguntas"
+```js
+var PASSOS = {
+  quem: {
+    fala: "Para quem é o atendimento?",
+    opcoes: [
+      { texto: "Para mim", valor: "mim", vai: "idade" },
+      { texto: "Para outra pessoa", valor: "outra", vai: "nome_outro" }
+    ]
+  },
+  ...
+};
+```
+- `PASSOS` é um **caderno** em que cada página tem um nome (`quem`, `idade`, `alerta`...).
+- `fala`: o que a Annie pergunta.
+- `opcoes`: os botões de resposta. Cada um tem o `texto` (o que aparece), o `valor` (o que o app guarda) e **para onde vai**: `vai: "idade"` = "a próxima página é a `idade`".
+- Algumas respostas têm `fim: "ficha"` em vez de `vai`: é a **última** pergunta.
+- É como um **livro-jogo**: "se escolher A, vá para a página 12; se escolher B, vá para a 30".
+
+```js
+function opcoesDaFicha(nome) {
+  return Array.from(ficha.querySelectorAll('input[name="' + nome + '"]')).map(function (campo) {
+    return campo.value;
+  });
+}
+```
+- As opções de "desde quando", "força" e "evolução" **não** são escritas duas vezes: a Annie **lê da própria ficha**. Se um dia eu mudar uma opção na ficha, a Annie muda junto.
+- `querySelectorAll(...)`: pega todos os campos com aquele nome. `Array.from`: vira uma lista. `.map(...)`: de cada campo, fica só o `value` (o texto da opção).
+
+#### 2. A conversa é uma lista de respostas
+```js
+var respostas = [];
+
+function passoAtual() {
+  var ultima = respostas[respostas.length - 1];
+  return ultima ? ultima.vai : "inicio";
+}
+```
+- `respostas` guarda **o que a pessoa já respondeu**, em ordem.
+- `respostas.length - 1`: a **posição da última** (a lista começa no 0).
+- "Se existe uma última resposta (`?`), a pergunta da vez é para onde ela manda (`ultima.vai`); se não (`:`), estamos no começo (`"inicio"`)".
+
+```js
+respostas.pop();
+desenhar(false);
+```
+- Isto é o **Voltar**: `pop()` **tira a última resposta** da lista, e o `desenhar` monta o chat de novo. Como o chat é sempre desenhado **a partir da lista**, voltar fica fácil: é como **apagar a última linha** de uma conversa no papel e reler.
+
+#### 3. Responder
+```js
+function responder(passo, valor, texto, destino) {
+  respostas.push({ passo: passo, valor: valor, texto: texto, vai: destino.vai, fim: destino.fim });
+  if (destino.fim === "ficha") {
+    aplicarNaFicha();
+    lugarFinal = lugarPelaFicha();
+  }
+  desenhar(true);
+  if (destino.fim === "ficha" && lugarFinal.nivel === "emergencia") {
+    location.hash = "#emergencia";
+  }
+}
+```
+- `push(...)`: **coloca a resposta no fim** da lista.
+- Se era a **última** pergunta (`fim === "ficha"`): marca a ficha (`aplicarNaFicha`) e pergunta à **regra da ficha** qual é o lugar (`lugarPelaFicha`, que está no `resumo.js`). É a mesma regra do resumo, e com o **mesmo sorteio** da unidade, por isso a Annie e o QR Code dizem a mesma UBS.
+- `desenhar(true)`: redesenha o chat (o `true` = "com animação").
+- Se o lugar é **emergência**, troca o endereço para `#emergencia`, que abre a tela "Ligue 192 agora".
+
+#### 4. Marcar a ficha
+```js
+function marcarGrupo(nome, valores) {
+  ficha.querySelectorAll('input[name="' + nome + '"]').forEach(function (campo) {
+    campo.checked = valores.indexOf(campo.value) !== -1;
+  });
+}
+```
+- Passa por **cada opção** de um grupo da ficha (ex.: todas as queixas).
+- `valores.indexOf(campo.value)`: procura a opção na lista de respostas. Se **não acha**, dá `-1`.
+- `!== -1` = "achou". Então: **marca** o que foi respondido e **desmarca** o resto. É por isso que conversar de novo **troca** as queixas, em vez de somar.
+
+```js
+if (r.quem === "outra") {
+  ficha.querySelector('[name="nome"]').value = r.nome_outro || "";
+  ficha.dataset.paraOutra = "1";
+} else {
+  ficha.querySelector('[name="nome"]').value = nomeAgora;
+  delete ficha.dataset.paraOutra;
+}
+```
+- Para **outra pessoa**: o nome da ficha é o nome dela (ou vazio, `|| ""`), e a ficha ganha um **bilhetinho** `data-para-outra`. O resumo lê esse bilhete e **não** usa o nome de quem abriu o app.
+- Para **mim**: usa o nome que a pessoa deu na entrada (`nomeAgora`, do `nome.js`) e **tira** o bilhete (`delete`).
+
+#### 5. A Annie "digitando"
+```js
+if (animar && TEMPO_DIGITANDO > 0) {
+  ... mostra os três pontinhos ...
+  setTimeout(mostrarFala, TEMPO_DIGITANDO);
+} else {
+  mostrarFala();
+}
+```
+- `setTimeout(receita, 900)`: "espere 900 milésimos (quase 1 segundo) e depois faça a receita". Os três pontinhos ficam na tela esse tempinho, e aí aparece a pergunta.
+- Quem pediu para o celular **não fazer animações** (configuração de acessibilidade) recebe `TEMPO_DIGITANDO = 0`: a pergunta aparece na hora.
+
+```js
+vez = vez + 1;
+var minhaVez = vez;
+...
+function mostrarFala() {
+  if (minhaVez !== vez) return;
+```
+- **Cuidado que tive:** se a pessoa tocar em "Voltar" **enquanto** a Annie "digita", a pergunta antiga não pode aparecer depois. Cada desenho ganha um **número de senha** (`vez`). Quando o tempinho acaba, a fala confere: "a senha ainda é a minha?". Se não for, ela **desiste** (`return`).
+
+#### 6. Erro que apareceu no caminho
+- No fim da conversa, eu avisava a ficha "você mudou" com `ficha.dispatchEvent(new Event("change"))`. Deu **erro**: o código da ficha (`aoMudar`) espera que o aviso venha de **um campo** (para achar o grupo dele), e não da ficha inteira.
+- **Correção:** chamar direto a função que reconta as partes, `contarPartes()`.
+- Aprendi: antes de "fingir" um evento, ver **o que quem escuta espera receber**.
+
+#### 7. 🎤 só no sim/não (`ligacoes.js`)
+```js
+var sim = document.querySelector('#conversa .respostas [data-resposta="sim"]');
+var nao = document.querySelector('#conversa .respostas [data-resposta="nao"]');
+if (!sim || !nao) {
+  mostrarRecado("Nesta pergunta, toque na resposta.");
+  return;
+}
+```
+- Os botões de sim/não ganharam uma etiqueta (`data-resposta="sim"` / `"nao"`). O 🎤 procura essas etiquetas. **Sem elas** (ex.: a pergunta das queixas), ele avisa para tocar, em vez de apertar o botão errado.
+
+### Testes (no navegador, comandado por um script, na largura de celular)
+- **Alertas da ficha:** os 5 mostram o aviso vermelho e levam o resumo para emergência.
+- **Conversa (29 conferências):** chama pelo nome; a barra anda; minha resposta vira balão; Voltar desfaz; idade "abc" e "200" não passam; UBS, UPA, casa e emergência; a ficha fica marcada; **o lugar da Annie = o lugar do resumo**; o histórico **atualiza** sem duplicar; conversar de novo **troca** as queixas; outra pessoa com e sem nome; saúde mental (188 e CAPS) sem mexer na ficha; abrir de novo recomeça. Sem nenhum erro de JavaScript.
+- **Voz e microfone** (de mentira): "Ouvir" e "Ler tudo" leem a pergunta nova; 🎤 responde sim e não na pergunta de alerta e avisa nas outras.
+- Rodei de novo os testes antigos (histórico, atualizar a página, a gaveta): tudo certo.
+- Antes de cada parte, o teste **falhou** primeiro (provando que ele pega o problema).
+
+### O que aprendi
+- Uma regra só para decidir evita respostas diferentes para a mesma pessoa.
+- Guardar a conversa como **lista de respostas** e redesenhar a partir dela deixa o "Voltar" simples.
+- Pegar as opções **da própria ficha** evita escrever a mesma coisa em dois lugares.
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -3081,9 +3252,9 @@ aoTrocarTela();
   - [x] Tirar os atalhos (Minha ficha, Mapa) e o "Onde ser atendido" do início e aumentar a conversa com a Annie — feito em 16/12
   - [x] Tirar também o "Perto de você" do início — feito em 16/12
 - [x] Ligar os botões soltos (mapa filtrado, voz, microfone) — feito em 16/12
-- [ ] **POR ÚLTIMO (decidido por mim): arrumar a conversa com a Annie** — textos, nomes e o que ela fala
+- [x] **Arrumar a conversa com a Annie** — feito em 17/12: conversa de verdade, que preenche a ficha e indica o lugar
   - [x] **URGENTE:** "Sim, tem alguma dessas" tem que levar para a **EMERGÊNCIA (192)**, e não para "Procure a UBS" — feito em 16/12
-  - [ ] Testar o 🎤 e o 🔊 num celular de verdade (no teste foi com voz e microfone de mentira)
+  - [ ] **Amanhã:** testar o 🎤 e o 🔊 da conversa nova num celular de verdade (no teste foi com voz e microfone de mentira)
 - [ ] Testar o visual novo e as animações no meu celular e ir ajustando
 - [x] **Ficha: salvar de verdade** no celular (`localStorage`) e fazer o "Apagar ficha" funcionar — feito em 16/12
 - [ ] **Números úteis** na tela inicial, para tocar e ligar (deixei para depois)

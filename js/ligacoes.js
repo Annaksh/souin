@@ -65,7 +65,7 @@ botaoLerTudo.addEventListener("click", function () {
     var quem = balao.classList.contains("balao--eu") ? "Você: " : "";
     partes.push(quem + textoDoBalao(balao)); // textoDoBalao já termina com ponto
   });
-  var respostas = Array.prototype.map.call(document.querySelectorAll("#conversa .resposta"), function (resposta) {
+  var respostas = Array.prototype.map.call(document.querySelectorAll("#conversa .respostas button"), function (resposta) {
     return resposta.textContent.trim();
   });
   partes.push("Responda: " + respostas.join(", ou ") + ".");
@@ -73,11 +73,11 @@ botaoLerTudo.addEventListener("click", function () {
   falar(partes.join(" "), pararDeFalar);
 });
 
-// "Ouvir": lê só o balão onde o botão está.
-document.querySelectorAll(".balao__ouvir").forEach(function (botao) {
-  botao.addEventListener("click", function () {
-    falar(textoDoBalao(botao.closest(".balao")));
-  });
+// "Ouvir": lê só o balão onde o botão está. Um "ouvinte" só, na página
+// inteira, porque os balões da conversa são criados depois (conversa.js).
+document.addEventListener("click", function (evento) {
+  var botao = evento.target.closest(".balao__ouvir");
+  if (botao) falar(textoDoBalao(botao.closest(".balao")));
 });
 
 // Saiu da conversa: a Annie para de falar.
@@ -86,14 +86,21 @@ window.addEventListener("hashchange", function () {
 });
 
 // ---------- 3. responder falando (🎤) ----------
-// Ouve "sim" ou "não" e toca na resposta certa.
+// Ouve "sim" ou "não" e toca na resposta certa. Só nas perguntas de sim/não
+// (as que têm botões com data-resposta="sim" e "nao").
 
-var Reconhecer = window.SpeechRecognition || window.webkitSpeechRecognition;
 var botaoMic = document.querySelector(".falar__mic");
 
 botaoMic.addEventListener("click", function () {
+  var Reconhecer = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Reconhecer) {
     mostrarRecado("Este navegador não ouve a voz. Toque na resposta.");
+    return;
+  }
+  var sim = document.querySelector('#conversa .respostas [data-resposta="sim"]');
+  var nao = document.querySelector('#conversa .respostas [data-resposta="nao"]');
+  if (!sim || !nao) {
+    mostrarRecado("Nesta pergunta, toque na resposta.");
     return;
   }
   pararDeFalar(); // a Annie não pode falar enquanto escuta
@@ -112,9 +119,9 @@ botaoMic.addEventListener("click", function () {
   ouvido.onresult = function (resultado) {
     var dito = resultado.results[0][0].transcript.toLowerCase();
     if (/\bsim\b/.test(dito)) {
-      document.querySelector("#conversa .resposta--forte").click();
+      sim.click();
     } else if (/\bn[aã]o\b/.test(dito)) {
-      document.querySelector("#conversa .resposta:not(.resposta--forte)").click();
+      nao.click();
     } else {
       mostrarRecado("Não entendi. Fale \"sim\" ou \"não\".");
     }
