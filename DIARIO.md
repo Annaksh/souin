@@ -2962,6 +2962,14 @@ lista.forEach(function (item) {
 
 ---
 
+## 16/12/2026 — Tirei a frase do servidor da tela de Resumo (decidido por mim)
+
+- No fim da tela **Resumo para a unidade**, saiu a frase "Nada fica guardado em servidor: os dados vão só dentro do link do QR Code, e o PDF é montado no celular de quem lê."
+- **Onde:** `app.html`, o `<p class="ficticio resumo__nota">` foi apagado (não tinha estilo próprio no CSS).
+- Frases parecidas continuam no **PDF** (`pdf.html`) e no **site de apresentação** (`index.html`).
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
