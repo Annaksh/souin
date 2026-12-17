@@ -180,7 +180,9 @@ menu de baixo: Início · Mapa · [Annie: conversar] · Ficha
 index.html            página do computador
 app.html              o app
 css/base.css          paleta, fontes, botões e peças comuns às duas páginas
-css/app.css           estilo do app
+css/app/              estilo do app, um arquivo por tela
+                      (geral, nome, inicio, ficha, conversa, resultado,
+                      mapa, resumo, menu, historico, toque)
 css/site/             estilo da página do computador, um arquivo por parte
                       (geral, topo, destaque, secoes, rodape)
 js/roteiro.js         perguntas, resultados e textos da Annie

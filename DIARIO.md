@@ -4548,6 +4548,51 @@ No `index.html`, o link único virou cinco:
 - Separar o CSS **por parte da página** (e não por tipo de regra) facilita achar as coisas: tudo do topo fica no arquivo do topo.
 - Ao reorganizar código, o objetivo é **não mudar nada na tela**. Comparar antes e depois prova isso.
 
+## 17/12/2026 — CSS do app separado e organizado (pedido meu)
+
+### Onde mudou
+- **Saiu:** `css/app.css` (um arquivo só, com 2.193 linhas)
+- **Entrou:** a pasta `css/app/`, com um arquivo para cada tela do app
+- `app.html` (os links do CSS, no `<head>`)
+- `docs/especificacao-app-annie.md` (a lista de arquivos)
+
+### O problema
+- O `css/app.css` tinha **todas as telas juntas**, num arquivo de mais de 2 mil linhas.
+- E tudo o que eu acrescentei hoje (toque nos botões, resultado aparecendo, menu animado, ficha animada, números úteis, ficha que abre e fecha, telas estreitas) tinha ido para **o fim do arquivo**, longe da tela de cada um. Para mexer na ficha, por exemplo, era preciso olhar em **três lugares** diferentes.
+
+### O que mudou
+Cada tela tem o seu arquivo. Dentro dele vem primeiro o que já existia e, logo depois, o que entrou hoje para aquela tela:
+
+| Arquivo | O que tem |
+|---|---|
+| `css/app/geral.css` | a página (largura de celular no computador), a troca de telas, o avatar da Annie, a animação de entrada (splash) e o recadinho que aparece e some |
+| `css/app/nome.css` | a tela do nome |
+| `css/app/inicio.css` | a tela de início, a pílula do 192 e os números úteis |
+| `css/app/ficha.css` | a ficha, a ficha animada e a ficha que abre e fecha |
+| `css/app/conversa.css` | a conversa com a Annie e o topo grudado em cima |
+| `css/app/resultado.css` | o fim da conversa e a tela de emergência, com as animações do resultado |
+| `css/app/mapa.css` | o mapa e os filtros |
+| `css/app/resumo.css` | o resumo para levar à unidade |
+| `css/app/menu.css` | o menu de baixo e as animações dele |
+| `css/app/historico.css` | o histórico de atendimentos |
+| `css/app/toque.css` | o toque nos botões (vale para **todas** as telas) |
+
+No `app.html`, o link único virou onze, nesta ordem: geral, nome, inicio, ficha, conversa, resultado, mapa, resumo, menu, historico, toque.
+- **A ordem importa:** quando duas regras mexem na mesma coisa, ganha a que vem **depois**.
+- O **toque** vem **por último de propósito**: ele muda o jeito de várias telas ao mesmo tempo (o botão afundando) e precisa vir depois delas, como era no arquivo antigo.
+- O `css/base.css` continua separado (é dividido com o site e com a página do PDF).
+
+### Como fiz sem quebrar nada
+- Igual ao site: um programinha **cortou o arquivo antigo** nos comentários de cada parte, conferindo antes se cada corte estava no lugar certo.
+- Conferi que **nenhuma linha de regra** se perdeu nem se repetiu: as 407 chaves `{` continuam 407.
+- **Antes de mudar**, "fotografei" o estilo final de cada elemento do app em **10 situações** (as telas do nome, início, conversa, mapa, ficha, histórico, emergência e resumo, mais a ficha com Queixas aberta e o fim da conversa), em **4 larguras** (400, 340, 300 e 278px), com e sem animação: 80 fotos. Para o sorteio das unidades não atrapalhar, deixei o sorteio fixo durante o teste.
+- **Depois de mudar**, fotografei de novo e comparei: **nenhuma diferença no CSS**.
+  - A única coisa que mudou foi o **desenho do QR Code** no resumo. Não é CSS: o QR guarda a data e a hora do resumo, e entre uma foto e a outra passaram alguns minutos.
+
+### O que aprendi
+- Quando um arquivo cresce com "remendos" no fim, vale reorganizar juntando cada remendo com a sua tela.
+- Um estilo que vale para tudo (como o toque) fica num arquivo próprio, e a **posição** dele na lista decide quem ganha.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):

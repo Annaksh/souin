@@ -1,0 +1,408 @@
+/* App da Annie: conversa com a Annie */
+
+/* ---------- 4. conversa ---------- */
+
+.conversa__topo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--bege);
+}
+
+.conversa__topo h1 {
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.conversa__topo p {
+  color: var(--verde-medio);
+  font-size: 0.85rem;
+}
+
+/* botão redondo de voltar, no canto de cima (onde todo app tem) */
+.voltar-redondo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--bege);
+  color: var(--verde-escuro);
+  transition: background 0.15s;
+}
+
+.voltar-redondo:hover {
+  background: var(--salvia);
+}
+
+.conversa__ler {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1.5px solid var(--verde-medio);
+  border-radius: 999px;
+  background: none;
+  color: var(--verde);
+  font: 700 0.85rem var(--fonte);
+  cursor: pointer;
+}
+
+/* lendo em voz alta: o botão fica "aceso" (toque de novo para parar) */
+.conversa__ler[aria-pressed="true"] {
+  background: var(--verde);
+  color: #fff;
+}
+
+/* celular bem estreito: as peças do topo encolhem para caber numa linha */
+@media (max-width: 340px) {
+  .conversa__topo { gap: 8px; padding-inline: 14px; }
+  .conversa__topo .avatar { width: 38px; height: 38px; }
+  .voltar-redondo { width: 38px; height: 38px; margin-left: -4px; }
+  .conversa__ler { padding: 5px 9px; font-size: 0.78rem; }
+}
+
+/* Annie falando: enquanto a voz lê, ela balança de leve e solta "ondas";
+   o balão que está sendo lido ganha um contorno verde */
+.annie-falando .conversa__topo .annie {
+  transform-origin: 50% 100%;
+  animation:
+    annie-fala 0.5s ease-in-out infinite alternate,
+    ondas-fala 1.4s ease-out infinite;
+}
+
+@keyframes annie-fala {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg) translateY(-2px); }
+}
+
+@keyframes ondas-fala {
+  from { box-shadow: 0 0 0 0 rgb(109 140 115 / 60%); }
+  to { box-shadow: 0 0 0 10px rgb(109 140 115 / 0%); }
+}
+
+.balao--lendo {
+  outline: 2px solid var(--verde-medio);
+  outline-offset: 2px;
+}
+
+/* barra de progresso: ocupa a linha de baixo inteira do topo */
+.progresso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  color: var(--verde-medio);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.progresso__barra {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bege);
+  overflow: hidden;
+}
+
+/* a parte cheia: começa um passo antes e anda até o lugar certo */
+.progresso__barra span {
+  display: block;
+  width: var(--feito);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--verde-medio);
+  animation: encher 0.8s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes encher {
+  from { width: calc(var(--feito) - 20%); }
+}
+
+.chat {
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+}
+
+.balao {
+  justify-self: start;
+  max-width: 86%;
+  padding: 12px 15px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--cartao);
+  box-shadow: 0 3px 10px rgb(49 76 59 / 8%);
+}
+
+.balao--eu {
+  justify-self: end;
+  border-radius: 18px 18px 6px 18px;
+  background: var(--verde);
+  color: var(--creme);
+}
+
+.balao__lista {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 4px;
+  padding-left: 20px;
+  font-size: 0.97rem;
+}
+
+.balao__lista li::marker {
+  color: var(--emergencia);
+}
+
+.balao__ouvir {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bege);
+  color: var(--verde-escuro);
+  font: 700 0.85rem var(--fonte);
+  cursor: pointer;
+}
+
+.respostas {
+  display: grid;
+  gap: 10px;
+  padding: 4px 18px 8px;
+}
+
+.resposta {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 12px 20px;
+  border: 2px solid var(--verde-medio);
+  border-radius: 999px;
+  background: var(--cartao);
+  color: var(--verde-escuro);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.resposta:hover {
+  background: var(--bege);
+}
+
+.resposta--forte {
+  border-color: var(--emergencia);
+  color: var(--emergencia);
+}
+
+/* só o que acabou de chegar entra animado (o conversa.js marca) */
+/* botão "Ligar para o SAMU (192)": um anel vermelho sai dele, de novo e de novo,
+   para chamar a atenção (só no 192; o do CVV e o 192 do topo ficam parados) */
+.botao--perigo[href="tel:192"] {
+  animation: anel-192 1.8s ease-out infinite;
+}
+
+@keyframes anel-192 {
+  from { box-shadow: 0 0 0 0 rgb(179 38 30 / 55%); }
+  70%,
+  to { box-shadow: 0 0 0 14px rgb(179 38 30 / 0%); }
+}
+
+.balao--novo,
+.respostas > * {
+  animation: entrar 0.35s ease both;
+}
+
+/* uma observação menor dentro do balão da Annie */
+.balao__nota {
+  margin-top: 6px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+/* as respostas da conversa são botões */
+button.resposta {
+  width: 100%;
+  font: 700 1rem var(--fonte);
+  text-align: left;
+  cursor: pointer;
+}
+
+.resposta--leve {
+  border-color: var(--bege);
+  color: var(--texto-suave);
+}
+
+/* queixas: tocar em uma ou mais */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 10px 16px;
+  border: 2px solid var(--verde-medio);
+  border-radius: 999px;
+  background: var(--cartao);
+  color: var(--verde-escuro);
+  font: 500 0.95rem var(--fonte);
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--verde);
+  background: var(--verde);
+  color: var(--creme);
+}
+
+.chip[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+
+/* campo para digitar (idade, nome, outra queixa) */
+.conversa__digitar {
+  display: flex;
+  gap: 8px;
+}
+
+.conversa__digitar input,
+.conversa__outra {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 18px;
+  border: 2px solid var(--verde-medio);
+  border-radius: 999px;
+  background: var(--cartao);
+  color: var(--verde-escuro);
+  font: 500 1.05rem var(--fonte);
+}
+
+.conversa__enviar {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--verde);
+  color: var(--creme);
+  font: 700 1.3rem var(--fonte);
+  cursor: pointer;
+}
+
+.conversa__fim-botoes {
+  display: grid;
+  gap: 10px;
+}
+
+.conversa__fim-botoes button.botao {
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.conversa__fim-botoes button.botao--claro {
+  border: 2px solid var(--verde-medio);
+}
+
+.conversa__fim-botoes .resultado__denovo {
+  justify-self: center;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* os três pontinhos da Annie digitando */
+.digitando {
+  display: flex;
+  gap: 5px;
+  max-height: 46px;
+  padding: 16px 18px;
+  overflow: hidden;
+}
+
+.digitando span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--verde-medio);
+  animation: pontinho 0.9s ease-in-out infinite;
+}
+
+.digitando span:nth-child(2) { animation-delay: 0.15s; }
+.digitando span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes pontinho {
+  0%, 60%, 100% { transform: none; opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* sem animações, os pontinhos nem aparecem (senão ficariam para sempre) */
+@media (prefers-reduced-motion: reduce) {
+  .digitando { display: none; }
+}
+
+.falar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 18px 0;
+  padding: 6px 6px 6px 18px;
+  border-radius: 999px;
+  background: var(--cartao);
+  box-shadow: var(--sombra);
+  color: var(--verde-medio);
+  font-size: 0.95rem;
+}
+
+.falar span {
+  flex: 1;
+}
+
+.falar__mic {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--verde-escuro);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* ouvindo a pessoa: o microfone fica vermelho e pulsa */
+.falar__mic--ouvindo {
+  background: var(--emergencia);
+  animation: ouvir 1s ease-in-out infinite;
+}
+
+@keyframes ouvir {
+  50% { box-shadow: 0 0 0 10px rgb(179 38 30 / 20%); }
+}
+
+/* ---------- telas bem estreitas (como os celulares da página de apresentação) ---------- */
+
+/* o topo da conversa fica grudado em cima: o nome da Annie não some ao rolar */
+.conversa__topo {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--fundo);
+}
+
+/* conversa: o "Ler tudo" vira só o 🔊 (o leitor de tela ainda lê "Ler tudo") */
+@media (max-width: 300px) {
+  .conversa__ler-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

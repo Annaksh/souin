@@ -1,0 +1,126 @@
+/* App da Annie: mapa das unidades */
+
+/* ---------- 6. mapa ---------- */
+
+.tela--mapa {
+  padding: 0 18px 4px;
+}
+
+.mapa__topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.mapa__topo h1 {
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.mapa__topo p {
+  color: var(--verde-medio);
+  font-size: 0.9rem;
+}
+
+.tela--mapa .mapa {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+/* filtros em pílula, numa linha que rola para o lado se não couber */
+.filtros {
+  display: flex;
+  gap: 8px;
+  min-width: 0; /* sem isso, o fieldset estica a página para o lado */
+  margin: 16px -18px 12px;
+  padding: 2px 18px;
+  border: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filtros .opcao span {
+  white-space: nowrap;
+}
+
+.unidades {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.unidade__selo {
+  justify-self: start;
+  margin-bottom: 2px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--bege);
+  color: var(--verde);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.movimento--medio { color: var(--upa); }
+.movimento--cheio { color: var(--emergencia); }
+
+/* filtro escolhido: as outras unidades somem da lista
+   e os alfinetes delas ficam apagadinhos no mapa */
+.tela--mapa:has(#filtro-ubs:checked) .unidade:not(.unidade--ubs),
+.tela--mapa:has(#filtro-upa:checked) .unidade:not(.unidade--upa),
+.tela--mapa:has(#filtro-hospital:checked) .unidade:not(.unidade--hospital) {
+  display: none;
+}
+
+.pino {
+  transition: opacity 0.25s;
+}
+
+.tela--mapa:has(#filtro-ubs:checked) .pino:not(.pino--ubs),
+.tela--mapa:has(#filtro-upa:checked) .pino:not(.pino--upa),
+.tela--mapa:has(#filtro-hospital:checked) .pino:not(.pino--hospital) {
+  opacity: 0.2;
+}
+
+/* caminho pontilhado e anel piscando: vão até o tipo do filtro
+   (em "Todas", até a UBS mais perto) */
+.mapa__alvo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radar 2.4s ease-out infinite;
+}
+
+.tela--mapa .mapa__caminho--upa,
+.tela--mapa .mapa__caminho--hospital,
+.tela--mapa .mapa__alvo--upa,
+.tela--mapa .mapa__alvo--hospital,
+.tela--mapa:has(#filtro-upa:checked) .mapa__caminho--ubs,
+.tela--mapa:has(#filtro-upa:checked) .mapa__alvo--ubs,
+.tela--mapa:has(#filtro-hospital:checked) .mapa__caminho--ubs,
+.tela--mapa:has(#filtro-hospital:checked) .mapa__alvo--ubs {
+  display: none;
+}
+
+.tela--mapa:has(#filtro-upa:checked) .mapa__caminho--upa,
+.tela--mapa:has(#filtro-upa:checked) .mapa__alvo--upa,
+.tela--mapa:has(#filtro-hospital:checked) .mapa__caminho--hospital,
+.tela--mapa:has(#filtro-hospital:checked) .mapa__alvo--hospital {
+  display: inline;
+}
+
+.mapa__nota {
+  margin-top: 10px;
+}
+
+/* ---------- telas bem estreitas (como os celulares da página de apresentação) ---------- */
+
+/* mapa: os filtros quebram em duas linhas em vez de sair da tela */
+@media (max-width: 360px) {
+  .filtros {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}

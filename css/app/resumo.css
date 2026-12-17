@@ -1,0 +1,185 @@
+/* App da Annie: resumo para levar à unidade */
+
+/* ---------- 7. resumo para a unidade ---------- */
+
+.tela--resumo {
+  display: none;
+  padding: 0 18px 4px;
+}
+
+.tela--resumo:target {
+  display: grid;
+  gap: 14px;
+}
+
+.resumo__topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.resumo__topo h1 {
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.resumo__topo p {
+  color: var(--verde-medio);
+  font-size: 0.9rem;
+}
+
+/* o cartão com o lugar (a cor muda: UBS azul, UPA amarela...) */
+.resumo__cartao {
+  --cor: var(--ubs);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  border-top: 6px solid var(--cor);
+  text-align: center;
+}
+
+.resumo__rotulo {
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.resumo__lugar {
+  color: var(--cor);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.resumo__unidade {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* o porquê do lugar (vem da ficha) */
+.resumo__motivo {
+  margin-top: 4px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.resumo__mapa {
+  margin-top: 2px;
+  color: var(--cor);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.resumo__editar {
+  justify-self: center;
+  padding: 6px;
+  color: var(--verde);
+  font-weight: 700;
+}
+
+/* o QR fica num quadrado branco, para a câmera ler bem */
+.resumo__qr {
+  width: min(100%, 240px);
+  margin-top: 12px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--bege);
+}
+
+.resumo__qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.resumo__dica {
+  max-width: 30ch;
+  margin-top: 6px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.resumo__vazia {
+  padding: 12px 14px;
+  border-left: 4px solid var(--upa);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--upa) 10%, var(--cartao));
+  font-size: 0.95rem;
+}
+
+.resumo__vazia a {
+  color: var(--verde);
+  font-weight: 700;
+}
+
+.resumo__acoes {
+  display: grid;
+  gap: 10px;
+}
+
+/* "hidden" sempre esconde, mesmo com display: grid no CSS */
+.tela--resumo [hidden] {
+  display: none;
+}
+
+/* a anamnese escrita pelo app */
+.resumo__anamnese {
+  display: grid;
+  gap: 10px;
+}
+
+.resumo__anamnese h2 {
+  color: var(--verde);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.resumo__texto {
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+.resumo__itens {
+  display: grid;
+  gap: 12px;
+}
+
+.resumo__itens h2 {
+  color: var(--verde);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* o "Resumo da Annie": rótulo à esquerda, resposta à direita (igual ao site) */
+.resumo__lista {
+  display: grid;
+  grid-template-columns: minmax(0, 36%) 1fr; /* rótulos estreitos: sobra espaço para a resposta */
+  gap: 8px 16px;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.resumo__lista dt {
+  color: var(--texto-suave);
+}
+
+.resumo__lista dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.resumo__lista .alerta {
+  color: var(--emergencia);
+  font-weight: 700;
+}
+
+.resumo__explica {
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+}

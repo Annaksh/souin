@@ -1,0 +1,449 @@
+/* App da Annie: ficha de saúde */
+
+/* ---------- 5. ficha de saúde ---------- */
+
+.ficha__topo {
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px 8px;
+}
+
+.ficha__voltar {
+  justify-self: start;
+  color: var(--verde);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ficha__topo h1 {
+  font-size: 1.75rem;
+}
+
+.ficha__annie {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.ficha__annie .balao {
+  min-width: 0;
+}
+
+.ficha {
+  display: grid;
+  gap: 12px;
+  padding: 6px 18px 12px;
+}
+
+.ficha__grupo {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  border: 0;
+}
+
+.ficha__titulo {
+  float: left; /* faz a legenda ficar dentro do cartão */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.ficha__titulo + * {
+  clear: both;
+}
+
+.ficha__icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bege);
+  color: var(--verde);
+}
+
+.ficha__icone .icone {
+  width: 20px;
+  height: 20px;
+}
+
+/* parte preenchida (algo marcado ou escrito): o ícone fica verde */
+.ficha__icone {
+  transition: background 0.25s, color 0.25s;
+}
+
+.ficha__grupo:has(input:checked) .ficha__icone,
+.ficha__grupo:has(input[type="text"]:not(:placeholder-shown)) .ficha__icone,
+.ficha__grupo:has(input[type="tel"]:not(:placeholder-shown)) .ficha__icone,
+.ficha__grupo:has(input[type="number"]:not(:placeholder-shown)) .ficha__icone,
+.ficha__grupo:has(select option:checked:not([value=""])) .ficha__icone,
+.ficha__grupo:has(textarea:not(:placeholder-shown)) .ficha__icone {
+  background: var(--verde);
+  color: var(--creme);
+}
+
+/* a barra de quanto falta acompanha a rolagem, grudada no alto */
+.ficha__progresso {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 -18px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--bege);
+  background: var(--fundo);
+}
+
+.ficha__progresso .progresso__barra span {
+  transition: width 0.4s ease;
+}
+
+.ficha__ajuda {
+  margin-top: -4px;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+/* opções em forma de pílula: tocar marca e desmarca */
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.opcao span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--salvia);
+  border-radius: 999px;
+  background: var(--cartao);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.opcao input:checked + span {
+  border-color: var(--verde);
+  background: var(--verde);
+  color: var(--creme);
+}
+
+.opcao input:checked + span::before {
+  content: "✓";
+  margin-right: 6px;
+}
+
+.opcao input:focus-visible + span {
+  outline: 3px solid var(--verde-escuro);
+  outline-offset: 2px;
+}
+
+/* campos de escrever */
+.ficha__campo {
+  display: grid;
+  gap: 4px;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.ficha__campo input,
+.ficha__campo select,
+.ficha__campo textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid var(--salvia);
+  border-radius: 14px;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 500 1rem var(--fonte);
+}
+
+.ficha__campo select {
+  cursor: pointer;
+}
+
+/* campo de várias linhas: a pessoa pode puxar para ficar mais alto */
+.ficha__campo textarea {
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.ficha__campo input:focus,
+.ficha__campo select:focus,
+.ficha__campo textarea:focus {
+  border-color: var(--verde);
+  outline: none;
+}
+
+/* aviso de emergência nas queixas: só aparece se marcar
+   um sinal de alerta (as queixas com data-alerta) */
+.queixa__alerta {
+  display: none;
+  padding: 12px 14px;
+  border-left: 4px solid var(--emergencia);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--emergencia) 10%, var(--cartao));
+  color: var(--emergencia);
+  font-weight: 700;
+}
+
+.queixa__alerta a {
+  color: inherit;
+}
+
+.ficha__queixas:has(input[data-alerta]:checked) .queixa__alerta {
+  display: block;
+  animation: entrar 0.3s ease both;
+}
+
+/* idade: o número e a palavra "anos" do lado */
+.campo-anos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.campo-anos input {
+  width: 120px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.campo-anos b {
+  font-size: 1.05rem;
+}
+
+/* dois campos lado a lado (dose e vezes; parentesco e telefone) */
+.ficha__dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* pergunta pequena no meio de uma parte */
+.ficha__pergunta {
+  margin-top: 4px;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+/* cada remédio é um bloquinho; do 2º em diante, uma linha separa */
+.remedios {
+  display: grid;
+  gap: 14px;
+}
+
+.remedio {
+  display: grid;
+  gap: 10px;
+}
+
+.remedio + .remedio {
+  padding-top: 14px;
+  border-top: 2px dashed var(--bege);
+  animation: entrar 0.35s ease both;
+}
+
+.ficha__mais {
+  justify-self: start;
+  padding: 10px 16px;
+  border: 2px dashed var(--salvia);
+  border-radius: 999px;
+  background: none;
+  color: var(--verde);
+  font: 700 0.95rem var(--fonte);
+  cursor: pointer;
+}
+
+.ficha__mais:hover {
+  border-color: var(--verde);
+  background: var(--bege);
+}
+
+/* celular bem estreito: os campos lado a lado ficam um embaixo do outro */
+@media (max-width: 340px) {
+  .ficha__dupla { grid-template-columns: 1fr; }
+}
+
+.ficha__nota {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.ficha__apagar {
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--emergencia);
+  font: 700 0.9rem var(--fonte);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- ficha animada ---------- */
+
+/* 1. ao abrir: a Annie chega, o balão sai dela e os cartões entram um depois do outro */
+#ficha:target .ficha__annie .annie {
+  animation: balao-chega 0.5s 0.1s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+#ficha:target .ficha__annie .balao {
+  transform-origin: 0 50%;
+  animation: balao-chega 0.45s 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+#ficha:target .ficha__grupo {
+  animation: entrar 0.45s 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#ficha:target .ficha__grupo:nth-of-type(1) { animation-delay: 0.5s; }
+#ficha:target .ficha__grupo:nth-of-type(2) { animation-delay: 0.6s; }
+#ficha:target .ficha__grupo:nth-of-type(3) { animation-delay: 0.7s; }
+
+/* 2. parte preenchida: o ícone (que já fica verde) dá um pulinho e ganha um ✓ */
+.ficha__icone {
+  position: relative;
+}
+
+.ficha__icone::after {
+  content: "✓";
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--cartao);
+  border-radius: 50%;
+  background: var(--verde-escuro);
+  color: var(--creme);
+  font-size: 0.6rem;
+  font-weight: 700;
+  scale: 0; /* escondido até a parte ficar preenchida */
+  transition: scale 0.35s 0.15s cubic-bezier(0.34, 1.8, 0.64, 1);
+}
+
+.ficha__grupo:has(input:checked) .ficha__icone,
+.ficha__grupo:has(input[type="text"]:not(:placeholder-shown)) .ficha__icone,
+.ficha__grupo:has(input[type="tel"]:not(:placeholder-shown)) .ficha__icone,
+.ficha__grupo:has(input[type="number"]:not(:placeholder-shown)) .ficha__icone,
+.ficha__grupo:has(select option:checked:not([value=""])) .ficha__icone,
+.ficha__grupo:has(textarea:not(:placeholder-shown)) .ficha__icone {
+  animation: parte-feita 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ficha__grupo:has(input:checked) .ficha__icone::after,
+.ficha__grupo:has(input[type="text"]:not(:placeholder-shown)) .ficha__icone::after,
+.ficha__grupo:has(input[type="tel"]:not(:placeholder-shown)) .ficha__icone::after,
+.ficha__grupo:has(input[type="number"]:not(:placeholder-shown)) .ficha__icone::after,
+.ficha__grupo:has(select option:checked:not([value=""])) .ficha__icone::after,
+.ficha__grupo:has(textarea:not(:placeholder-shown)) .ficha__icone::after {
+  scale: 1;
+}
+
+@keyframes parte-feita {
+  0% { scale: 1; }
+  40% { scale: 1.25; rotate: -8deg; }
+  100% { scale: 1; rotate: 0deg; }
+}
+
+/* 3. ficha completa: um brilho passa pela barra (o ficha.js cola "progresso--completo") */
+.progresso--completo .progresso__barra span {
+  background:
+    linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 55%) 50%, transparent 70%) no-repeat,
+    var(--verde);
+  background-size: 50% 100%, auto;
+  animation: brilho-barra 1.2s 0.4s ease-in-out 2 both;
+}
+
+@keyframes brilho-barra {
+  from { background-position: -100% 0, 0 0; }
+  to { background-position: 200% 0, 0 0; }
+}
+
+/* 4. ficha completa: o botão de salvar dá um pulinho, chamando */
+.ficha:has(.progresso--completo) button[type="submit"] {
+  animation: chamar 0.6s 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes chamar {
+  40% { scale: 1.06; }
+  100% { scale: 1; }
+}
+
+/* ---------- ficha que abre e fecha ---------- */
+/* fechada, cada parte mostra só o título e o resumo do que foi marcado */
+
+.ficha__grupo {
+  scroll-margin-top: 64px; /* ao abrir, a barra de progresso não cobre o título */
+}
+
+.ficha__grupo:not(.ficha__grupo--aberto) > :not(legend) {
+  display: none;
+}
+
+/* ao abrir, o conteúdo desce suave */
+.ficha__grupo--aberto > :not(legend) {
+  animation: entrar 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* o título inteiro é o botão de abrir e fechar */
+.ficha__abrir {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ficha__textos {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+/* o resumo fica numa linha só; o que não cabe vira "..." */
+.ficha__resumo {
+  overflow: hidden;
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ficha__grupo--aberto .ficha__resumo {
+  display: none; /* aberta, o que foi marcado já está à vista */
+}
+
+/* a setinha: aponta para baixo fechada e para cima aberta */
+.ficha__seta {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin: 0 6px 4px 0;
+  border-right: 2px solid var(--verde-medio);
+  border-bottom: 2px solid var(--verde-medio);
+  rotate: 45deg;
+  transition: rotate 0.3s ease, margin 0.3s ease;
+}
+
+.ficha__grupo--aberto .ficha__seta {
+  margin: 4px 6px 0 0;
+  rotate: 225deg;
+}
