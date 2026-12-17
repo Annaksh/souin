@@ -4698,9 +4698,9 @@ No `app.html`, o link único virou onze, nesta ordem: geral, nome, inicio, ficha
 - [ ] 18/12: "Unidades por perto" com dados **fictícios** (horário e "movimento agora")
 - [ ] **Separar a página de apresentação e o app** (ideia minha, desenho pronto em `docs/site-e-app-separados-design.md`):
   - [x] Tirar o pulo automático do celular para o app (a página aparece no celular também) — feito em 17/12
-  - [ ] 19–20/12: botão "Instalar o Souin" na página (e passo a passo para iPhone)
+  - [ ] **Sexta 18/12 à noite:** botão "Instalar o Souin" na página (e passo a passo para iPhone) — mudei de sábado, porque no sábado não vou poder
   - [x] Trocar a telinha "Resultado" do carrossel (não existe mais) pelo Mapa — feito em 17/12
-  - [ ] 19/12: virar app instalável (PWA: manifest e service worker) e testar no celular
+  - [ ] **Sexta 18/12 à noite:** virar app instalável (PWA: manifest e service worker) e testar no celular — mudei de sábado, porque no sábado não vou poder
 - [ ] **Subir o `souin-para-hostgator.zip` na HostGator** e testar o link com https (o da Vercel já está no ar)
 - [ ] 20/12: publicar para todos (Vercel e HostGator) e deixar o repositório do GitHub **público** (já criado, privado, em 16/12)
 - [x] Tirar o endereço público `souin.vercel.app` — feito em 16/12
