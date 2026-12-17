@@ -1,0 +1,9 @@
+# O que NÃO vai para o site no ar (a Vercel publica direto do GitHub).
+# O diário e os planos ficam só no repositório.
+.superpowers
+.vscode
+.vercel
+.git
+.env*
+DIARIO.md
+docs
