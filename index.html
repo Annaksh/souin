@@ -161,7 +161,7 @@
         </svg>
         <span>Souin<span class="marca__ponto">.</span></span>
       </a>
-      <nav class="topo__links" aria-label="Seções">
+      <nav class="topo__links" id="topo-links" aria-label="Seções">
         <a href="#souin">O Souin</a>
         <a href="#como-funciona">Como funciona</a>
         <a href="#annie">A Annie</a>
@@ -179,6 +179,20 @@
         </a>
         <a class="botao" href="app.html">Abrir o app</a>
       </div>
+      <!-- tela estreita: os links viram uma lista que abre nos três pontinhos -->
+      <button
+        class="topo__mais"
+        type="button"
+        aria-label="Abrir as seções"
+        aria-expanded="false"
+        aria-controls="topo-links"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="5" r="2" />
+          <circle cx="12" cy="12" r="2" />
+          <circle cx="12" cy="19" r="2" />
+        </svg>
+      </button>
     </header>
 
     <main>

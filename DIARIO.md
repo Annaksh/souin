@@ -3884,6 +3884,101 @@ document.addEventListener("touchstart", function () {}, { passive: true });
 - Um movimento "de vez em quando" se faz com uma animação longa que só se mexe num pedacinho do tempo.
 - O `::after` cria um enfeite sem mexer no HTML.
 
+## 17/12/2026 — Topo do site com os três pontinhos (ideia minha)
+
+### Onde mudou
+- `index.html` (o botão dos três pontinhos no topo e um `id` na lista de links)
+- `css/site.css` (bloco "topo em tela estreita" e ajustes do celular)
+- `js/site.js` (abrir e fechar a lista, no fim)
+- Fotos: `docs/esbocos/36-site-lista-nos-pontinhos.png` e `37-site-pontinhos-no-celular.png` (e `esboco-46` e `esboco-47` na pasta Esboços)
+
+### O problema (eu percebi)
+- Dividindo a tela em duas, os links do topo ("O Souin", "Como funciona", "A Annie"...) ficavam **espremidos**, quebrando em duas linhas. Numa tela ainda menor, eles **sumiam**.
+- Medi: eles começam a apertar perto de **1150px** de largura e sumiam abaixo de **1000px**.
+
+### O que mudou
+- Abaixo de **1150px**, os links saem do topo e aparece um botão de **três pontinhos** (⋮) no canto direito.
+- Tocando nele, abre uma **lista** (um cartão) com O Souin, Como funciona, A Annie, Resumo e Mapa. A seção onde a pessoa está fica com fundo bege.
+- A lista **fecha** sozinha quando a pessoa escolhe uma seção, toca fora dela ou aperta **Esc**.
+- No celular, para tudo caber numa linha só:
+  - os botões não quebram mais o texto em duas linhas;
+  - os espaços ficaram um pouco menores;
+  - **até 420px** de largura, a palavra "Souin" do lado do logo fica escondida. O logo "SU." continua, e o título grande logo abaixo diz "Souin". O leitor de tela ainda lê o nome.
+
+### Como funciona (JavaScript), linha por linha
+
+```js
+var topo = document.querySelector(".topo");
+var botaoMais = document.querySelector(".topo__mais");
+```
+- `document.querySelector(".topo")` **procura na página** o primeiro elemento com a classe `topo` (o cabeçalho) e guarda numa caixinha chamada `topo`.
+- Mesma coisa para o botão dos três pontinhos, guardado em `botaoMais`.
+- Comparação: é como **apontar com o dedo** "esse aqui" antes de mexer nele.
+
+```js
+function abrirLista(abrir) {
+  topo.classList.toggle("topo--aberto", abrir);
+  botaoMais.setAttribute("aria-expanded", abrir ? "true" : "false");
+}
+```
+- `function abrirLista(abrir)` cria uma **receita** que recebe um "sim ou não" (`abrir`): `true` = abrir, `false` = fechar.
+- `classList.toggle("topo--aberto", abrir)`: **cola** a etiqueta `topo--aberto` no topo se `abrir` for sim, e **descola** se for não. O CSS mostra a lista só quando essa etiqueta está colada.
+- `setAttribute("aria-expanded", ...)` escreve no botão se a lista está aberta (`"true"`) ou fechada (`"false"`). Isso serve para o **leitor de tela** avisar quem não enxerga, e o CSS também usa para deixar o botão com fundo bege enquanto está aberto.
+- `abrir ? "true" : "false"` é o "se/senão numa linha": se `abrir` for sim, escreve `"true"`; senão, `"false"`.
+
+```js
+botaoMais.addEventListener("click", function () {
+  abrirLista(!topo.classList.contains("topo--aberto"));
+});
+```
+- `addEventListener("click", ...)`: "**quando** clicarem no botão, faça isto".
+- `topo.classList.contains("topo--aberto")` pergunta: "a etiqueta de aberto **está** colada?". Responde sim ou não.
+- O `!` **inverte** a resposta. Se está aberta (sim), vira não, e a lista fecha. Se está fechada (não), vira sim, e a lista abre.
+- Comparação: é um **interruptor de luz**. Cada toque troca o estado.
+
+```js
+document.addEventListener("click", function (evento) {
+  if (evento.target.closest(".topo__links a") || !evento.target.closest(".topo")) {
+    abrirLista(false);
+  }
+});
+```
+- Agora quem escuta o clique é a **página inteira** (`document`).
+- `evento.target` é **onde exatamente** a pessoa clicou.
+- `.closest(".topo__links a")` sobe "de pai em pai" procurando um link da lista. Se achar, a pessoa clicou numa seção.
+- `!evento.target.closest(".topo")`: "o clique **não** foi dentro do topo", ou seja, foi **fora**.
+- `||` quer dizer **"ou"**: se clicou numa seção **ou** fora do topo → fecha a lista (`abrirLista(false)`).
+- Clicar nos três pontinhos não entra nessa regra (é dentro do topo e não é um link), então quem cuida dele é o interruptor de cima.
+
+```js
+document.addEventListener("keydown", function (evento) {
+  if (evento.key === "Escape") abrirLista(false);
+});
+```
+- `keydown` = "quando apertarem **uma tecla**".
+- `evento.key` diz **qual** tecla. Se for `"Escape"` (a tecla Esc), fecha a lista.
+
+### O caminho
+1. A tela fica com menos de 1150px → o CSS esconde os links e mostra os três pontinhos.
+2. A pessoa toca nos pontinhos → o interruptor vê que está fechada → `abrirLista(true)` → cola `topo--aberto` → o CSS mostra a lista, com uma animaçãozinha descendo.
+3. A pessoa toca em "A Annie" → a página escuta o clique, vê que foi num link da lista → `abrirLista(false)` → a lista some e a página desce até a Annie.
+
+### Testes
+- Navegador automático (Chromium), em várias larguras (1400, 1151, 1150, 1000, 600, 560, 500, 460, 430, 421, 400, 360 e 320px):
+  - acima de 1150px: os links no topo, sem pontinhos;
+  - de 1150px para baixo: os pontinhos aparecem e os links somem do topo;
+  - o topo ficou com **uma linha só (81px) em todas as larguras** e nada escorrega para o lado.
+- Abre ao tocar; fecha ao escolher "A Annie" (a página foi até a Annie), ao apertar Esc e ao clicar fora.
+- Nenhum erro na página.
+
+### Um erro no caminho
+- Na primeira versão, no celular de 360px, o "Abrir o app" quebrou em duas linhas e o botão do 192 ficou espremido, porque os pontinhos ocupavam espaço. Medi quanto faltava (uns 60px) e fiz os ajustes do celular.
+
+### O que aprendi
+- Os três pontinhos (ou as três listrinhas, o "hambúrguer") são o jeito comum de guardar um menu quando a tela é pequena.
+- `aria-expanded` avisa o leitor de tela se o menu está aberto ou fechado.
+- Antes de ajustar, **medir**: saber quantos pixels faltam evita ficar no chute.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):

@@ -631,17 +631,85 @@ html {
   text-align: center;
 }
 
-/* ---------- telas médias (tablet deitado, notebook pequeno) ---------- */
+/* ---------- topo em tela estreita: os links viram uma lista nos três pontinhos ---------- */
 
-@media (max-width: 1000px) {
-  .topo__links {
-    display: none;
+.topo__mais {
+  display: none; /* tela larga: os links cabem, o botão nem aparece */
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--verde-escuro);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.topo__mais svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.topo__mais:hover,
+.topo__mais[aria-expanded="true"] {
+  background: var(--bege);
+}
+
+@media (max-width: 1150px) {
+  .topo__mais {
+    display: grid;
   }
 
   .topo__acoes {
     margin-left: auto;
   }
 
+  /* a lista fica escondida, pendurada embaixo do topo, no canto direito */
+  .topo__links {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: var(--lateral);
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 220px;
+    padding: 8px;
+    border-radius: 18px;
+    background: var(--cartao);
+    box-shadow: 0 14px 34px rgb(49 76 59 / 18%);
+  }
+
+  .topo--aberto .topo__links {
+    display: flex;
+    animation: lista-abre 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .topo__links a {
+    padding: 12px 16px;
+    border-radius: 12px;
+  }
+
+  /* na lista, o link marcado ganha um fundo em vez da linha embaixo */
+  .topo__links a::after {
+    display: none;
+  }
+
+  .topo__links a:hover,
+  .topo__links a.ativo {
+    background: var(--bege);
+  }
+}
+
+@keyframes lista-abre {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+}
+
+/* ---------- telas médias (tablet deitado, notebook pequeno) ---------- */
+
+@media (max-width: 1000px) {
   .destaque,
   .annie-intro,
   .duas-colunas {
@@ -682,6 +750,35 @@ html {
 
   .destaque__acoes .qr {
     display: none;
+  }
+
+  /* com os três pontinhos, tudo precisa caber numa linha só */
+  .topo__acoes .botao {
+    white-space: nowrap;
+  }
+
+  .topo__mais {
+    width: 38px;
+  }
+}
+
+/* celular bem estreito: o nome "Souin" do lado do logo some (o logo "SU." fica;
+   o leitor de tela ainda lê o nome) */
+@media (max-width: 420px) {
+  .topo {
+    gap: 6px;
+  }
+
+  .topo__acoes {
+    gap: 6px;
+  }
+
+  .marca > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 

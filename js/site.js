@@ -78,3 +78,26 @@ if (caixaQR && window.qrcode) {
   caixaQR.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
   caixaQR.dataset.link = linkDoApp;
 }
+
+// Topo em tela estreita: os três pontinhos abrem e fecham a lista de seções.
+var topo = document.querySelector(".topo");
+var botaoMais = document.querySelector(".topo__mais");
+
+function abrirLista(abrir) {
+  topo.classList.toggle("topo--aberto", abrir);
+  botaoMais.setAttribute("aria-expanded", abrir ? "true" : "false");
+}
+
+botaoMais.addEventListener("click", function () {
+  abrirLista(!topo.classList.contains("topo--aberto"));
+});
+
+// fecha ao escolher uma seção, ao tocar fora da lista ou ao apertar Esc
+document.addEventListener("click", function (evento) {
+  if (evento.target.closest(".topo__links a") || !evento.target.closest(".topo")) {
+    abrirLista(false);
+  }
+});
+document.addEventListener("keydown", function (evento) {
+  if (evento.key === "Escape") abrirLista(false);
+});
