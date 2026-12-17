@@ -24,10 +24,7 @@ async function abrirResumo() {
   document.querySelector(".folha__unidade").textContent = dados.lugar.unidade;
   document.querySelector(".folha__anamnese").textContent =
     dados.anamnese || "A pessoa não preencheu a ficha.";
-  if (dados.contato) {
-    document.querySelector(".folha__contato").textContent = dados.contato;
-    document.querySelector(".folha__bloco--contato").hidden = false;
-  }
+  mostrarItens(document.querySelector(".folha__lista"), dados.itens);
 
   // o PDF leva o mesmo QR (este link), para abrir de novo se for impresso
   var pdf = criarPDF(dados, criarQR(location.href));

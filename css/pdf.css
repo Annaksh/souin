@@ -129,3 +129,26 @@
   color: var(--texto-suave);
   margin: 0;
 }
+
+/* o "Resumo da Annie": rótulo à esquerda, resposta à direita (igual ao site) */
+.folha__lista {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.folha__lista dt {
+  color: var(--texto-suave);
+}
+
+.folha__lista dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.folha__lista .alerta {
+  color: var(--emergencia);
+  font-weight: 700;
+}

@@ -147,6 +147,84 @@ function lerContato() {
   return semVazios([quem, escrito("contato-tel")]).join(" · ");
 }
 
+// ---------- 2b. o "Resumo da Annie": a lista curta, igual à do site ----------
+// Aqui vão as palavras que a pessoa marcou (e não os termos médicos).
+
+// As opções marcadas de um grupo, sem a opção "nada" (Não tenho, Nenhuma...).
+function valoresMarcados(nome) {
+  var campos = document.querySelectorAll('.ficha input[name="' + nome + '"]:checked:not([data-nada])');
+  return Array.prototype.map.call(campos, function (campo) {
+    return campo.value;
+  });
+}
+
+// Só a primeira opção fica com letra maiúscula: "Febre e falta de ar".
+function minusculasDepois(lista) {
+  return lista.map(function (item, posicao) {
+    return posicao === 0 ? item : item.toLowerCase();
+  });
+}
+
+// Junta as opções e o "outro" escrito; se marcou "nada", usa a frase do nada.
+function listaOuNada(nome, outro, fraseNada) {
+  if (marcouNada(nome)) return fraseNada;
+  return emLista(minusculasDepois(valoresMarcados(nome)).concat(escrito(outro)));
+}
+
+var ALERTAS = ["Dor no peito", "Falta de ar"]; // as mesmas do aviso vermelho da ficha
+var SEM_RESPOSTA = "Não informado";
+
+function itensDoResumo() {
+  var nome = escrito("nome") || document.querySelector("#campo-nome").value.trim();
+  var idade = escrito("idade");
+  var anos = idade ? idade + (idade === "1" ? " ano" : " anos") : "";
+  var paraQuem = semVazios([nome, anos]).join(", ");
+
+  var queixas = valoresMarcados("queixa").concat(escrito("queixa-outra"));
+  var sente = emLista(minusculasDepois(valoresMarcados("queixa")).concat(escrito("queixa-outra")));
+  if (sente) {
+    var detalhes = [valoresMarcados("queixa-desde")[0], valoresMarcados("queixa-forca")[0], valoresMarcados("queixa-evolucao")[0]];
+    detalhes = semVazios(detalhes.map(function (d) { return d ? d.toLowerCase() : ""; }));
+    sente = semVazios([sente].concat(detalhes)).join(", ");
+  }
+
+  var alertas = queixas.filter(function (q) { return ALERTAS.indexOf(q) !== -1; });
+
+  var sangue = valoresMarcados("sangue")[0] || "";
+
+  var remedios = [];
+  document.querySelectorAll(".remedio").forEach(function (remedio) {
+    var nomeRemedio = remedio.querySelector('[name="remedio-nome"]').value.trim();
+    if (nomeRemedio === "") return;
+    var dose = remedio.querySelector('[name="remedio-dose"]').value.trim();
+    var vezes = remedio.querySelector('[name="remedio-vezes"]').value;
+    remedios.push(semVazios([nomeRemedio, dose]).join(" ") + (vezes ? " (" + vezes + ")" : ""));
+  });
+  var remedio = marcouNada("remedio-nenhum") ? "Não toma remédio" : remedios.join("; ");
+
+  var historico = valoresMarcados("historico").concat(escrito("cirurgias"));
+  var vacinas = semVazios([valoresMarcados("vacina-em-dia")[0] || "", emLista(valoresMarcados("vacina").concat(escrito("vacina-outra")))]).join("; ");
+
+  // [rótulo, resposta]. As 5 primeiras sempre aparecem (como no site);
+  // as outras só aparecem se a pessoa preencheu.
+  var itens = [
+    ["Para quem", paraQuem || SEM_RESPOSTA],
+    ["O que sente", sente || SEM_RESPOSTA],
+    ["Sinais de alerta", alertas.length > 0 ? emLista(alertas) : SEM_ALERTA],
+    ["Tipo sanguíneo", sangue || SEM_RESPOSTA],
+    ["Alergia", listaOuNada("alergia", "alergia-outra", "Não tem") || SEM_RESPOSTA],
+    ["Remédios", remedio],
+    ["Comorbidades", listaOuNada("doenca", "doenca-outra", "Nenhuma")],
+    ["Cirurgias e internações", marcouNada("historico") ? "Nenhuma" : emLista(historico)],
+    ["Vacinas", vacinas],
+    ["Ajuda no atendimento", emLista(valoresMarcados("ajuda"))],
+    ["Contato de emergência", lerContato()]
+  ];
+  return itens.filter(function (item, posicao) {
+    return posicao < 5 || item[1] !== "";
+  });
+}
+
 // O lugar indicado vem da tela de resultado; a unidade, da lista do mapa.
 var TIPO_NO_MAPA = { ubs: "ubs", upa: "upa", emergencia: "hospital" };
 
@@ -171,8 +249,8 @@ function lerTudo() {
   return {
     data: new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }),
     lugar: lerLugar(),
+    itens: itensDoResumo(),
     anamnese: anamnese,
-    contato: lerContato(),
     fichaVazia: anamnese === ""
   };
 }
@@ -189,7 +267,7 @@ var atual = null; // o último resumo montado (para o PDF)
 async function montarResumo() {
   var lido = lerTudo();
   // só o que vai para o PDF (o resto fica no celular)
-  var dados = { data: lido.data, lugar: lido.lugar, anamnese: lido.anamnese, contato: lido.contato };
+  var dados = { data: lido.data, lugar: lido.lugar, itens: lido.itens, anamnese: lido.anamnese };
   var link = linkDoPDF(await empacotar(dados));
   var qr = criarQR(link); // o QR leva o link que abre o PDF
   atual = { dados: dados, qr: qr, link: link };
@@ -203,7 +281,8 @@ async function montarResumo() {
   // textContent (e não innerHTML): o texto vem do que a pessoa digitou
   tela.querySelector(".resumo__anamnese").hidden = lido.fichaVazia;
   tela.querySelector(".resumo__texto").textContent = dados.anamnese;
-  tela.querySelector(".resumo__contato").textContent = dados.contato ? "Contato de emergência: " + dados.contato : "";
+  tela.querySelector(".resumo__itens").hidden = lido.fichaVazia;
+  mostrarItens(tela.querySelector(".resumo__lista"), dados.itens);
 }
 
 function aoTrocarTela() {

@@ -1781,6 +1781,7 @@ O caminho:
 - A proteção grátis da Vercel ("Standard Protection") protege **tudo, menos o endereço principal de produção**.
 - Para ficar privado de verdade, era preciso **tirar o endereço `souin.vercel.app`**. A Vercel pediu a **minha aprovação**, eu aprovei, e ele saiu do ar. Conferi: agora ele dá "não encontrado" (erro 404), e os outros dois endereços pedem login.
 - Cuidado: se eu publicar de novo como **produção**, a Vercel pode criar o endereço curto outra vez. Enquanto for privado, publicar só como **prévia**.
+- **Depois (16/12):** o painel da Vercel ainda mostrava `souin.vercel.app`, porque o endereço continuava **registrado no projeto**, mesmo sem abrir nada. Aprovei, e ele foi **removido do projeto** também. Agora o projeto não tem nenhum domínio público. (No painel, os domínios ficam em **Environments → Production**, e não em Settings → General, onde fica o perigoso "Excluir Projeto".)
 - No site só tem dados **fictícios**, e a ficha de cada pessoa fica no celular dela, então nada pessoal ficou exposto.
 
 ### O que aprendi
@@ -1816,6 +1817,183 @@ Abrindo o app no celular, a tela **"Oi! Eu sou a Annie"** não aparecia: depois 
 
 ### O que aprendi
 - No CSS, a **tela padrão** é a que aparece quando o endereço não tem `#`. Ela tem que ser a **primeira** do caminho da pessoa.
+
+---
+
+## 16/12/2026 — "Resumo da Annie" igual ao do site, com os dados de verdade (pedido meu)
+
+### Por que mudei
+O exemplo de resumo da página do computador (a lista "Para quem / O que sente / Sinais de alerta / Tipo sanguíneo / Alergia") estava **diferente** do resumo do app, que só tinha o texto da anamnese. Eu gostei do jeito do site e pedi para o app gerar **igual**, com o nome, a idade, o que a pessoa sente, os sinais de alerta e o resto da ficha. Também no **PDF**.
+
+### Onde mudou
+- `js/resumo.js`: a função nova `itensDoResumo()` monta a lista com as respostas da ficha. As 5 primeiras linhas aparecem sempre, como no site; as outras (remédios, comorbidades, cirurgias, vacinas, ajuda, contato) só aparecem se a pessoa preencheu.
+- `js/pdf-resumo.js` (o arquivo que o app e a página do QR usam juntos):
+  - `mostrarItens()`: desenha a lista na tela;
+  - `escreverItens()`: desenha a lista no PDF, com o rótulo à esquerda e a resposta à direita;
+  - `eAlerta()`: diz se a linha é um sinal de alerta, para ela ficar **vermelha**.
+- `app.html`: no resumo, entrou o cartão **"Resumo da Annie"**, antes da anamnese. A linha separada do contato saiu, porque o contato agora está dentro da lista.
+- `pdf.html` e `js/pdf-pagina.js`: a página do QR mostra a mesma lista. O bloco separado do contato também saiu.
+- `css/app.css` e `css/pdf.css`: a lista em duas colunas, igual à do site. No celular, a coluna dos rótulos ocupa no máximo **36%** da largura, para sobrar espaço para as respostas.
+- `index.html`: o exemplo do site ficou no mesmo formato do app ("Rosa, 72 anos", "Tosse e cansaço, há 3 dias ou mais, moderada", "Nenhum marcado"). Também corrigi o texto que ainda dizia "nada é enviado para lugar nenhum", porque agora os dados vão dentro do link do QR.
+
+### O que o app escreve (exemplo fictício)
+| Rótulo | Resposta |
+|---|---|
+| Para quem | Maria Teste, 68 anos |
+| O que sente | Febre e falta de ar, há 1 ou 2 dias, forte, piorando |
+| Sinais de alerta | **Falta de ar** (em vermelho) |
+| Tipo sanguíneo | O+ |
+| Alergia | Dipirona |
+| Remédios | Losartana 50 mg (1x ao dia) |
+| Comorbidades | Pressão alta e diabetes |
+| Cirurgias e internações | vesícula, 2019 |
+| Vacinas | Sim, em dia |
+| Contato de emergência | Ana (filha) · (11) 98888-7777 |
+
+Embaixo da lista continua a **anamnese** (o texto corrido, com os termos médicos).
+
+### Diferença entre a lista e a anamnese
+- A **anamnese** usa o `data-frase` de cada opção, que é o termo médico ("falta de ar (dispneia)").
+- A **lista** usa o `value`, que é **a palavra que a pessoa marcou** ("Falta de ar"). Assim fica fácil de ler, como no site.
+
+### Como funciona (JavaScript) — as peças novas do `js/resumo.js`
+
+#### `valoresMarcados`: o que a pessoa marcou num grupo
+```js
+function valoresMarcados(nome) {
+  var campos = document.querySelectorAll('.ficha input[name="' + nome + '"]:checked:not([data-nada])');
+  return Array.prototype.map.call(campos, function (campo) {
+    return campo.value;
+  });
+}
+```
+- `document.querySelectorAll(...)`: procura **todos** os elementos da página que combinam com a "descrição" entre parênteses.
+- A descrição, por partes:
+  - `.ficha input`: os campos dentro da ficha;
+  - `[name="' + nome + '"]`: só os do grupo pedido (por exemplo, `queixa`). O `+` **cola** os pedaços de texto;
+  - `:checked`: só os **marcados**;
+  - `:not([data-nada])`: **menos** a opção "nada" (Não tenho, Nenhuma...), que tem o `data-nada` no HTML.
+- `Array.prototype.map.call(campos, function (campo) {...})`: passa por **cada campo** encontrado e troca pelo `campo.value` (o texto da opção). É como pegar uma pilha de etiquetas e copiar **só o que está escrito** em cada uma, numa lista.
+- `return`: devolve a lista, por exemplo `["Febre", "Falta de ar"]`.
+
+#### `minusculasDepois`: só a primeira com letra maiúscula
+```js
+function minusculasDepois(lista) {
+  return lista.map(function (item, posicao) {
+    return posicao === 0 ? item : item.toLowerCase();
+  });
+}
+```
+- `lista.map(...)`: faz uma **lista nova**, passando por cada item.
+- `function (item, posicao)`: para cada item, o `map` entrega **o item** e **a posição** dele (a primeira posição é **0**, não 1).
+- `posicao === 0 ? item : item.toLowerCase()`: é um "se" curto. Lê-se: "**se** a posição é 0, **então** deixa o item como está; **senão**, passa para minúsculas". O `?` é o "então" e o `:` é o "senão".
+- Resultado: `["Febre", "Falta de ar"]` vira `["Febre", "falta de ar"]`, e depois o `emLista` junta em "Febre e falta de ar".
+- Erro no caminho: na primeira versão, as comorbidades saíram "Pressão alta e **D**iabetes". Criei esta função e usei nos dois lugares.
+
+#### `listaOuNada`: a resposta de um grupo com a opção "nada"
+```js
+function listaOuNada(nome, outro, fraseNada) {
+  if (marcouNada(nome)) return fraseNada;
+  return emLista(minusculasDepois(valoresMarcados(nome)).concat(escrito(outro)));
+}
+```
+- `if (marcouNada(nome)) return fraseNada;`: se a pessoa marcou "Não tenho", devolve a frase do nada (por exemplo, "Não tem") e **para** ali.
+- Senão: pega o que foi marcado, deixa as minúsculas certas, `.concat(...)` **junta** com o que a pessoa escreveu no campo "outra", e o `emLista` transforma em "a, b e c".
+
+#### `itensDoResumo`: a lista inteira
+O pedaço mais importante:
+```js
+var alertas = queixas.filter(function (q) { return ALERTAS.indexOf(q) !== -1; });
+```
+- `ALERTAS` é a lista `["Dor no peito", "Falta de ar"]`, as mesmas queixas que já mostravam o aviso vermelho na ficha.
+- `queixas.filter(...)`: o `filter` é uma **peneira**: fica só com os itens em que a resposta é "sim".
+- `ALERTAS.indexOf(q)`: procura a queixa na lista de alertas. Se **não acha**, devolve **-1**. Então `!== -1` quer dizer "**achou**".
+
+E o fim da função:
+```js
+var itens = [
+  ["Para quem", paraQuem || SEM_RESPOSTA],
+  ...
+  ["Contato de emergência", lerContato()]
+];
+return itens.filter(function (item, posicao) {
+  return posicao < 5 || item[1] !== "";
+});
+```
+- Cada item é uma **dupla**: `[rótulo, resposta]`. O `item[0]` é o rótulo e o `item[1]` é a resposta.
+- `paraQuem || SEM_RESPOSTA`: "o nome e a idade **ou então** 'Não informado'".
+- No `filter` do fim: `posicao < 5` (as 5 primeiras linhas sempre ficam) `||` (**ou**) `item[1] !== ""` (a resposta não está vazia). Assim, quem não toma remédio, por exemplo, não vê uma linha "Remédios" vazia.
+
+### Como funciona (JavaScript) — as peças novas do `js/pdf-resumo.js`
+
+#### `eAlerta`: esta linha é um sinal de alerta?
+```js
+var SEM_ALERTA = "Nenhum marcado";
+
+function eAlerta(item) {
+  return item[0] === "Sinais de alerta" && item[1] !== SEM_ALERTA;
+}
+```
+- Devolve **verdadeiro** quando o rótulo é "Sinais de alerta" **e** (`&&`) a resposta **não** é "Nenhum marcado".
+- A frase "Nenhum marcado" fica numa gaveta só (`SEM_ALERTA`), usada no `resumo.js` e aqui. Se um dia eu mudar a frase, muda nos dois lugares juntos.
+
+#### `mostrarItens`: a lista na tela
+```js
+function mostrarItens(lista, itens) {
+  lista.textContent = "";
+  (itens || []).forEach(function (item) {
+    var rotulo = document.createElement("dt");
+    var resposta = document.createElement("dd");
+    rotulo.textContent = item[0];
+    resposta.textContent = item[1];
+    if (eAlerta(item)) resposta.className = "alerta";
+    lista.append(rotulo, resposta);
+  });
+}
+```
+- `lista.textContent = "";`: **apaga** o que tinha antes. Sem isso, cada vez que a pessoa abrisse o resumo, a lista ia **repetir** embaixo.
+- `(itens || [])`: se não vier lista nenhuma (um link antigo, por exemplo), usa uma lista **vazia**, e nada quebra.
+- `document.createElement("dt")`: **cria** uma etiqueta HTML nova, ainda fora da página. O `<dt>` é o **rótulo** e o `<dd>` é a **resposta** (são as etiquetas de "lista de definições", as mesmas do site).
+- `textContent`: coloca o texto **como texto**, nunca como código (segurança: os dados vêm de um link).
+- `resposta.className = "alerta"`: coloca a classe que o CSS pinta de vermelho.
+- `lista.append(rotulo, resposta)`: **pendura** as duas etiquetas na lista da página. Só aí elas aparecem.
+- É como montar um **varal**: tira as roupas de antes, e para cada peça pendura o pregador com o nome (rótulo) e a peça (resposta).
+
+#### `escreverItens`: a lista no PDF
+- `var colunaRotulo = 48;`: os rótulos ocupam 4,8 cm; as respostas começam depois.
+- Para cada item: mede quantas linhas a resposta vai ocupar (`splitTextToSize`), vê se ainda cabe na folha (se não couber, `addPage` cria outra folha), escreve o rótulo em cinza e a resposta em negrito, **em vermelho** se for alerta, e desce o "cursor" (`y`) para a próxima linha.
+
+### Testes
+- Ficha fictícia cheia: a lista saiu com as **10 linhas** certas no app, na página do QR e no PDF.
+- O PDF continua com **1 página**.
+- O link ficou maior (cerca de **780** caracteres), e o QR ficou com **105** quadradinhos por lado. Ainda **lê** com a imagem reduzida a 150 px.
+- Ficha vazia: a lista fica escondida e aparece o aviso "Sua ficha está vazia".
+- Nenhum erro de JavaScript.
+
+### O que aprendi
+- `value` é o texto "de gente"; `data-frase` é o texto "de médico". Cada um serve para uma parte do resumo.
+- `filter` = **peneira**; `map` = **copiar transformando**; `forEach` = **fazer algo com cada um**.
+- Quanto mais coisas vão dentro do link, **maior o QR**. Por enquanto ainda lê bem, mas é bom não colocar muito mais coisa.
+
+---
+
+## 16/12/2026 — Repositório no GitHub e Vercel configurada (pedido meu)
+
+### O que fiz
+- Criei o repositório **`Annaksh/souin`** no GitHub, **privado** por enquanto: https://github.com/Annaksh/souin
+- Enviei os commits para lá (`git push`). Antes, conferi que **nenhum commit** fala de ferramenta de programação.
+- Segui o guia de começo da Vercel:
+  - a ferramenta da Vercel no terminal foi **atualizada** (da 69.2.0 para a 69.4.0) e continua logada na minha conta (annaksh);
+  - conferi que a conexão com a Vercel funciona: ela achou a minha equipe **AK**.
+- Publiquei a correção da tela da Annie como **prévia** (protegida, pede login): https://souin-a4xtcvg5x-ak-c9a8.vercel.app
+
+### O que **não** fiz (de propósito)
+- **Não liguei a Vercel ao GitHub.** Se ligar, cada `git push` na `main` publica sozinho como **produção**, e o endereço público `souin.vercel.app` pode voltar. Deixo para quando eu quiser abrir o site para todos.
+
+### O que aprendi
+- `git push` = **mandar** os commits do meu computador para o GitHub. O `origin` é o "apelido" do endereço do repositório.
+- Repositório **privado** = só eu vejo. Dá para trocar para **público** depois, nas configurações do GitHub (para a entrega, ele precisa ser público).
+- Cada publicação de **prévia** na Vercel ganha um **endereço novo**.
 
 ---
 
@@ -1875,7 +2053,7 @@ Abrindo o app no celular, a tela **"Oi! Eu sou a Annie"** não aparecia: depois 
 - [ ] 17/12: testar todos os caminhos e ajustar a triagem
 - [ ] 18/12: "Unidades por perto" com dados **fictícios** (horário e "movimento agora")
 - [ ] 19/12: virar app instalável (PWA: manifest e service worker) e testar no celular
-- [ ] 20/12: publicar na HostGator e criar o repositório público no GitHub
+- [ ] 20/12: publicar para todos (Vercel ou HostGator) e deixar o repositório do GitHub **público** (já criado, privado, em 16/12)
 - [x] Tirar o endereço público `souin.vercel.app` — feito em 16/12
 - [ ] Quando eu quiser abrir para todos: publicar de novo como produção (Vercel ou HostGator)
 - [ ] Depois de publicar: **testar o QR Code com outro celular** (ele só abre o PDF em outro aparelho quando o site estiver na internet)

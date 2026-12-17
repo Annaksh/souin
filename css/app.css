@@ -1407,15 +1407,39 @@ body:has(.tela:target) .splash {
   line-height: 1.6;
 }
 
-.resumo__contato {
-  padding-top: 10px;
-  border-top: 1px solid var(--bege);
+.resumo__itens {
+  display: grid;
+  gap: 12px;
+}
+
+.resumo__itens h2 {
+  color: var(--verde);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* o "Resumo da Annie": rótulo à esquerda, resposta à direita (igual ao site) */
+.resumo__lista {
+  display: grid;
+  grid-template-columns: minmax(0, 36%) 1fr; /* rótulos estreitos: sobra espaço para a resposta */
+  gap: 8px 16px;
+  margin: 0;
   font-size: 0.95rem;
+}
+
+.resumo__lista dt {
+  color: var(--texto-suave);
+}
+
+.resumo__lista dd {
+  margin: 0;
   font-weight: 500;
 }
 
-.resumo__contato:empty {
-  display: none;
+.resumo__lista .alerta {
+  color: var(--emergencia);
+  font-weight: 700;
 }
 
 .resumo__explica {

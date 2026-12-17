@@ -64,6 +64,13 @@ function linkDoPDF(pacote) {
 // ---------- 3. o desenho do PDF ----------
 
 var VERDE = [49, 76, 59];
+var SEM_ALERTA = "Nenhum marcado";
+
+// Tem sinal de alerta neste item? (aí ele aparece em vermelho)
+function eAlerta(item) {
+  return item[0] === "Sinais de alerta" && item[1] !== SEM_ALERTA;
+}
+
 var CORES_PDF = { casa: [76, 107, 85], ubs: [58, 102, 144], upa: [148, 101, 18], emergencia: [179, 38, 30] };
 
 // A fonte do PDF não tem alguns símbolos: troca o sinal de menos e tira o resto.
@@ -106,6 +113,34 @@ function escreverBloco(doc, titulo, texto, x, y, largura) {
   return y + 6 + linhas.length * 5.7 + 6;
 }
 
+// O "Resumo da Annie" no PDF: rótulo à esquerda, resposta à direita (como no site).
+function escreverItens(doc, itens, x, y, largura) {
+  var colunaRotulo = 48; // largura da coluna dos rótulos, em mm
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(9);
+  doc.setTextColor(VERDE[0], VERDE[1], VERDE[2]);
+  doc.text("RESUMO DA ANNIE", x, y);
+  y = y + 7;
+  itens.forEach(function (item) {
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    var linhas = doc.splitTextToSize(paraPDF(item[1]), largura - colunaRotulo);
+    if (y + linhas.length * 5.2 > 275) {
+      doc.addPage();
+      y = 22;
+    }
+    doc.setFont("helvetica", "normal");
+    doc.setTextColor(100, 100, 100);
+    doc.text(paraPDF(item[0]), x, y);
+    doc.setFont("helvetica", "bold");
+    if (eAlerta(item)) doc.setTextColor(CORES_PDF.emergencia[0], CORES_PDF.emergencia[1], CORES_PDF.emergencia[2]);
+    else doc.setTextColor(30, 30, 30);
+    doc.text(linhas, x + colunaRotulo, y, { lineHeightFactor: 1.35 });
+    y = y + linhas.length * 5.2 + 2.6;
+  });
+  return y + 5;
+}
+
 function criarPDF(dados, qr) {
   var doc = new jspdf.jsPDF({ unit: "mm", format: "a4" }); // folha A4, medidas em milímetros
   var x = 18;
@@ -144,10 +179,10 @@ function criarPDF(dados, qr) {
   doc.setFontSize(10);
   doc.text(doc.splitTextToSize(paraPDF(dados.lugar.unidade), larguraCaixa - 12), x + 6, topo + 19 + tituloLugar.length * 8);
 
-  // a anamnese e o contato
+  // o resumo da Annie e a anamnese
   var y = topo + tamanho + 16;
+  if (dados.itens) y = escreverItens(doc, dados.itens, x, y, largura);
   if (dados.anamnese) y = escreverBloco(doc, "ANAMNESE (feita a partir do que a pessoa marcou)", dados.anamnese, x, y, largura);
-  if (dados.contato) y = escreverBloco(doc, paraPDF("CONTATO DE EMERGÊNCIA"), dados.contato, x, y, largura);
 
   // rodapé
   if (y > 265) {
@@ -167,4 +202,18 @@ function criarPDF(dados, qr) {
     y + 5
   );
   return doc;
+}
+
+// ---------- 4. o "Resumo da Annie" na tela ----------
+// Cria um <dt> (rótulo) e um <dd> (resposta) para cada item.
+function mostrarItens(lista, itens) {
+  lista.textContent = ""; // limpa a lista de antes
+  (itens || []).forEach(function (item) {
+    var rotulo = document.createElement("dt");
+    var resposta = document.createElement("dd");
+    rotulo.textContent = item[0];
+    resposta.textContent = item[1];
+    if (eAlerta(item)) resposta.className = "alerta";
+    lista.append(rotulo, resposta);
+  });
 }
