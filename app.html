@@ -30,6 +30,7 @@
     <script src="js/pdf-resumo.js" defer></script>
     <script src="js/historico.js" defer></script>
     <script src="js/resumo.js" defer></script>
+    <script src="js/conversa.js" defer></script>
   </head>
 
   <body class="app">
@@ -241,43 +242,17 @@
             🔊 Ler tudo
           </button>
           <!-- quanto falta: a barra enche um pouco a cada pergunta -->
-          <div class="progresso" style="--feito: 60%">
+          <div class="progresso" style="--feito: 0%">
             <span class="progresso__barra" aria-hidden="true"
               ><span></span
             ></span>
-            <span class="progresso__texto">Pergunta 3 de 5</span>
+            <span class="progresso__texto">Pergunta 1</span>
           </div>
         </header>
 
-        <div class="chat" aria-live="polite">
-          <p class="balao">Para quem é o atendimento?</p>
-          <p class="balao balao--eu">Para uma pessoa idosa (60 anos ou mais)</p>
-          <!-- a Annie "digitando": aparece, some e dá lugar ao balão -->
-          <p class="balao digitando" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </p>
-          <div class="balao">
-            <p>
-              Entendi. Ela está sentindo alguma destas coisas
-              <strong>agora</strong>?
-            </p>
-            <ul class="balao__lista">
-              <li>Dor ou aperto forte no peito</li>
-              <li>Falta de ar forte ou boca roxa</li>
-              <li>Rosto torto ou fala enrolada</li>
-              <li>Desmaio ou confusão</li>
-              <li>Sangramento que não para</li>
-            </ul>
-            <button class="balao__ouvir" type="button">🔊 Ouvir</button>
-          </div>
-        </div>
-
-        <div class="respostas">
-          <a class="resposta resposta--forte" href="#emergencia"
-            >Sim, tem alguma dessas</a
-          >
-          <a class="resposta" href="#resultado">Não, nenhuma dessas</a>
-        </div>
+        <!-- os balões e as respostas são criados pelo conversa.js -->
+        <div class="chat" aria-live="polite"></div>
+        <div class="respostas"></div>
 
         <div class="falar">
           <span>Toque e fale com a Annie</span>
@@ -291,43 +266,7 @@
         </div>
       </section>
 
-      <!-- 5. Resultado -->
-      <section
-        class="tela tela--resultado"
-        id="resultado"
-        aria-labelledby="titulo-resultado"
-      >
-        <article class="resultado resultado--ubs">
-          <svg
-            class="annie resultado__annie"
-            viewBox="0 0 200 220"
-            aria-hidden="true"
-          >
-            <use href="#annie-alegre" />
-          </svg>
-          <p class="etiqueta">O lugar certo para você</p>
-          <h1 id="titulo-resultado">Procure a UBS</h1>
-          <p class="resultado__fala">
-            A UBS do seu bairro cuida bem disso. Lá você é atendido sem a espera
-            longa da UPA.
-          </p>
-          <h2>O que fazer</h2>
-          <ul class="resultado__fazer">
-            <li>Vá até a UBS e peça uma consulta.</li>
-            <li>Leve um documento com foto e o cartão do SUS.</li>
-            <li>Se puder, chegue cedo.</li>
-          </ul>
-          <p class="resultado__piorar">
-            Se piorar muito ou aparecer febre alta que não baixa, vá à UPA.
-          </p>
-        </article>
-        <div class="resultado__acoes">
-          <a class="botao botao--largo" href="#mapa" data-filtro="ubs">Ver UBS perto de mim</a>
-          <a class="resultado__denovo" href="#conversa">Começar de novo</a>
-        </div>
-      </section>
-
-      <!-- 5b. Resultado de emergência (resposta "Sim" na conversa) -->
+      <!-- 5. Resultado de emergência (sinal de alerta na conversa) -->
       <section
         class="tela tela--resultado"
         id="emergencia"
@@ -355,6 +294,7 @@
         </article>
         <div class="resultado__acoes">
           <a class="botao botao--perigo botao--largo" href="tel:192">Ligar para o SAMU (192)</a>
+          <a class="botao botao--claro botao--largo" href="#resumo">Ver meu resumo para levar</a>
           <a class="botao botao--claro botao--largo" href="#mapa" data-filtro="hospital">Ver hospitais perto de mim</a>
           <a class="resultado__denovo" href="#conversa">Começar de novo</a>
         </div>

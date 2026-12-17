@@ -54,8 +54,16 @@ function emLista(lista) {
 // ---------- 2. a anamnese automática ----------
 // Cada parte vira uma frase. O que a pessoa não marcou não aparece.
 
+// O nome do paciente: o da ficha. Se estiver vazio, o nome dado na entrada,
+// menos quando a conversa disse que o atendimento é para outra pessoa.
+function nomeDoPaciente() {
+  if (escrito("nome")) return escrito("nome");
+  if (ficha.dataset.paraOutra) return "";
+  return document.querySelector("#campo-nome").value.trim();
+}
+
 function fraseIdentificacao() {
-  var nome = escrito("nome") || document.querySelector("#campo-nome").value.trim();
+  var nome = nomeDoPaciente();
   var idade = escrito("idade");
   var anos = idade ? idade + (idade === "1" ? " ano" : " anos") : "";
   // o tipo de sangue fica como está escrito (O+, e não o+)
@@ -176,7 +184,7 @@ var ALERTAS = ["Dor no peito", "Falta de ar", "Desmaio ou confusão", "Rosto tor
 var SEM_RESPOSTA = "Não informado";
 
 function itensDoResumo() {
-  var nome = escrito("nome") || document.querySelector("#campo-nome").value.trim();
+  var nome = nomeDoPaciente();
   var idade = escrito("idade");
   var anos = idade ? idade + (idade === "1" ? " ano" : " anos") : "";
   var paraQuem = semVazios([nome, anos]).join(", ");
@@ -272,6 +280,7 @@ var sorteadas = {}; // tipo -> unidade sorteada nesta visita
 ficha.addEventListener("reset", function () {
   sorteadas = {};
   idAtendimento = null;
+  delete ficha.dataset.paraOutra; // ficha nova: ainda não se sabe para quem é
 });
 
 // Quem tem menos de 14 anos é criança (pode ir ao Hospital Infantil).
