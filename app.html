@@ -272,7 +272,7 @@
         </div>
 
         <div class="respostas">
-          <a class="resposta resposta--forte" href="#resultado"
+          <a class="resposta resposta--forte" href="#emergencia"
             >Sim, tem alguma dessas</a
           >
           <a class="resposta" href="#resultado">Não, nenhuma dessas</a>
@@ -322,6 +322,39 @@
         </article>
         <div class="resultado__acoes">
           <a class="botao botao--largo" href="#mapa" data-filtro="ubs">Ver UBS perto de mim</a>
+          <a class="resultado__denovo" href="#conversa">Começar de novo</a>
+        </div>
+      </section>
+
+      <!-- 5b. Resultado de emergência (resposta "Sim" na conversa) -->
+      <section
+        class="tela tela--resultado"
+        id="emergencia"
+        aria-labelledby="titulo-emergencia"
+      >
+        <article class="resultado resultado--emergencia">
+          <svg
+            class="annie resultado__annie"
+            viewBox="0 0 200 220"
+            aria-hidden="true"
+          >
+            <use href="#annie-atenta" />
+          </svg>
+          <p class="etiqueta">O lugar certo para você</p>
+          <h1 id="titulo-emergencia">Ligue 192 agora</h1>
+          <p class="resultado__fala">
+            Esses sinais precisam de atendimento imediato. Não espere passar.
+          </p>
+          <h2>O que fazer</h2>
+          <ul class="resultado__fazer">
+            <li>Ligue 192 (SAMU) ou vá direto ao pronto-socorro mais perto.</li>
+            <li>Não dirija se estiver passando mal: peça ajuda a alguém.</li>
+            <li>Enquanto espera, fique em local seguro e não coma nem beba nada.</li>
+          </ul>
+        </article>
+        <div class="resultado__acoes">
+          <a class="botao botao--perigo botao--largo" href="tel:192">Ligar para o SAMU (192)</a>
+          <a class="botao botao--claro botao--largo" href="#mapa" data-filtro="hospital">Ver hospitais perto de mim</a>
           <a class="resultado__denovo" href="#conversa">Começar de novo</a>
         </div>
       </section>

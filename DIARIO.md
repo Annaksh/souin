@@ -2638,6 +2638,33 @@ ficha.addEventListener("reset", function () {
 
 ---
 
+## 16/12/2026 — "Sim, tem alguma dessas" agora leva ao 192 (pedido meu)
+
+### Por que mudei
+Na conversa com a Annie, os dois botões ("Sim, tem alguma dessas" e "Não, nenhuma dessas") levavam para a **mesma** tela: "Procure a UBS". Era o erro mais perigoso do app: quem tem dor no peito ou desmaio precisa de **emergência**, e não de consulta na UBS.
+
+### Como ficou
+- Tela nova de resultado: **"Ligue 192 agora"**, na cor vermelha de emergência e com a Annie com cara de atenta.
+- "O que fazer": ligar 192 (SAMU) ou ir direto ao pronto-socorro; não dirigir passando mal; esperar em local seguro, sem comer nem beber. (São os mesmos textos que já existiam no roteiro `js/perguntas.js`.)
+- Botões: **"Ligar para o SAMU (192)"** (vermelho, liga direto no celular), **"Ver hospitais perto de mim"** (abre o mapa já filtrado em Hospital) e "Começar de novo".
+- "Não, nenhuma dessas" continua levando para "Procure a UBS".
+- O microfone também ficou certo sem mexer nele: quando a pessoa **fala** "sim", o app toca no botão "Sim", que agora vai para a emergência.
+
+### Onde mudou
+- `app.html`: o link do botão "Sim" trocou de `href="#resultado"` para `href="#emergencia"`, e a tela nova `<section id="emergencia">` entrou logo depois da tela da UBS.
+- **Não precisei de JavaScript.** As telas do app funcionam pelo **endereço**: o `#` no fim do link diz qual tela aparece (o CSS mostra só a tela cujo `id` é igual ao que vem depois do `#`). Então bastou criar uma tela com `id="emergencia"` e apontar o botão para `#emergencia`. É como trocar a **placa** de uma porta: o corredor é o mesmo, só muda o quarto onde você entra.
+- `tel:192` dentro de um link faz o celular **abrir o discador** já com o 192.
+
+### Testes
+- Abri `app.html#emergencia` e `app.html#resultado` num navegador sem janela e tirei foto das duas telas: a de emergência em vermelho, a da UBS igual a antes.
+- O primeiro título, "Emergência agora: ligue 192", quebrava a linha no meio ("ligue / 192"). Troquei por **"Ligue 192 agora"**, mais curto e mais direto.
+
+### O que aprendi
+- Num app de saúde, o caminho mais grave é o que mais precisa estar certo: errar para o lado "leve" é perigoso.
+- Às vezes a correção é só um link e um pedaço de HTML, sem JavaScript.
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -2656,7 +2683,7 @@ ficha.addEventListener("reset", function () {
   - [ ] Ver se tiro o 2º parágrafo do topo, que repete o passo 03
 - [x] Ligar os botões soltos (mapa filtrado, voz, microfone) — feito em 16/12
 - [ ] **POR ÚLTIMO (decidido por mim): arrumar a conversa com a Annie** — textos, nomes e o que ela fala
-  - [ ] **URGENTE:** "Sim, tem alguma dessas" tem que levar para a **EMERGÊNCIA (192)**, e não para "Procure a UBS"
+  - [x] **URGENTE:** "Sim, tem alguma dessas" tem que levar para a **EMERGÊNCIA (192)**, e não para "Procure a UBS" — feito em 16/12
   - [ ] Testar o 🎤 e o 🔊 num celular de verdade (no teste foi com voz e microfone de mentira)
 - [ ] Testar o visual novo e as animações no meu celular e ir ajustando
 - [x] **Ficha: salvar de verdade** no celular (`localStorage`) e fazer o "Apagar ficha" funcionar — feito em 16/12
