@@ -3518,6 +3518,136 @@ Linha por linha:
 ### O que aprendi
 - Os avisos do navegador ("terminou") podem chegar **atrasados**. Um contador de "vez" (senha) resolve: só a última fala manda.
 
+## 17/12/2026 — A Annie ganhou voz de menina (pedido meu)
+
+### Onde mudou
+- `js/ligacoes.js` (a parte "a Annie lê em voz alta")
+
+### O que mudou
+- **Problema que eu achei:** no Chrome do computador, a Annie falava com **voz de homem**, com cara de robô e devagar.
+- **Por quê:** o app nunca escolhia uma voz. Só dizia "fale em português" e o navegador usava a voz padrão dele. No Chrome do Windows, a padrão em português é a **Microsoft Daniel**, que é masculina.
+- **Agora:** o app procura sozinho uma **voz feminina**, da mais natural para a mais simples:
+  1. **Francisca** ou **Thalita** (vozes "naturais" do Edge)
+  2. **Google português do Brasil** (Chrome, precisa de internet)
+  3. **Luciana** (iPhone)
+  4. **Maria** (a do Windows, que funciona sem internet)
+  5. Se não achar nenhuma dessas: qualquer voz em português **que não tenha nome de homem**
+- A fala ficou **um pouco mais rápida** (de 0,95 para 1,1) e com o **tom um pouco mais agudo** (1,1).
+
+### Como funciona (JavaScript), linha por linha
+
+```js
+var vozesPreferidas = ["Francisca", "Thalita", "Google português do Brasil", "Luciana", "Maria"];
+```
+- `var` cria uma "caixinha" com nome (`vozesPreferidas`).
+- Os colchetes `[ ]` fazem uma **lista** (em programação: *array*). A ordem importa: a primeira é a que eu mais quero.
+- Pense numa **lista de compras com preferência**: "quero a marca A; se não tiver, a B; se não tiver, a C...".
+
+```js
+var vozesMasculinas = /Daniel|Ant[oô]nio|Felipe|Donato|F[aá]bio|J[uú]lio|Humberto|Nicolau|Val[eé]rio/i;
+```
+- O que está entre as barras `/ ... /` é um **padrão de busca** (*expressão regular*). Ele serve para perguntar "esse texto tem algum desses nomes?".
+- A barra em pé `|` quer dizer **"ou"**: Daniel **ou** Antônio **ou** Felipe...
+- `[oô]` quer dizer "aqui pode ser `o` **ou** `ô`". Assim pega "Antonio" e "Antônio".
+- O `i` do fim quer dizer "**tanto faz maiúscula ou minúscula**".
+- É a lista de **"não quero"**: nomes das vozes masculinas que existem em português.
+
+```js
+var vozDaAnnie = null;
+```
+- Uma caixinha que vai guardar a voz escolhida. `null` quer dizer "**vazia, por enquanto**".
+
+```js
+function escolherVoz() {
+```
+- `function` cria uma **receita** com nome (`escolherVoz`). Ela não roda sozinha: só quando alguém chamar `escolherVoz()`.
+
+```js
+  var vozes = speechSynthesis.getVoices().filter(function (voz) {
+    return /^pt[-_]BR/i.test(voz.lang);
+  });
+```
+- `speechSynthesis` é a parte do navegador que **fala**.
+- `.getVoices()` pede: "me dá a lista de **todas** as vozes que você tem" (inglês, espanhol, português...).
+- `.filter(...)` é uma **peneira**: passa por cada voz e só deixa ficar as que respondem "sim" à pergunta de dentro.
+- A pergunta é `/^pt[-_]BR/i.test(voz.lang)`: "o idioma (`lang`) dessa voz **começa** (`^`) com `pt-BR` ou `pt_BR`?". O `.test(...)` responde `true` (sim) ou `false` (não).
+- No fim, `vozes` tem **só as vozes em português do Brasil**.
+
+```js
+  for (var i = 0; i < vozesPreferidas.length; i++) {
+```
+- `for` é uma **repetição**: "faça isso para cada item da lista de preferidas".
+- `i` é o **número da vez**: começa em `0` (a primeira da lista, porque em JavaScript a contagem começa do zero).
+- `i < vozesPreferidas.length` quer dizer "continue enquanto não passar do fim da lista" (`length` = quantos itens tem).
+- `i++` quer dizer "some 1 no `i`" ao fim de cada volta.
+
+```js
+    var achada = vozes.find(function (voz) {
+      return voz.name.indexOf(vozesPreferidas[i]) !== -1;
+    });
+```
+- `vozesPreferidas[i]` pega o nome da vez (na 1ª volta, "Francisca").
+- `.find(...)` procura **a primeira** voz que responde "sim". Se nenhuma responde, devolve `undefined` (nada).
+- `voz.name.indexOf("Francisca")` procura a palavra dentro do nome da voz. Se **não achar**, dá `-1`. Então `!== -1` quer dizer "**achou**".
+- Exemplo: o nome "Microsoft Francisca Online (Natural)" tem "Francisca" dentro, então é ela.
+
+```js
+    if (achada) return (vozDaAnnie = achada);
+  }
+```
+- `if (achada)`: "se achou alguma...".
+- `vozDaAnnie = achada` guarda a voz na caixinha, e o `return` **encerra a receita na hora**. Não precisa olhar o resto da lista.
+- Se não achou, o `for` vai para a próxima preferida.
+
+```js
+  vozDaAnnie = vozes.find(function (voz) { return !vozesMasculinas.test(voz.name); }) || null;
+}
+```
+- Só chega aqui se **nenhuma** preferida existir no aparelho.
+- Procura a primeira voz em português cujo nome **não** (`!`) bate com a lista de nomes masculinos.
+- `|| null` quer dizer "se não achar nada, deixa vazio". Vazio = o navegador usa a voz dele.
+
+```js
+if (temVoz) {
+  escolherVoz();
+  speechSynthesis.addEventListener("voiceschanged", escolherVoz);
+}
+```
+- `if (temVoz)`: só faz isso se o navegador sabe falar.
+- `escolherVoz();` roda a receita **agora**.
+- **Pegadinha que aprendi:** no Chrome, a lista de vozes **chega atrasada**. Na primeira vez, `getVoices()` pode vir **vazia**. Por isso o `addEventListener("voiceschanged", escolherVoz)` diz: "**quando a lista de vozes mudar (chegar), escolha de novo**". É como pedir o cardápio: se o garçom ainda não trouxe, você escolhe quando ele chegar.
+
+E na hora de falar (dentro de `falar`):
+
+```js
+  if (vozDaAnnie) fala.voice = vozDaAnnie;
+  fala.rate = 1.1;
+  fala.pitch = 1.1;
+```
+- `fala` é a frase que vai ser falada.
+- "Se tem uma voz escolhida, use ela" (`fala.voice`).
+- `rate` é a **velocidade** (1 = normal). Antes era 0,95; agora 1,1.
+- `pitch` é o **tom** (1 = normal). Um pouco acima fica mais agudo.
+
+### O caminho que o código faz
+1. A página abre → `escolherVoz()` roda (a lista pode estar vazia ainda).
+2. O Chrome termina de carregar as vozes → dispara `voiceschanged` → `escolherVoz()` roda de novo, agora com a lista cheia.
+3. A peneira deixa só as vozes pt-BR → procura Francisca, Thalita, Google, Luciana, Maria, nessa ordem → guarda a primeira que achar.
+4. Quando eu toco no 🔊, `falar()` usa essa voz, mais rápida e mais aguda.
+
+### Testes
+- Testei a escolha com listas de vozes de mentira:
+  - Daniel + Maria + Google → escolheu **Google português do Brasil**
+  - Daniel + Maria → escolheu **Maria**
+  - Francisca + Antonio (Edge) → escolheu **Francisca**
+  - Só Daniel → nenhuma (fica a do navegador; não tem outra)
+- No meu Windows estão instaladas: **Microsoft Maria** (pt-BR, feminina) e Zira (inglês). Então, mesmo sem internet, a Annie fala com a Maria.
+- Falta eu **ouvir de verdade** no Chrome e no celular.
+
+### O que aprendi
+- Se o app não escolhe a voz, quem escolhe é o navegador, e cada um escolhe diferente.
+- A lista de vozes do Chrome chega atrasada, então é preciso escolher de novo quando ela chegar.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -3539,6 +3669,7 @@ Linha por linha:
 - [x] Ligar os botões soltos (mapa filtrado, voz, microfone) — feito em 16/12
 - [x] **Arrumar a conversa com a Annie** — feito em 17/12: conversa de verdade, que preenche a ficha e indica o lugar
   - [x] **URGENTE:** "Sim, tem alguma dessas" tem que levar para a **EMERGÊNCIA (192)**, e não para "Procure a UBS" — feito em 16/12
+  - [ ] **Ouvir a voz nova da Annie** (de menina) no Chrome e no celular e dizer se gostei
   - [ ] **Amanhã:** testar o 🎤 e o 🔊 da conversa nova num celular de verdade (no teste foi com voz e microfone de mentira)
 - [ ] Testar o visual novo e as animações no meu celular e ir ajustando
 - [x] **Ficha: salvar de verdade** no celular (`localStorage`) e fazer o "Apagar ficha" funcionar — feito em 16/12

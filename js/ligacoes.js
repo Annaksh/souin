@@ -16,6 +16,30 @@ document.addEventListener("click", function (evento) {
 var temVoz = "speechSynthesis" in window;
 var botaoLerTudo = document.querySelector(".conversa__ler");
 
+// A Annie é menina: vozes femininas em português, da mais natural para a mais simples.
+var vozesPreferidas = ["Francisca", "Thalita", "Google português do Brasil", "Luciana", "Maria"];
+var vozesMasculinas = /Daniel|Ant[oô]nio|Felipe|Donato|F[aá]bio|J[uú]lio|Humberto|Nicolau|Val[eé]rio/i;
+var vozDaAnnie = null;
+
+function escolherVoz() {
+  var vozes = speechSynthesis.getVoices().filter(function (voz) {
+    return /^pt[-_]BR/i.test(voz.lang);
+  });
+  for (var i = 0; i < vozesPreferidas.length; i++) {
+    var achada = vozes.find(function (voz) {
+      return voz.name.indexOf(vozesPreferidas[i]) !== -1;
+    });
+    if (achada) return (vozDaAnnie = achada);
+  }
+  // nenhuma conhecida: qualquer uma em português que não seja de homem
+  vozDaAnnie = vozes.find(function (voz) { return !vozesMasculinas.test(voz.name); }) || null;
+}
+
+if (temVoz) {
+  escolherVoz();
+  speechSynthesis.addEventListener("voiceschanged", escolherVoz); // a lista chega atrasada
+}
+
 // Põe um ponto no fim da frase, se ela ainda não termina com . ? ou !
 function comPonto(frase) {
   return /[.?!]$/.test(frase) ? frase : frase + ".";
@@ -69,7 +93,9 @@ function falar(texto, aoTerminar, balao) {
   var minhaVez = vezDaFala;
   var fala = new SpeechSynthesisUtterance(texto);
   fala.lang = "pt-BR";
-  fala.rate = 0.95; // um pouco mais devagar, para entender bem
+  if (vozDaAnnie) fala.voice = vozDaAnnie;
+  fala.rate = 1.1; // um pouco mais rápida que o normal: soa mais viva
+  fala.pitch = 1.1; // tom um pouco mais agudo, de menina
   fala.onend = fala.onerror = function () {
     if (minhaVez !== vezDaFala) return; // já começou outra fala
     esconderFalando();
