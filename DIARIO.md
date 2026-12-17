@@ -3233,6 +3233,26 @@ if (!sim || !nao) {
 
 ---
 
+## 17/12/2026 — Publicar nos dois: Vercel e HostGator (decidido por mim)
+
+### Por quê
+- A inscrição no hackathon exigia comprar um **plano da HostGator**. Então a HostGator deve ser parceira, e o "link na sua hospedagem" provavelmente é o plano de lá.
+- **Decidi publicar nos dois:** a HostGator para a entrega e a Vercel (souin.vercel.app) para testar e mostrar.
+
+### O que preparei
+- Um pacote **`souin-para-hostgator.zip`** na pasta **Hackathon Saúde** da Área de Trabalho, com só o que o site precisa: `index.html`, `app.html`, `pdf.html` e as pastas `css`, `img` e `js` (22 arquivos, 185 KB). Sem diário, documentos ou configurações.
+- O app funciona igual nos dois porque é só HTML, CSS e JavaScript, sem servidor, e todos os caminhos são **relativos** (`css/app.css`, e não `/css/app.css`).
+
+### Erro que quase passou
+- O compactador do Windows grava os caminhos com **barra invertida** (`css\app.css`). Servidores Linux, como o da HostGator, podem extrair isso como **um arquivo chamado "css\app.css"**, e não como uma pasta, e o site ficaria sem visual. Refiz o .zip com **barra normal** (`css/app.css`).
+
+### Cuidados na HostGator
+- O site tem que abrir com **https** (cadeado). Sem isso, o 🎤, a voz e o "Compartilhar PDF" podem não funcionar.
+- O QR Code usa o **endereço de onde o app está aberto**. Aberto pela HostGator, o QR leva ao PDF na HostGator.
+- **Toda mudança nova** precisa ir para os dois lugares: a Vercel eu publico daqui; para a HostGator, gerar o .zip de novo e subir.
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -3297,7 +3317,8 @@ if (!sim || !nao) {
 - [ ] 17/12: testar todos os caminhos e ajustar a triagem
 - [ ] 18/12: "Unidades por perto" com dados **fictícios** (horário e "movimento agora")
 - [ ] 19/12: virar app instalável (PWA: manifest e service worker) e testar no celular
-- [ ] 20/12: publicar para todos (Vercel ou HostGator) e deixar o repositório do GitHub **público** (já criado, privado, em 16/12)
+- [ ] **Subir o `souin-para-hostgator.zip` na HostGator** e testar o link com https (o da Vercel já está no ar)
+- [ ] 20/12: publicar para todos (Vercel e HostGator) e deixar o repositório do GitHub **público** (já criado, privado, em 16/12)
 - [x] Tirar o endereço público `souin.vercel.app` — feito em 16/12
 - [x] Abrir o site para todos: **https://souin.vercel.app** — feito em 16/12
 - [ ] Mostrar a regra do "melhor lugar" (ficha) para alguém da saúde revisar
