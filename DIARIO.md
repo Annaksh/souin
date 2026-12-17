@@ -3253,6 +3253,24 @@ if (!sim || !nao) {
 
 ---
 
+## 17/12/2026 — Ideia: separar a página de apresentação e o app (ideia minha, para fazer depois)
+
+### A ideia
+- Hoje o `index.html` (a página que fala do Souin) e o `app.html` (o app) estão misturados: no celular, o index **pula sozinho** para o app.
+- **Quero dois links:** um para **conhecer** o Souin (quem achou na internet e quem avalia a entrega) e outro para **usar** o app. O app abre sozinho e, no futuro, dá para **instalar** no celular, como um aplicativo.
+
+### O que decidi
+- **Um site só, com duas portas:**
+  - `souin.vercel.app` → a página de apresentação
+  - `souin.vercel.app/app.html` → o app
+- Escolhi esse jeito (e não dois sites separados) porque funciona igual na HostGator com um envio só, e dá metade do trabalho para manter até o dia 21. Dá para separar em dois sites depois, se quiser.
+- O desenho completo está em `docs/site-e-app-separados-design.md`.
+
+### Achei no caminho
+- O carrossel da página de apresentação mostra a tela "Resultado", que **não existe mais** (saiu quando a conversa virou de verdade). Precisa trocar por uma tela que existe (a ideia é o **Mapa**).
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -3316,7 +3334,11 @@ if (!sim || !nao) {
 - [ ] Revisar o roteiro das perguntas e os textos dos resultados
 - [ ] 17/12: testar todos os caminhos e ajustar a triagem
 - [ ] 18/12: "Unidades por perto" com dados **fictícios** (horário e "movimento agora")
-- [ ] 19/12: virar app instalável (PWA: manifest e service worker) e testar no celular
+- [ ] **Separar a página de apresentação e o app** (ideia minha, desenho pronto em `docs/site-e-app-separados-design.md`):
+  - [ ] Tirar o pulo automático do celular para o app (a página aparece no celular também)
+  - [ ] Botão "Instalar o Souin" na página (e passo a passo para iPhone)
+  - [ ] Trocar a telinha "Resultado" do carrossel (não existe mais) pelo Mapa
+  - [ ] 19/12: virar app instalável (PWA: manifest e service worker) e testar no celular
 - [ ] **Subir o `souin-para-hostgator.zip` na HostGator** e testar o link com https (o da Vercel já está no ar)
 - [ ] 20/12: publicar para todos (Vercel e HostGator) e deixar o repositório do GitHub **público** (já criado, privado, em 16/12)
 - [x] Tirar o endereço público `souin.vercel.app` — feito em 16/12
