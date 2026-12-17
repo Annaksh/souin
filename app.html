@@ -1211,7 +1211,7 @@
           class="mapa"
           viewBox="0 0 400 260"
           role="img"
-          aria-label="Mapa fictício do bairro: você no centro e a UBS mais perto a 800 metros"
+          aria-label="Mapa fictício do bairro: você no centro, 4 UBS, 2 UPAs e 2 hospitais em volta. A UBS mais perto fica a 800 metros"
         >
           <rect width="400" height="260" rx="22" fill="#E2DED2" />
           <rect x="150" y="96" width="90" height="70" rx="14" fill="#BDC9B8" />
@@ -1251,6 +1251,34 @@
               fill="#B3261E"
             />
             <circle cx="350" cy="56" r="6" fill="#F7F3EA" />
+          </g>
+          <g class="pino pino--ubs">
+            <path
+              d="M250 206c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z"
+              fill="#3A6690"
+            />
+            <circle cx="250" cy="222" r="6" fill="#F7F3EA" />
+          </g>
+          <g class="pino pino--ubs">
+            <path
+              d="M38 24c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z"
+              fill="#3A6690"
+            />
+            <circle cx="38" cy="40" r="6" fill="#F7F3EA" />
+          </g>
+          <g class="pino pino--upa">
+            <path
+              d="M368 198c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z"
+              fill="#946512"
+            />
+            <circle cx="368" cy="214" r="6" fill="#F7F3EA" />
+          </g>
+          <g class="pino pino--hospital">
+            <path
+              d="M374 102c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z"
+              fill="#B3261E"
+            />
+            <circle cx="374" cy="118" r="6" fill="#F7F3EA" />
           </g>
         </svg>
 
@@ -1344,6 +1372,38 @@
               >
             </span>
           </li>
+          <li class="cartao unidade unidade--ubs">
+            <span
+              class="unidade__pino"
+              style="--cor: var(--ubs)"
+              aria-hidden="true"
+              ><svg class="icone" viewBox="0 0 24 24">
+                <path
+                  d="M4 21V9l8-5 8 5v12M9 21v-5h6v5M12 8v5M9.5 10.5h5"
+                /></svg
+            ></span>
+            <span class="unidade__texto">
+              <b>UBS Parque das Árvores</b>
+              <small>2,4 km · aberta até 17h</small>
+              <em class="movimento">● Tranquila agora</em>
+            </span>
+          </li>
+          <li class="cartao unidade unidade--ubs">
+            <span
+              class="unidade__pino"
+              style="--cor: var(--ubs)"
+              aria-hidden="true"
+              ><svg class="icone" viewBox="0 0 24 24">
+                <path
+                  d="M4 21V9l8-5 8 5v12M9 21v-5h6v5M12 8v5M9.5 10.5h5"
+                /></svg
+            ></span>
+            <span class="unidade__texto">
+              <b>UBS Bela Vista</b>
+              <small>3,0 km · aberta até 21h (horário estendido)</small>
+              <em class="movimento movimento--medio">● Movimento médio</em>
+            </span>
+          </li>
           <li class="cartao unidade unidade--hospital">
             <span
               class="unidade__pino"
@@ -1357,6 +1417,38 @@
             <span class="unidade__texto">
               <b>Hospital Municipal</b>
               <small>3,1 km · pronto-socorro 24h</small>
+              <em class="movimento movimento--cheio">● Só para emergências</em>
+            </span>
+          </li>
+          <li class="cartao unidade unidade--upa">
+            <span
+              class="unidade__pino"
+              style="--cor: var(--upa)"
+              aria-hidden="true"
+              ><svg class="icone" viewBox="0 0 24 24">
+                <path
+                  d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"
+                /></svg
+            ></span>
+            <span class="unidade__texto">
+              <b>UPA 24h Zona Norte</b>
+              <small>4,2 km · sempre aberta</small>
+              <em class="movimento">● Tranquila agora · espera de 15 min</em>
+            </span>
+          </li>
+          <li class="cartao unidade unidade--hospital">
+            <span
+              class="unidade__pino"
+              style="--cor: var(--emergencia)"
+              aria-hidden="true"
+              ><svg class="icone" viewBox="0 0 24 24">
+                <path
+                  d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+                /></svg
+            ></span>
+            <span class="unidade__texto">
+              <b>Hospital Infantil</b>
+              <small>5,5 km · pronto-socorro para crianças, 24h</small>
               <em class="movimento movimento--cheio">● Só para emergências</em>
             </span>
           </li>

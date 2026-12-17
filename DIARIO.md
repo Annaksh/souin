@@ -2512,6 +2512,44 @@ ouvido.onresult = function (resultado) {
 
 ---
 
+## 16/12/2026 — Mais unidades no mapa (ideia minha)
+
+### O que mudou
+O mapa tinha 4 unidades. Agora tem **8** (todas **fictícias**), com o pino no desenho e o cartão na lista:
+
+| Unidade | Distância | Situação |
+|---|---|---|
+| UBS Jardim das Flores *(já tinha)* | 800 m | Tranquila |
+| UBS Vila Nova *(já tinha)* | 1,6 km | Movimento médio |
+| UPA 24h Centro *(já tinha)* | 2,3 km | Cheia, espera de 40 min |
+| **UBS Parque das Árvores** | 2,4 km | Tranquila |
+| **UBS Bela Vista** | 3,0 km | Aberta até 21h (horário estendido) |
+| Hospital Municipal *(já tinha)* | 3,1 km | Só para emergências |
+| **UPA 24h Zona Norte** | 4,2 km | Tranquila, espera de 15 min |
+| **Hospital Infantil** | 5,5 km | Pronto-socorro para crianças, 24h |
+
+### Onde mudou
+- `app.html`:
+  - 4 pinos novos no desenho do mapa (`<g class="pino pino--ubs">`...). Cada pino é um "pingo" (`path`) com uma bolinha (`circle`) no meio;
+  - 4 cartões novos na lista;
+  - a lista agora está em ordem do **mais perto para o mais longe**;
+  - a descrição do mapa para leitores de tela conta quantas unidades tem.
+- `css/base.css`: os pinos pulam **um depois do outro**. Cada pino precisa do seu atraso (`nth-of-type(5)` até `(8)`: 1,6 s, 2 s, 2,4 s e 2,8 s).
+
+### Cuidado que tive
+- O resumo pega a **primeira** unidade de cada tipo na lista (`querySelector` pega a primeira que achar). Por isso a lista tem que estar **em ordem de distância**: assim a primeira UBS é sempre a mais perto. Testei: dor no peito → Hospital Municipal; tosse forte → UPA 24h Centro; tosse moderada → UBS Jardim das Flores.
+- No desenho, o pino do Hospital Infantil (5,5 km) tinha ficado **mais perto de "você"** que o do Hospital Municipal (3,1 km). Levei ele para a borda do mapa, para o desenho combinar com as distâncias.
+
+### Testes
+- Filtros: Todas = 8 unidades e 8 pinos acesos; UBS = 4; UPA = 2; Hospital = 2.
+- Nada passa da largura da tela (390 px e 320 px). Nenhum erro.
+
+### O que aprendi
+- `nth-of-type(5)` = "o **quinto** elemento desse tipo". Serve para dar um jeito diferente a cada um da fila.
+- A ordem do HTML importa quando o JavaScript pega "o primeiro".
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):

@@ -164,6 +164,10 @@ a {
 .mapa g:nth-of-type(2) { animation-delay: 0.4s; }
 .mapa g:nth-of-type(3) { animation-delay: 0.8s; }
 .mapa g:nth-of-type(4) { animation-delay: 1.2s; }
+.mapa g:nth-of-type(5) { animation-delay: 1.6s; }
+.mapa g:nth-of-type(6) { animation-delay: 2s; }
+.mapa g:nth-of-type(7) { animation-delay: 2.4s; }
+.mapa g:nth-of-type(8) { animation-delay: 2.8s; }
 
 .mapa__caminho {
   fill: none;
