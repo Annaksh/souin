@@ -1,0 +1,1521 @@
+/* App da Annie (celular). No computador, aparece centralizado com largura de celular. */
+
+html {
+  background: var(--bege);
+  overflow-x: hidden; /* nada escorrega para o lado */
+  scrollbar-width: none; /* sem barra de rolagem aparecendo */
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body.app {
+  max-width: 430px;
+  margin: 0 auto;
+  padding-bottom: 96px; /* espaço para o menu de baixo */
+  box-shadow: 0 0 40px rgb(49 76 59 / 8%);
+}
+
+/* ---------- pílula do 192 (no topo do início) ---------- */
+
+.pilula-192 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px 7px 11px;
+  border-radius: 999px;
+  background: var(--emergencia);
+  color: var(--creme);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 18%);
+}
+
+.pilula-192 .icone {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---------- troca de telas (provisória, só com CSS) ---------- */
+
+.tela {
+  display: none;
+  scroll-margin-top: 100vh; /* abrir pelo endereço não rola a página: ela começa do topo */
+}
+
+.tela:target,
+.telas:not(:has(.tela:target)) .tela--inicio {
+  display: block;
+  animation: entrar 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* a tela do nome ocupa a tela inteira, sem o menu */
+.tela--nome:target {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+body:has(.tela--nome:target) .menu,
+body:has(.tela--nome:target) .aviso {
+  display: none;
+}
+
+/* ---------- avatar da Annie ---------- */
+
+.avatar {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  padding-top: 4px;
+  border-radius: 50%;
+  background: var(--salvia);
+  overflow: hidden;
+}
+
+.avatar--grande {
+  width: 64px;
+  height: 64px;
+  border: 3px solid var(--creme);
+}
+
+/* ---------- 0. animação de entrada (splash) ---------- */
+
+/* cobre a tela toda e some sozinha no fim */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: var(--bege);
+  animation: sumir 0.5s 3s ease forwards;
+}
+
+.splash__logo {
+  width: 110px;
+  height: 110px;
+  transform-origin: 50% 100%; /* balança apoiada no "chão" */
+  animation:
+    cair 0.7s cubic-bezier(0.55, 0, 1, 0.45) both,
+    balancar 1.1s 0.7s ease-out;
+}
+
+.splash__nome {
+  color: var(--verde-escuro);
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  animation: entrar 0.6s 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash__nome span {
+  color: var(--verde-medio);
+}
+
+@keyframes cair {
+  from { transform: translateY(-80vh); }
+  to { transform: none; }
+}
+
+@keyframes balancar {
+  0% { transform: scale(1.12, 0.88); }   /* amassa ao bater no chão */
+  20% { transform: rotate(-12deg); }
+  40% { transform: rotate(9deg); }
+  60% { transform: rotate(-5deg); }
+  80% { transform: rotate(2deg); }
+  100% { transform: none; }
+}
+
+@keyframes sumir {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* aberto já numa tela (como nos celulares da página do computador),
+   não mostra a animação */
+body:has(.tela:target) .splash {
+  display: none;
+}
+
+/* quem desliga animações no aparelho vai direto para o app */
+@media (prefers-reduced-motion: reduce) {
+  .splash { display: none; }
+}
+
+/* ---------- 2. nome (uma conversa curta com a Annie) ---------- */
+
+.tela--nome:target {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* a coluna nunca fica mais larga que a tela */
+  align-content: safe center; /* se não couber, começa do topo em vez de cortar */
+  justify-items: center;
+  gap: 14px;
+  padding: 24px 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none; /* rola com o dedo, mas sem barra aparecendo */
+  background: var(--salvia);
+  text-align: center;
+}
+
+.tela--nome::-webkit-scrollbar {
+  display: none;
+}
+
+.nome__chat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* nada passa da largura da tela */
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+/* foto da Annie à esquerda, balões à direita dela */
+.nome__annie-fala {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.nome__foto {
+  background: var(--bege);
+  animation: entrar 0.4s 0.1s ease both;
+}
+
+.nome__baloes {
+  flex: 1;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.nome__baloes .balao {
+  max-width: 100%;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+/* os balões chegam um de cada vez, como numa conversa */
+.nome__baloes .balao:nth-child(1) { animation: entrar 0.5s 0.3s ease both; }
+.nome__baloes .balao:nth-child(2) { animation: entrar 0.5s 1.1s ease both; }
+.nome__baloes .balao:nth-child(3) { animation: entrar 0.5s 1.9s ease both; }
+
+.nome__baloes h1.balao {
+  font-weight: 700;
+}
+
+/* o balão da pessoa, com o campo do nome dentro */
+.nome__campo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% - 52px); /* mesma largura dos balões da Annie */
+  padding: 6px 6px 6px 16px;
+  animation: entrar 0.5s 2.6s ease both;
+}
+
+.nome__campo input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--creme);
+  font: 500 1.05rem var(--fonte);
+}
+
+.nome__campo input::placeholder {
+  color: var(--salvia);
+}
+
+.nome__campo input:focus {
+  outline: none;
+}
+
+.nome__campo:focus-within {
+  outline: 3px solid var(--verde-escuro);
+  outline-offset: 2px;
+}
+
+.nome__seguir {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--verde-escuro);
+  color: var(--creme);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.nome__pular {
+  animation: entrar 0.5s 2.8s ease both;
+}
+
+/* celular bem estreito: o balão da resposta fica mais compacto */
+@media (max-width: 340px) {
+  .nome__campo { padding-left: 12px; gap: 4px; }
+  .nome__campo input { font-size: 0.95rem; }
+  .nome__seguir { width: 38px; height: 38px; }
+}
+
+.nome__pular {
+  padding: 6px 18px;
+  font-weight: 700;
+}
+
+/* ---------- 3. início ---------- */
+
+/* ícones de traço (mesmo estilo do menu de baixo) */
+.icone {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.inicio__topo {
+  padding: 18px 22px 58px;
+  border-radius: 0 0 50% 50% / 0 0 34px 34px;
+  background: var(--verde);
+  color: var(--creme);
+}
+
+/* logo à esquerda, pílula do 192 à direita */
+.inicio__linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.inicio__marca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.inicio__marca i {
+  color: var(--salvia);
+  font-style: normal;
+}
+
+.inicio__logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 2px rgb(247 243 234 / 25%);
+}
+
+.inicio__saudacao {
+  color: var(--salvia);
+  font-size: 1.05rem;
+}
+
+.inicio__topo h1 {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.inicio__corpo {
+  display: grid;
+  gap: 14px;
+  margin-top: -36px;
+  padding: 0 18px 8px;
+}
+
+.cartao {
+  padding: 18px;
+  border-radius: var(--raio);
+  background: var(--cartao);
+  box-shadow: var(--sombra);
+}
+
+/* cartão em que a Annie chama para conversar */
+.annie-chama {
+  display: grid;
+  gap: 16px;
+}
+
+.annie-chama__fala {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.annie-chama__fala .avatar {
+  border-color: var(--bege);
+}
+
+.annie-chama__fala .balao {
+  background: var(--bege);
+  box-shadow: none;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.annie-chama__acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.annie-chama__acoes .botao:first-child {
+  flex: 1;
+  padding-inline: 16px;
+}
+
+.botao--redondo {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+}
+
+/* atalhos para a ficha e o mapa */
+.atalhos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.atalho {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 12px;
+  border-radius: 18px;
+  background: var(--verde-escuro);
+  color: var(--creme);
+  text-decoration: none;
+  line-height: 1.25;
+}
+
+.atalho b {
+  display: block;
+}
+
+.atalho small {
+  color: var(--salvia);
+  font-size: 0.8rem;
+}
+
+.atalho__icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--verde);
+}
+
+.secao-titulo {
+  margin-top: 8px;
+  font-size: 1.1rem;
+}
+
+/* os 4 lugares em grade de 2 em 2, sem rolar para o lado */
+.lugares {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  list-style: none;
+}
+
+.lugar {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--cor) 10%, var(--cartao));
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.lugar b {
+  margin-top: 8px;
+  color: var(--cor);
+  font-size: 1.05rem;
+}
+
+.lugar__icone {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--cor);
+  color: #fff;
+}
+
+/* cartão que liga: o link cobre o cartão todo, então tocar em
+   qualquer parte dele faz a ligação */
+.lugar--liga {
+  position: relative;
+  transition: transform 0.1s;
+}
+
+.lugar__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.lugar__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.lugar--liga:active {
+  transform: scale(0.97);
+}
+
+.lugar--liga:has(.lugar__link:focus-visible) {
+  outline: 3px solid var(--emergencia);
+  outline-offset: 2px;
+}
+
+.lugar--liga strong {
+  color: var(--emergencia);
+}
+
+.lugar__icone .icone {
+  width: 21px;
+  height: 21px;
+}
+
+/* unidade mais perto */
+.unidade {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.unidade__texto {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.unidade small {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.unidade__pino {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--cor) 14%, var(--cartao));
+  color: var(--cor);
+}
+
+.unidade__seta {
+  flex: none;
+  color: var(--verde-medio);
+}
+
+.movimento {
+  color: var(--casa);
+  font-size: 0.85rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* celular bem estreito: tudo um pouco mais compacto */
+@media (max-width: 340px) {
+  .annie-chama__fala .avatar { width: 48px; height: 48px; }
+  .annie-chama__fala .balao { font-size: 1.05rem; }
+  .annie-chama__acoes .botao:first-child { padding-inline: 10px; font-size: 0.95rem; }
+  .atalho { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+.ficticio {
+  margin-top: -6px;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+}
+
+/* ---------- 5. ficha de saúde ---------- */
+
+.ficha__topo {
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px 8px;
+}
+
+.ficha__voltar {
+  justify-self: start;
+  color: var(--verde);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ficha__topo h1 {
+  font-size: 1.75rem;
+}
+
+.ficha__annie {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.ficha__annie .balao {
+  min-width: 0;
+}
+
+.ficha {
+  display: grid;
+  gap: 12px;
+  padding: 6px 18px 12px;
+}
+
+.ficha__grupo {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  border: 0;
+}
+
+.ficha__titulo {
+  float: left; /* faz a legenda ficar dentro do cartão */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.ficha__titulo + * {
+  clear: both;
+}
+
+.ficha__icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bege);
+  color: var(--verde);
+}
+
+.ficha__icone .icone {
+  width: 20px;
+  height: 20px;
+}
+
+/* parte preenchida (algo marcado ou escrito): o ícone fica verde */
+.ficha__icone {
+  transition: background 0.25s, color 0.25s;
+}
+
+.ficha__grupo:has(input:checked) .ficha__icone,
+.ficha__grupo:has(input[type="text"]:not(:placeholder-shown)) .ficha__icone,
+.ficha__grupo:has(input[type="tel"]:not(:placeholder-shown)) .ficha__icone,
+.ficha__grupo:has(input[type="number"]:not(:placeholder-shown)) .ficha__icone,
+.ficha__grupo:has(select option:checked:not([value=""])) .ficha__icone,
+.ficha__grupo:has(textarea:not(:placeholder-shown)) .ficha__icone {
+  background: var(--verde);
+  color: var(--creme);
+}
+
+/* a barra de quanto falta acompanha a rolagem, grudada no alto */
+.ficha__progresso {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 -18px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--bege);
+  background: var(--fundo);
+}
+
+.ficha__progresso .progresso__barra span {
+  transition: width 0.4s ease;
+}
+
+.ficha__ajuda {
+  margin-top: -4px;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+/* opções em forma de pílula: tocar marca e desmarca */
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.opcao span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--salvia);
+  border-radius: 999px;
+  background: var(--cartao);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.opcao input:checked + span {
+  border-color: var(--verde);
+  background: var(--verde);
+  color: var(--creme);
+}
+
+.opcao input:checked + span::before {
+  content: "✓";
+  margin-right: 6px;
+}
+
+.opcao input:focus-visible + span {
+  outline: 3px solid var(--verde-escuro);
+  outline-offset: 2px;
+}
+
+/* campos de escrever */
+.ficha__campo {
+  display: grid;
+  gap: 4px;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.ficha__campo input,
+.ficha__campo select,
+.ficha__campo textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid var(--salvia);
+  border-radius: 14px;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 500 1rem var(--fonte);
+}
+
+.ficha__campo select {
+  cursor: pointer;
+}
+
+/* campo de várias linhas: a pessoa pode puxar para ficar mais alto */
+.ficha__campo textarea {
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.ficha__campo input:focus,
+.ficha__campo select:focus,
+.ficha__campo textarea:focus {
+  border-color: var(--verde);
+  outline: none;
+}
+
+/* aviso de emergência nas queixas: só aparece se marcar
+   dor no peito ou falta de ar */
+.queixa__alerta {
+  display: none;
+  padding: 12px 14px;
+  border-left: 4px solid var(--emergencia);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--emergencia) 10%, var(--cartao));
+  color: var(--emergencia);
+  font-weight: 700;
+}
+
+.queixa__alerta a {
+  color: inherit;
+}
+
+.ficha__queixas:has(input[value="Dor no peito"]:checked) .queixa__alerta,
+.ficha__queixas:has(input[value="Falta de ar"]:checked) .queixa__alerta {
+  display: block;
+  animation: entrar 0.3s ease both;
+}
+
+/* idade: o número e a palavra "anos" do lado */
+.campo-anos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.campo-anos input {
+  width: 120px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.campo-anos b {
+  font-size: 1.05rem;
+}
+
+/* dois campos lado a lado (dose e vezes; parentesco e telefone) */
+.ficha__dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* pergunta pequena no meio de uma parte */
+.ficha__pergunta {
+  margin-top: 4px;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+/* cada remédio é um bloquinho; do 2º em diante, uma linha separa */
+.remedios {
+  display: grid;
+  gap: 14px;
+}
+
+.remedio {
+  display: grid;
+  gap: 10px;
+}
+
+.remedio + .remedio {
+  padding-top: 14px;
+  border-top: 2px dashed var(--bege);
+  animation: entrar 0.35s ease both;
+}
+
+.ficha__mais {
+  justify-self: start;
+  padding: 10px 16px;
+  border: 2px dashed var(--salvia);
+  border-radius: 999px;
+  background: none;
+  color: var(--verde);
+  font: 700 0.95rem var(--fonte);
+  cursor: pointer;
+}
+
+.ficha__mais:hover {
+  border-color: var(--verde);
+  background: var(--bege);
+}
+
+/* celular bem estreito: os campos lado a lado ficam um embaixo do outro */
+@media (max-width: 340px) {
+  .ficha__dupla { grid-template-columns: 1fr; }
+}
+
+.ficha__nota {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.ficha__apagar {
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--emergencia);
+  font: 700 0.9rem var(--fonte);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- 4. conversa ---------- */
+
+.conversa__topo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--bege);
+}
+
+.conversa__topo h1 {
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.conversa__topo p {
+  color: var(--verde-medio);
+  font-size: 0.85rem;
+}
+
+/* botão redondo de voltar, no canto de cima (onde todo app tem) */
+.voltar-redondo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--bege);
+  color: var(--verde-escuro);
+  transition: background 0.15s;
+}
+
+.voltar-redondo:hover {
+  background: var(--salvia);
+}
+
+.conversa__ler {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1.5px solid var(--verde-medio);
+  border-radius: 999px;
+  background: none;
+  color: var(--verde);
+  font: 700 0.85rem var(--fonte);
+  cursor: pointer;
+}
+
+/* celular bem estreito: as peças do topo encolhem para caber numa linha */
+@media (max-width: 340px) {
+  .conversa__topo { gap: 8px; padding-inline: 14px; }
+  .conversa__topo .avatar { width: 38px; height: 38px; }
+  .voltar-redondo { width: 38px; height: 38px; margin-left: -4px; }
+  .conversa__ler { padding: 5px 9px; font-size: 0.78rem; }
+}
+
+/* barra de progresso: ocupa a linha de baixo inteira do topo */
+.progresso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  color: var(--verde-medio);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.progresso__barra {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bege);
+  overflow: hidden;
+}
+
+/* a parte cheia: começa um passo antes e anda até o lugar certo */
+.progresso__barra span {
+  display: block;
+  width: var(--feito);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--verde-medio);
+  animation: encher 0.8s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes encher {
+  from { width: calc(var(--feito) - 20%); }
+}
+
+.chat {
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+}
+
+.balao {
+  justify-self: start;
+  max-width: 86%;
+  padding: 12px 15px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--cartao);
+  box-shadow: 0 3px 10px rgb(49 76 59 / 8%);
+}
+
+.balao--eu {
+  justify-self: end;
+  border-radius: 18px 18px 6px 18px;
+  background: var(--verde);
+  color: var(--creme);
+}
+
+.balao__lista {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 4px;
+  padding-left: 20px;
+  font-size: 0.97rem;
+}
+
+.balao__lista li::marker {
+  color: var(--emergencia);
+}
+
+.balao__ouvir {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bege);
+  color: var(--verde-escuro);
+  font: 700 0.85rem var(--fonte);
+  cursor: pointer;
+}
+
+.respostas {
+  display: grid;
+  gap: 10px;
+  padding: 4px 18px 8px;
+}
+
+.resposta {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 12px 20px;
+  border: 2px solid var(--verde-medio);
+  border-radius: 999px;
+  background: var(--cartao);
+  color: var(--verde-escuro);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.resposta:hover {
+  background: var(--bege);
+}
+
+.resposta--forte {
+  border-color: var(--emergencia);
+  color: var(--emergencia);
+}
+
+/* a conversa acontece aos poucos: a pergunta, a resposta,
+   a Annie digitando e, depois, a próxima pergunta */
+.chat > :nth-child(1) { animation: entrar 0.4s 0.2s ease both; }
+.chat > :nth-child(2) { animation: entrar 0.4s 0.7s ease both; }
+.chat > :nth-child(4) { animation: entrar 0.45s 2.3s ease both; }
+.tela--conversa .respostas { animation: entrar 0.45s 2.6s ease both; }
+.tela--conversa .falar { animation: entrar 0.45s 2.8s ease both; }
+
+/* os três pontinhos da Annie digitando */
+.digitando {
+  display: flex;
+  gap: 5px;
+  max-height: 46px;
+  padding: 16px 18px;
+  overflow: hidden;
+  animation: digitar 2.3s both;
+}
+
+.digitando span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--verde-medio);
+  animation: pontinho 0.9s ease-in-out infinite;
+}
+
+.digitando span:nth-child(2) { animation-delay: 0.15s; }
+.digitando span:nth-child(3) { animation-delay: 0.3s; }
+
+/* escondido até 1,1s, aparece, e no fim fecha até sumir.
+   O tamanho fica escrito em todos os quadros: se faltar num,
+   o navegador encolhe o balão aos poucos desde o começo. */
+@keyframes digitar {
+  0%, 48% {
+    opacity: 0;
+    transform: translateY(14px);
+    max-height: 46px;
+    padding-block: 16px;
+    margin-bottom: 0;
+  }
+  56%, 92% {
+    opacity: 1;
+    transform: none;
+    max-height: 46px;
+    padding-block: 16px;
+    margin-bottom: 0;
+  }
+  100% {
+    opacity: 0;
+    max-height: 0;
+    padding-block: 0;
+    margin-bottom: -10px; /* desfaz o espaço entre os balões */
+  }
+}
+
+@keyframes pontinho {
+  0%, 60%, 100% { transform: none; opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* sem animações, os pontinhos nem aparecem (senão ficariam para sempre) */
+@media (prefers-reduced-motion: reduce) {
+  .digitando { display: none; }
+}
+
+.falar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 18px 0;
+  padding: 6px 6px 6px 18px;
+  border-radius: 999px;
+  background: var(--cartao);
+  box-shadow: var(--sombra);
+  color: var(--verde-medio);
+  font-size: 0.95rem;
+}
+
+.falar span {
+  flex: 1;
+}
+
+.falar__mic {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--verde-escuro);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* ---------- 5. resultado ---------- */
+
+.tela--resultado {
+  padding: 18px 18px 4px;
+}
+
+.resultado {
+  --cor: var(--verde);
+  display: grid;
+  gap: 10px;
+  padding: 22px 20px 24px;
+  border-top: 6px solid var(--cor);
+  border-radius: var(--raio);
+  background: var(--cartao);
+  box-shadow: var(--sombra);
+}
+
+.resultado--casa { --cor: var(--casa); }
+.resultado--ubs { --cor: var(--ubs); }
+.resultado--upa { --cor: var(--upa); }
+.resultado--emergencia { --cor: var(--emergencia); }
+
+.resultado__annie {
+  justify-self: center;
+  width: 120px;
+}
+
+.resultado .etiqueta {
+  justify-self: start;
+}
+
+.resultado h1 {
+  color: var(--cor);
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.resultado h2 {
+  margin-top: 6px;
+  font-size: 1.05rem;
+}
+
+.resultado__fala {
+  font-size: 1.1rem;
+}
+
+.resultado__fazer {
+  display: grid;
+  gap: 6px;
+  padding-left: 22px;
+}
+
+.resultado__fazer li::marker {
+  color: var(--cor);
+}
+
+.resultado__piorar {
+  margin-top: 4px;
+  padding: 12px 14px;
+  border-left: 4px solid var(--cor);
+  border-radius: 8px;
+  background: var(--fundo);
+  font-weight: 700;
+}
+
+.resultado__acoes {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.resultado__denovo {
+  justify-self: center;
+  padding: 10px;
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+/* ---------- 6. mapa ---------- */
+
+.tela--mapa {
+  padding: 0 18px 4px;
+}
+
+.mapa__topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.mapa__topo h1 {
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.mapa__topo p {
+  color: var(--verde-medio);
+  font-size: 0.9rem;
+}
+
+.tela--mapa .mapa {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+/* filtros em pílula, numa linha que rola para o lado se não couber */
+.filtros {
+  display: flex;
+  gap: 8px;
+  min-width: 0; /* sem isso, o fieldset estica a página para o lado */
+  margin: 16px -18px 12px;
+  padding: 2px 18px;
+  border: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filtros .opcao span {
+  white-space: nowrap;
+}
+
+.unidades {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.unidade__selo {
+  justify-self: start;
+  margin-bottom: 2px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--bege);
+  color: var(--verde);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.movimento--medio { color: var(--upa); }
+.movimento--cheio { color: var(--emergencia); }
+
+/* filtro escolhido: as outras unidades somem da lista
+   e os alfinetes delas ficam apagadinhos no mapa */
+.tela--mapa:has(#filtro-ubs:checked) .unidade:not(.unidade--ubs),
+.tela--mapa:has(#filtro-upa:checked) .unidade:not(.unidade--upa),
+.tela--mapa:has(#filtro-hospital:checked) .unidade:not(.unidade--hospital) {
+  display: none;
+}
+
+.pino {
+  transition: opacity 0.25s;
+}
+
+.tela--mapa:has(#filtro-ubs:checked) .pino:not(.pino--ubs),
+.tela--mapa:has(#filtro-upa:checked) .pino:not(.pino--upa),
+.tela--mapa:has(#filtro-hospital:checked) .pino:not(.pino--hospital) {
+  opacity: 0.2;
+}
+
+.mapa__nota {
+  margin-top: 10px;
+}
+
+/* ---------- 7. resumo para a unidade ---------- */
+
+.tela--resumo {
+  display: none;
+  padding: 0 18px 4px;
+}
+
+.tela--resumo:target {
+  display: grid;
+  gap: 14px;
+}
+
+.resumo__topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.resumo__topo h1 {
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.resumo__topo p {
+  color: var(--verde-medio);
+  font-size: 0.9rem;
+}
+
+/* o cartão com o lugar (a cor muda: UBS azul, UPA amarela...) */
+.resumo__cartao {
+  --cor: var(--ubs);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  border-top: 6px solid var(--cor);
+  text-align: center;
+}
+
+.resumo__rotulo {
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.resumo__lugar {
+  color: var(--cor);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.resumo__unidade {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* o QR fica num quadrado branco, para a câmera ler bem */
+.resumo__qr {
+  width: min(100%, 240px);
+  margin-top: 12px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--bege);
+}
+
+.resumo__qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.resumo__dica {
+  max-width: 30ch;
+  margin-top: 6px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.resumo__vazia {
+  padding: 12px 14px;
+  border-left: 4px solid var(--upa);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--upa) 10%, var(--cartao));
+  font-size: 0.95rem;
+}
+
+.resumo__vazia a {
+  color: var(--verde);
+  font-weight: 700;
+}
+
+.resumo__acoes {
+  display: grid;
+  gap: 10px;
+}
+
+/* "hidden" sempre esconde, mesmo com display: grid no CSS */
+.tela--resumo [hidden] {
+  display: none;
+}
+
+/* a anamnese escrita pelo app */
+.resumo__anamnese {
+  display: grid;
+  gap: 10px;
+}
+
+.resumo__anamnese h2 {
+  color: var(--verde);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.resumo__texto {
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+.resumo__contato {
+  padding-top: 10px;
+  border-top: 1px solid var(--bege);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.resumo__contato:empty {
+  display: none;
+}
+
+.resumo__explica {
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+}
+
+/* ---------- menu de baixo ---------- */
+
+.menu {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: min(100% - 24px, 406px);
+  height: 66px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--verde-escuro);
+  transform: translateX(-50%);
+  box-shadow: 0 10px 24px rgb(49 76 59 / 25%);
+}
+
+.menu__item {
+  flex: 1; /* os 4 itens dividem o espaço que sobra */
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 4px;
+  color: var(--salvia);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menu__item svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu__item:hover,
+.menu__item[aria-current="page"] {
+  color: var(--creme);
+}
+
+/* o item da tela aberta fica aceso */
+.app:has(#mapa:target) .menu__item[href="#mapa"],
+.app:has(#ficha:target) .menu__item[href="#ficha"],
+.app:has(#inicio:target) .menu__item[href="#inicio"],
+.app:not(:has(.tela:target)) .menu__item[href="#inicio"] {
+  color: var(--creme);
+}
+
+.menu__annie {
+  flex: none; /* o botão da Annie nunca é espremido */
+  width: 64px;
+  height: 64px;
+  margin-top: -34px;
+  padding-top: 6px;
+  border: 4px solid var(--creme);
+  border-radius: 50%;
+  background: var(--salvia);
+  overflow: hidden;
+  box-shadow: 0 6px 14px rgb(49 76 59 / 25%);
+}
+
+/* ---------- recado que aparece e some ---------- */
+
+.recado {
+  position: fixed;
+  bottom: 96px; /* logo acima do menu */
+  left: 50%;
+  z-index: 20;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--verde-escuro);
+  color: var(--creme);
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgb(49 76 59 / 25%);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none; /* escondido, não atrapalha o toque */
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.recado--visivel {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- aviso ---------- */
+
+.aviso {
+  padding: 12px 22px 0;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  text-align: center;
+}

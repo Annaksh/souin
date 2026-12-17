@@ -28,6 +28,7 @@ function botao(texto, classe, aoClicar) {
 
 // troca o conteúdo e leva o foco ao título, para quem usa leitor de tela
 function trocarTela(...partes) {
+  partes.forEach((parte, i) => parte.style.setProperty("--i", i)); // ordem de entrada
   tela.replaceChildren(...partes);
   tela.querySelector("h1")?.focus();
   scrollTo({ top: 0 });
@@ -38,15 +39,54 @@ function trocarTela(...partes) {
 function mostrarInicio() {
   caminho = [];
   cuidado = false;
+  const selo = criar("p", "selo", "Orientação gratuita e anônima");
   const titulo = criar("h1", "titulo-grande", "Pra onde eu vou?");
   titulo.tabIndex = -1;
   trocarTela(
     desenho("inicio"),
+    selo,
     titulo,
     criar("p", "chamada", "Responda algumas perguntas e descubra se o melhor lugar é em casa, na UBS, na UPA ou na emergência."),
     criar("p", "chamada", "Assim você é atendido mais rápido, e o posto fica livre para quem precisa dele."),
-    botao("Começar", "botao-fofo principal", () => mostrarPergunta("inicio"))
+    botao("Começar", "botao-fofo principal", () => mostrarPergunta("inicio")),
+    secaoComoFunciona(),
+    secaoLugares()
   );
+}
+
+// cria uma seção com etiqueta ("// passos") e título
+function secao(etiqueta, titulo) {
+  const bloco = criar("section", "secao");
+  bloco.append(criar("p", "etiqueta", `// ${etiqueta}`), criar("h2", "titulo-secao", titulo));
+  return bloco;
+}
+
+function secaoComoFunciona() {
+  const bloco = secao("passos", "Como funciona");
+  const lista = criar("ol", "passo-a-passo");
+  COMO_FUNCIONA.forEach((p, i) => {
+    const item = criar("li");
+    item.append(
+      criar("span", "numero", String(i + 1).padStart(2, "0")),
+      criar("strong", "", p.titulo),
+      criar("span", "", p.texto)
+    );
+    lista.append(item);
+  });
+  bloco.append(lista);
+  return bloco;
+}
+
+function secaoLugares() {
+  const bloco = secao("rede do SUS", "Onde ser atendido");
+  const grade = criar("ul", "lugares");
+  LUGARES.forEach((l) => {
+    const item = criar("li", `lugar ${l.nivel}`);
+    item.append(criar("strong", "", l.nome), criar("span", "", l.texto));
+    grade.append(item);
+  });
+  bloco.append(grade);
+  return bloco;
 }
 
 /* ---------- perguntas ---------- */

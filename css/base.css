@@ -1,0 +1,201 @@
+/* Base comum às duas páginas: paleta Holst, fonte e botões */
+
+:root {
+  /* paleta Holst */
+  --verde-escuro: #314c3b;
+  --verde: #4c6b55;
+  --verde-medio: #6d8c73;
+  --verde-claro: #92aa97;
+  --salvia: #bdc9b8;
+  --bege: #e2ded2;
+  --creme: #f7f3ea;
+
+  /* usos */
+  --fundo: var(--creme);
+  --cartao: #fbf9f4; /* creme mais claro, no lugar do branco */
+  --texto: var(--verde-escuro);
+  --texto-suave: #586b5e;
+  --sombra: 0 6px 18px rgb(49 76 59 / 10%);
+  --raio: 20px;
+
+  /* cores dos lugares de atendimento (tons sóbrios, contraste AA no creme) */
+  --casa: #4c6b55;
+  --ubs: #3a6690;
+  --upa: #946512;
+  --emergencia: #b3261e;
+
+  --fonte: "DM Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 400 1.0625rem/1.55 var(--fonte);
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--verde-medio);
+  outline-offset: 3px;
+}
+
+/* ---------- botões ---------- */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px 26px;
+  border: 2px solid var(--verde);
+  border-radius: 999px;
+  background: var(--verde);
+  color: var(--creme);
+  font: 700 1.05rem var(--fonte);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.08s;
+}
+
+.botao:hover {
+  background: var(--verde-escuro);
+  border-color: var(--verde-escuro);
+}
+
+.botao:active {
+  transform: scale(0.97);
+}
+
+.botao--claro {
+  background: transparent;
+  color: var(--verde);
+}
+
+.botao--claro:hover {
+  background: var(--bege);
+  border-color: var(--verde);
+}
+
+.botao--perigo {
+  border-color: var(--emergencia);
+  background: var(--emergencia);
+}
+
+.botao--perigo:hover {
+  border-color: #8f1d17;
+  background: #8f1d17;
+}
+
+.botao--largo {
+  width: 100%;
+}
+
+/* etiqueta pequena acima de títulos */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--bege);
+  color: var(--verde);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* texto só para leitor de tela */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* a Annie pisca */
+.olhos {
+  animation: piscar 4.5s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes piscar {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+
+/* ---------- mapa desenhado (site e app) ---------- */
+
+/* mapa: o radar pulsa em você, os alfinetes pulam em fila
+   e o caminho pontilhado anda até a UBS */
+.mapa__radar,
+.mapa g {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.mapa__radar {
+  transform-origin: center;
+  animation: radar 2.4s ease-out infinite;
+}
+.mapa g {
+  animation: alfinete 3.2s ease-in-out infinite;
+}
+.mapa g:nth-of-type(2) { animation-delay: 0.4s; }
+.mapa g:nth-of-type(3) { animation-delay: 0.8s; }
+.mapa g:nth-of-type(4) { animation-delay: 1.2s; }
+
+.mapa__caminho {
+  fill: none;
+  stroke: #314c3b;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 0.1 10;
+  animation: andar 1s linear infinite;
+}
+
+@keyframes radar {
+  from { transform: scale(0.5); opacity: 0.45; }
+  to { transform: scale(2); opacity: 0; }
+}
+
+@keyframes alfinete {
+  0%, 30%, 100% { transform: translateY(0); }
+  12% { transform: translateY(-10px); }
+  20% { transform: translateY(0) scale(1.1, 0.9); }
+}
+
+@keyframes andar {
+  to { stroke-dashoffset: -10.1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

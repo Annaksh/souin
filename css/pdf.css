@@ -1,0 +1,131 @@
+/* Página que o QR Code abre: o resumo + os botões do PDF. */
+
+.folha {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 18px 48px;
+  display: grid;
+  gap: 18px;
+}
+
+.folha [hidden] {
+  display: none;
+}
+
+.folha__topo h1 {
+  font-size: 1.5rem;
+  margin: 2px 0 0;
+}
+
+.folha__marca {
+  font-weight: 700;
+  color: var(--verde);
+  margin: 0;
+}
+
+.folha__data,
+.folha__carregando {
+  color: var(--texto-suave);
+  margin: 4px 0 0;
+}
+
+.folha__erro {
+  background: #fbe9e7;
+  color: var(--emergencia);
+  border-radius: var(--raio);
+  padding: 16px 18px;
+  margin: 0;
+}
+
+.folha__conteudo {
+  display: grid;
+  gap: 18px;
+}
+
+/* caixa colorida: a cor muda com o lugar (casa, UBS, UPA, emergência) */
+.folha__lugar {
+  --cor: var(--verde);
+  background: var(--cor);
+  color: #fff;
+  border-radius: var(--raio);
+  padding: 18px 20px;
+}
+
+.folha__lugar--casa { --cor: var(--casa); }
+.folha__lugar--ubs { --cor: var(--ubs); }
+.folha__lugar--upa { --cor: var(--upa); }
+.folha__lugar--emergencia { --cor: var(--emergencia); }
+
+.folha__rotulo {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0;
+  opacity: 0.9;
+}
+
+.folha__titulo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 6px 0 2px;
+}
+
+.folha__unidade {
+  margin: 0;
+}
+
+.folha__acoes {
+  display: grid;
+  gap: 10px;
+}
+
+.folha__bloco {
+  background: var(--cartao);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 18px 20px;
+}
+
+.folha__bloco h2 {
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--verde);
+  margin: 0 0 8px;
+}
+
+.folha__bloco p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* a prévia do PDF só aparece em tela grande (no celular, use "Abrir PDF") */
+.folha__previa {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .folha {
+    max-width: 900px;
+  }
+
+  .folha__acoes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .folha__previa {
+    display: block;
+    width: 100%;
+    height: 80vh;
+    border: 1px solid var(--salvia);
+    border-radius: var(--raio);
+    background: #fff;
+  }
+}
+
+.folha__nota {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  margin: 0;
+}

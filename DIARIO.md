@@ -321,17 +321,1510 @@ else mostrarInicio();
 
 ---
 
+## 16/12/2026 — Visual mais adulto
+
+### Por quê
+Olhando o app pronto, **eu achei as cores muito infantis** (decisão minha). Fizemos uma primeira versão mais séria. Ainda vou trazer referências para ajustar em cima dela.
+
+### O que deixava com cara de criança
+- A fonte arredondada **Fredoka** nos títulos.
+- Os tons pastel (lavanda, rosa, menta).
+- Os botões "de jogo", com borda grossa e sombra dura embaixo.
+- Os desenhos com contorno grosso. O coração da saúde mental tinha até carinha.
+
+### Onde mudou / o que mudou
+- **css/estilo.css**: paleta nova. As variáveis agora têm nome de **função**, não de cor: `--fundo`, `--tinta`, `--primaria`, `--alerta`. Assim, se a cor mudar de novo, o nome continua fazendo sentido (antes era `--lavanda`, e se ela virasse verde o nome ficaria mentindo).
+  - Fundo off-white quentinho `#F6F5F1`, texto quase preto `#1E2B2F`.
+  - Cor principal: verde-petróleo `#1F5E5A` (passa calma e confiança, comum em saúde).
+  - Vermelho sério `#B4232F` para emergência e para a faixa do 192, agora com letra branca.
+  - Botões com borda fina, cantos menos redondos e sombra bem leve.
+  - As bolinhas de progresso viraram tracinhos.
+  - Cada resultado ganhou uma **faixa colorida no topo**: verde (casa), azul (UBS), âmbar (UPA) e vermelho (emergência).
+- **index.html**: troquei a fonte Fredoka pela **Manrope** e mudei a cor do `theme-color` (a cor da barra do navegador no celular).
+- **js/desenhos.js**: só troquei as cores e afinei o contorno (de 3 para 2). Tirei a carinha do coração.
+- **img/icone.svg**: ícone novo, uma cruz branca no fundo verde-petróleo.
+
+### Um truque novo de CSS: a variável `--cor`
+```css
+.resultado {
+  border-top: 5px solid var(--cor, var(--primaria));
+}
+.resultado.ubs { --cor: #3a5f8a; }
+```
+- `var(--cor, var(--primaria))`: "use a cor guardada em `--cor`. Se não tiver nenhuma, use a `--primaria`". O segundo valor é um **plano B**.
+- `.resultado.ubs { --cor: ... }`: quando o cartão é de UBS, ele guarda azul dentro de `--cor`.
+- É como uma camiseta de uniforme: o modelo é o mesmo para todos, só muda a cor do time. Escrevo a regra da faixa **uma vez só**, e cada resultado escolhe a sua cor.
+
+### O que aprendi
+- Para um app de saúde parecer "adulto", quem mais pesa é a **fonte** e os **botões**, mais até do que as cores.
+- Dar às variáveis um nome pela função (`--primaria`) em vez da cor (`--lavanda`) facilita trocar o visual depois.
+
+---
+
+## 16/12/2026 — Referências de design (achadas por mim)
+
+Ainda **não gostei** do visual verde-petróleo, então fui atrás de referências (feito por mim):
+
+- **Voa**: https://voa.health/
+  - Fundo branco, muito espaço vazio e tudo bem limpo.
+  - Título grande com fonte **serifada** (aquela com "pezinhos", tipo de livro), elegante.
+  - Botões **pretos**, com cantos arredondados.
+  - Detalhes em **roxo**, com ícones pequenos dentro de bolinhas lilás clarinho.
+  - Mostra a tela do app de verdade como se fosse uma foto.
+- **Ada**: https://about.ada.com/about-us/about-ada/
+  - Topo com degradê **azul bem clarinho**.
+  - Títulos em fonte **sem serifa, bem grossa**, cor azul-marinho.
+  - Botões azul-marinho em formato de **pílula** (bem redondos nas pontas).
+  - Fotos de pessoas reais (inclusive idosos usando o celular), recortadas em formas arredondadas.
+
+O que os dois têm em comum: muito branco, poucas cores, botão escuro e um tom só de destaque.
+
+### Decisão: misturar os dois (decisão minha)
+Escolhi **misturar** Voa e Ada, mas **sem branco**, porque fundo branco não me agrada. As cores ficam azul, lilás e preto. Vamos testando.
+
+### Onde mudou / o que mudou
+- **css/estilo.css**:
+  - Fundo com **degradê** de lilás para azul clarinho (`linear-gradient`).
+  - Cartões e botões ficaram **meio transparentes** (`rgb(255 255 255 / 45%)`). O `/ 45%` quer dizer "45% visível", então o lilás do fundo aparece por trás e nada fica branco puro.
+  - Botão principal **preto em formato de pílula**, como na Ada (`border-radius: 999px`: um arredondado tão grande que as pontas viram meia-lua).
+  - Título da tela inicial com fonte **serifada** (Instrument Serif), como na Voa.
+  - Nova cor de destaque **lilás forte** `#6B4FD8` no tracinho de progresso, na borda ao passar o mouse e no contorno do foco.
+  - O vermelho continua na emergência e na faixa do 192, porque emergência precisa chamar atenção.
+- **js/desenhos.js**: desenhos recoloridos em lilás e azul.
+- **index.html**: entrou a fonte Instrument Serif, e a cor da barra do celular agora é lilás.
+- **img/icone.svg**: fundo do ícone agora quase preto.
+
+### O que aprendi
+- O link que eu copiei do Google vinha cheio de coisa depois do `?` (`utm_source`, `gclid`...). Isso é **rastreamento de anúncio**, não faz parte do endereço do site. Dá para apagar tudo do `?` em diante e o link continua funcionando.
+
+---
+
+## 16/12/2026 — Visual do meu portfólio + animações
+
+### Por quê
+A versão lilás e azul **ficou horrível** na minha opinião (deixei guardada só no diário). O que eu queria mesmo era o estilo do **meu portfólio** (pasta `07 PORTFOLIO`). Também achei o app **sem graça**, sem animação nenhuma, principalmente no celular.
+
+### Onde mudou / o que mudou
+- **css/estilo.css**: reescrito com as cores do portfólio (copiadas do `css/variaveis.css` de lá):
+  - Fundo quase preto `#0E0D12`, cartões `#17151E` com borda fina `#2A2633`.
+  - Lilás `#C084FC` como destaque, rosa `#F472B6` e verde `#34D399`.
+  - Fontes iguais às do portfólio: **Poppins** nos títulos e **Inter** no texto.
+  - Botão principal lilás em **pílula** e com brilho em volta.
+  - Cada resultado tem uma faixa no topo com a cor do caso: verde (casa), azul (UBS), amarelo (UPA) e vermelho (emergência).
+- **js/app.js**: um **selinho verde** "Orientação gratuita e anônima" na tela inicial, igual ao "Disponível para novas oportunidades" do portfólio.
+- **js/desenhos.js**: desenhos com contorno lilás e preenchimento escuro.
+- **index.html** e **img/icone.svg**: fontes novas, barra do celular escura e ícone escuro com cruz lilás.
+
+### As animações (todas no CSS)
+- **Entrada da tela:** cada pedaço sobe e aparece, **um depois do outro**, como cartas sendo colocadas na mesa.
+- **Botões de resposta:** entram em fila, logo depois do título.
+- **Desenho:** fica **flutuando** devagar, subindo e descendo.
+- **Selinho verde:** a bolinha "respira", com um anel que cresce e some.
+- **Fundo:** o brilho lilás e rosa se mexe bem devagar (16 segundos para ir e voltar).
+- **Botão de ligar para o SAMU:** tem um anel vermelho pulsando, para chamar atenção.
+- **Toque no celular:** o botão "afunda" um pouco (`scale(0.97)`), e tirei o "flash" azul que o celular mostra ao tocar.
+- **Acessibilidade:** quem ativou "reduzir movimento" no celular não vê **nenhuma** animação.
+
+#### Como uma animação de CSS funciona
+```css
+@keyframes subir {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+```
+- `@keyframes subir`: cria uma animação com o nome `subir`. É como um **flipbook**: você diz como é o primeiro desenho e o último, e o navegador desenha o meio.
+- `from`: o começo. `opacity: 0` é invisível, e `translateY(24px)` é 24 pixels mais para baixo.
+- `to`: o final. Visível e no lugar certo.
+
+```css
+.tela > * {
+  animation: subir 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+```
+- `.tela > *`: "todo filho direto da tela" (o título, o texto, os botões...).
+- `subir 0.6s`: usa a animação `subir`, que dura 0,6 segundo.
+- `cubic-bezier(...)`: o **jeito** do movimento. Esse começa rápido e freia no final, como um carro estacionando. É a mesma curva do portfólio.
+- `both`: antes de começar, já fica no estado do `from` (invisível). Sem isso, a peça "piscaria" antes de animar.
+- `animation-delay`: quanto tempo **esperar** antes de começar. `var(--i, 0) * 70ms` quer dizer: "pegue o número da peça e multiplique por 70 milissegundos". A peça 0 começa na hora, a peça 1 espera 70ms, a peça 2 espera 140ms... Por isso elas entram em fila.
+
+#### A linha de JavaScript que numera as peças
+No `js/app.js`, dentro da função `trocarTela`:
+```js
+function trocarTela(...partes) {
+  partes.forEach((parte, i) => parte.style.setProperty("--i", i)); // ordem de entrada
+  tela.replaceChildren(...partes);
+```
+- `function trocarTela(...partes)`: a função que troca o que aparece na tela. Os `...` (três pontinhos) querem dizer "pode mandar quantas peças quiser, que eu junto todas numa lista chamada `partes`".
+- `partes.forEach(...)`: "para **cada** peça da lista, faça isto". É como uma professora passando de carteira em carteira.
+- `(parte, i) =>`: em cada volta, `parte` é a peça da vez e `i` é a **posição** dela na fila. Atenção: o JavaScript começa a contar do **0**, então a primeira peça é 0, a segunda é 1...
+- `parte.style.setProperty("--i", i)`: grava na peça uma variável de CSS chamada `--i` com o número dela. É como colar uma **senha de fila** na peça: 0, 1, 2, 3...
+- `tela.replaceChildren(...partes)`: tira tudo o que estava na tela e coloca as peças novas (essa linha já existia).
+
+**O caminho completo:** você toca num botão → o app chama `trocarTela` com as peças da próxima tela → o `forEach` cola a senha em cada uma → as peças entram na página → o CSS lê a senha (`var(--i)`), calcula quanto cada uma espera e faz todas subirem em fila.
+
+#### O selinho (também no app.js)
+```js
+const selo = criar("p", "selo", "Orientação gratuita e anônima");
+```
+- `const selo`: cria uma caixinha chamada `selo`.
+- `criar("p", "selo", "...")`: usa a nossa receita `criar` para fabricar um parágrafo (`p`), com a classe `selo` e esse texto.
+- Depois, `selo` entra na lista de peças da tela inicial, entre o desenho e o título.
+- A bolinha verde **não** está no texto. Ela é desenhada pelo CSS (`.selo::before`), então o leitor de tela não lê "bolinha".
+
+### O que aprendi
+- Ter um estilo **meu** (o do portfólio) funcionou melhor do que copiar sites de outras empresas.
+- No fundo escuro, os desenhos precisaram trocar de cor: o contorno preto sumia, então virou **lilás**.
+- Animação boa é **rápida** (menos de 1 segundo) e entra em **fila**. Tudo aparecendo junto parece um "pulo".
+
+---
+
+## 16/12/2026 — Tela inicial mais completa
+
+### Por quê
+**Eu achei a tela inicial muito vazia**: só desenho, título, dois parágrafos e um botão. Escolhi (decisão minha) colocar duas seções embaixo do botão "Começar":
+- **Como funciona**: 3 passos numerados (01, 02, 03).
+- **Onde ser atendido**: 4 cartões, um para cada lugar (em casa, UBS, UPA e emergência), cada um com a sua cor. Isso já **ensina** a pessoa sobre a rede do SUS, que é o tema do hackathon.
+
+Também pensamos em "Números úteis" (192, 193, 188, 136), mas **deixei para depois** (decisão minha).
+
+### Onde mudou / o que mudou
+- **js/perguntas.js**: no fim do arquivo, duas listas novas com os textos: `COMO_FUNCIONA` e `LUGARES`. Os textos continuam todos no mesmo arquivo, como combinamos: para mudar uma frase, é só mexer aqui.
+- **js/app.js**: quatro funções novas, que montam as seções, e duas linhas a mais na `mostrarInicio`.
+- **css/estilo.css**: o visual das seções. A etiqueta `// passos`, em fonte de código e lilás, é igual às do portfólio. Os cartões dos lugares ficam em 2 colunas, e em celular bem estreito (até 360px) viram 1 coluna. Os cartões também entram em fila, com animação.
+
+### O JavaScript novo, linha por linha
+
+#### 1. Os textos (perguntas.js)
+```js
+const LUGARES = [
+  { nivel: "casa", nome: "Em casa", texto: "Sintomas leves, que..." },
+  { nivel: "ubs", nome: "UBS", texto: "Consultas, vacinas..." },
+  ...
+];
+```
+- `const LUGARES`: uma caixinha chamada `LUGARES`. Escrevi em MAIÚSCULAS porque é um texto fixo, que o app só lê e nunca muda.
+- `[ ... ]`: os colchetes criam uma **lista** (em inglês, *array*). É como uma pilha de fichas.
+- `{ nivel: ..., nome: ..., texto: ... }`: cada par de chaves é **uma ficha** com três campos. É como um cadastro: campo "nome", campo "texto"...
+- `nivel` é o nome da cor (`casa`, `ubs`...). Ele vira a classe do CSS, e é a classe que escolhe a cor.
+
+#### 2. A receita de seção (app.js)
+```js
+function secao(etiqueta, titulo) {
+  const bloco = criar("section", "secao");
+  bloco.append(criar("p", "etiqueta", `// ${etiqueta}`), criar("h2", "titulo-secao", titulo));
+  return bloco;
+}
+```
+- `function secao(etiqueta, titulo)`: uma receita que recebe dois ingredientes, a etiqueta (ex.: `"passos"`) e o título (ex.: `"Como funciona"`).
+- `criar("section", "secao")`: fabrica uma `<section>` vazia, com a classe `secao`. É a "caixa" da seção.
+- `bloco.append(...)`: **coloca dentro** da caixa o que vier entre os parênteses, na ordem.
+- `` `// ${etiqueta}` ``: esse texto usa **crase** (`` ` ``) em vez de aspas. Com crase, o `${...}` é trocado pelo valor da variável. Se `etiqueta` for `"passos"`, o resultado é `"// passos"`. É como um formulário com lacuna: "Olá, ___!".
+- `return bloco`: entrega a caixa pronta para quem chamou a receita.
+
+Fiz essa receita porque as duas seções começam igual (etiqueta + título). Assim escrevo isso **uma vez só**.
+
+#### 3. Como funciona
+```js
+function secaoComoFunciona() {
+  const bloco = secao("passos", "Como funciona");
+  const lista = criar("ol", "passo-a-passo");
+  COMO_FUNCIONA.forEach((p, i) => {
+    const item = criar("li");
+    item.append(
+      criar("span", "numero", String(i + 1).padStart(2, "0")),
+      criar("strong", "", p.titulo),
+      criar("span", "", p.texto)
+    );
+    lista.append(item);
+  });
+  bloco.append(lista);
+  return bloco;
+}
+```
+- `secao("passos", "Como funciona")`: usa a receita de cima e já ganha a caixa com etiqueta e título.
+- `criar("ol", "passo-a-passo")`: `ol` é uma **lista numerada** do HTML. Ela avisa ao leitor de tela que é "lista de 3 itens".
+- `COMO_FUNCIONA.forEach((p, i) => { ... })`: passa por **cada ficha** dos passos. `p` é a ficha da vez, e `i` é a posição dela (começa no **0**).
+- `criar("li")`: um item da lista.
+- `String(i + 1)`: `i + 1` transforma 0, 1, 2 em 1, 2, 3. O `String(...)` transforma o número em **texto**.
+- `.padStart(2, "0")`: "complete pela **esquerda** com `0` até ter 2 caracteres". Então `"1"` vira `"01"`. É como o número da camisa de futebol no álbum de figurinhas.
+- `criar("strong", "", p.titulo)`: o título do passo em negrito. As aspas vazias `""` dizem "sem classe".
+- `lista.append(item)`: põe o item pronto na lista.
+- No final, a lista vai para dentro do bloco, e o bloco é entregue com `return`.
+
+#### 4. Onde ser atendido
+```js
+LUGARES.forEach((l) => {
+  const item = criar("li", `lugar ${l.nivel}`);
+  item.append(criar("strong", "", l.nome), criar("span", "", l.texto));
+  grade.append(item);
+});
+```
+- `` `lugar ${l.nivel}` ``: monta duas classes de uma vez. Para a UBS fica `"lugar ubs"`. A classe `lugar` dá o formato do cartão, e a classe `ubs` dá a cor azul. É a mesma ideia da "camiseta de uniforme" do `--cor`.
+- O resto é igual ao de cima: fabricar, encher e colocar na grade.
+
+#### 5. Ligando tudo na tela inicial
+```js
+botao("Começar", "botao-fofo principal", () => mostrarPergunta("inicio")),
+secaoComoFunciona(),
+secaoLugares()
+```
+- Antes, o botão "Começar" era a última peça da tela. Agora, depois dele, entram as duas seções.
+- `secaoComoFunciona()`: os **parênteses** fazem a receita **rodar agora** e devolver a seção pronta.
+- Como elas passam pela `trocarTela`, também ganham a "senha de fila" (`--i`) e entram com animação.
+
+**O caminho:** o app abre → `mostrarInicio()` → ela chama `secaoComoFunciona()` e `secaoLugares()` → cada uma chama `secao(...)` para fazer a caixa → enche com as fichas do `perguntas.js` → devolve a seção pronta → `trocarTela` coloca tudo na página, em fila.
+
+### O que aprendi (e os erros no caminho)
+- **Hover que não funcionava:** eu queria que o cartão do lugar subisse ao passar o mouse (`transform`). Mas o cartão já tinha uma animação de entrada que também mexe no `transform`, e a **animação manda mais** que o hover. Resultado: o cartão não subia. Troquei por acender a borda com a cor do lugar, que não briga com a animação.
+- Antes de escrever "nada fica salvo", conferi no código que o app não guarda nada no aparelho (não usa `localStorage`). **Só escrevo o que é verdade.**
+
+---
+
+## 16/12/2026 — Mapa animado (pedido meu)
+
+### Onde mudou
+- `index.html`: no desenho do mapa (seção "Perto de você"), entrou uma linha nova, o **caminho**. O círculo clarinho em volta do "Você está aqui" ganhou o nome `mapa__radar`.
+- `css/site.css`: um bloco novo de animações do mapa, logo antes de "as partes da página aparecem quando você rola até elas".
+
+### O que mudou
+O mapa estava parado. Agora ele tem três movimentos, **todos feitos só com CSS** (sem JavaScript):
+1. **Radar:** uma onda verde sai do "Você está aqui", cresce e some, sem parar. É como a pedrinha jogada no lago.
+2. **Alfinetes pulando em fila:** cada unidade dá um pulinho, uma depois da outra, como a "ola" no estádio.
+3. **Caminho de bolinhas:** uma trilha pontilhada sai de você e vai até a UBS mais perto. As bolinhas andam, como formiguinhas numa fila.
+
+Quem desligou as animações no aparelho continua vendo o mapa parado, porque o `base.css` já desliga todas.
+
+### Como funciona (CSS)
+- `transform-box: fill-box`: no SVG, o "ponto de apoio" de um desenho fica, por padrão, no canto da **folha inteira**. Com essa linha, o ponto de apoio passa a ser o **próprio desenho**. Sem ela, o radar cresceria a partir do canto do mapa, e não de você.
+- `transform-origin: 50% 100%`: o alfinete se apoia **no pé** (meio de baixo), como uma pessoa pulando. Já o radar usa `center` para crescer a partir do meio.
+- `@keyframes radar`: começa com metade do tamanho (`scale(0.5)`) e meio visível, e termina com o dobro do tamanho (`scale(2)`) e invisível (`opacity: 0`).
+- `@keyframes alfinete`: o pulo acontece só no começo (até 30% do tempo). No resto, o alfinete descansa. No `20%`, ele "amassa" ao cair (`scale(1.1, 0.9)`: fica mais largo e mais baixo), como uma bola quicando.
+- `nth-of-type(2)`, `(3)` e `(4)` com `animation-delay`: cada alfinete começa 0,4 segundo depois do anterior. É isso que faz a "ola".
+- O caminho é uma linha com `stroke-dasharray: 0.1 10`: um tracinho quase sem tamanho e depois um espaço de 10. Com a ponta redonda (`stroke-linecap: round`), o tracinho vira **bolinha**.
+- `@keyframes andar` muda o `stroke-dashoffset`, que é "de onde o pontilhado começa". Mudando isso sem parar, as bolinhas parecem andar. O valor `-10.1` é o tamanho exato de um "tracinho + espaço", então a volta emenda sem dar pulo.
+
+### O que aprendi (e os erros no caminho)
+- Primeiro usei para os alfinetes a animação `pulo`, que já existia, esticada para 3,2 segundos. Ficou um **sobe-desce lento**, e não um pulo. Então criei uma animação só para eles, com o pulo rápido no começo e um descanso depois.
+- O caminho foi desenhado **antes** do círculo do "Você está aqui" no HTML. No SVG, o que vem depois fica **por cima**. Assim, o círculo esconde o começo da trilha.
+- Tirei uma foto do mapa num navegador escondido para conferir. O caminho saiu no lugar certo, pela rua, até a UBS.
+
+---
+
+## 16/12/2026 — Topo mais vivo (escolhas minhas)
+
+### Onde mudou
+- `css/site.css`: na parte do topo (`.topo__links`), mais o bloco novo do `html` e a animação `encolher`.
+- `js/site.js`: um pedaço novo, o "vigia", entre o carrossel e o final do arquivo.
+
+### O que mudou
+Escolhi três coisas para o topo da página do computador:
+1. **Linha nos links:** quando o mouse passa por cima de um link, uma linha verde cresce embaixo dele, do meio para os lados.
+2. **Topo que encolhe:** ao descer a página, o topo fica mais fino e ganha uma sombra. Ele vai de 81 para 65 pixels de altura.
+3. **Mostrar onde estou:** enquanto a pessoa rola, o link da seção que está na tela fica verde e sublinhado. É como o "você está aqui" do mapa do shopping.
+
+De bônus, ao clicar num link, a página **desce devagar** (`scroll-behavior: smooth`) e para um pouco antes do título, para o topo não cobrir o título (`scroll-padding-top: 90px`).
+
+### Como funciona (CSS)
+- **A linha:** cada link ganhou um `::after`, que é um "pedaço extra" desenhado pelo CSS, sem existir no HTML. Ele é uma barrinha de 2px embaixo do link. Começa com `transform: scaleX(0)`, ou seja, **largura zero** (está lá, mas espremida até sumir). No `:hover`, vira `scaleX(1)`, o tamanho inteiro. O `transition` faz essa troca acontecer aos poucos, em 0,3 segundo.
+- O link marcado ganha a classe `ativo`, que acende a mesma linha. Assim o hover e o "onde estou" usam **o mesmo desenho**.
+- **Topo que encolhe:** usei `animation-timeline: scroll()`. Uma animação normal anda com o **relógio**. Esta anda com a **rolagem da página**: rolou um pouco, a animação anda um pouco. O `animation-range: 0 120px` diz que tudo acontece nos primeiros 120px rolados. Depois disso, o topo fica encolhido. É como um zíper: puxando, ele fecha, e voltando, ele abre.
+- Fica dentro de um `@supports`, igual às seções que aparecem ao rolar. O navegador que não sabe fazer isso mostra o topo normal, sem quebrar nada.
+
+### Como funciona (JavaScript) — o "vigia"
+O CSS sozinho não sabe qual seção está na tela agora. Para isso usei um **IntersectionObserver**, um "vigia" que o navegador já tem pronto. Ele fica olhando os elementos e avisa quando um deles **entra ou sai** de uma área da tela.
+
+```js
+var links = document.querySelectorAll(".topo__links a");
+```
+- `var links`: cria uma caixinha chamada `links`.
+- `document`: a página inteira.
+- `.querySelectorAll(".topo__links a")`: "procure **todos** os `<a>` que estão dentro de `.topo__links`". O resultado é a lista dos 5 links do topo (O Souin, Como funciona, A Annie, Resumo, Mapa).
+
+```js
+var vigia = new IntersectionObserver(
+  function (mudancas) { ... },
+  { rootMargin: "-45% 0px -54% 0px" }
+);
+```
+- `new IntersectionObserver(...)`: **contrata** um vigia novo. O `new` quer dizer "crie um novo a partir deste molde".
+- Ele recebe **duas coisas**, separadas por vírgula:
+  1. Uma **função** (`function (mudancas) {...}`): é o "o que fazer quando algo mudar". O vigia chama essa função sozinho e entrega a lista `mudancas`, com o que entrou ou saiu.
+  2. As **regras** (`{ rootMargin: ... }`): onde o vigia deve olhar.
+- `rootMargin: "-45% 0px -54% 0px"`: as quatro medidas são, na ordem, **em cima, direita, embaixo, esquerda**. Os números negativos encolhem a área: tira 45% de cima e 54% de baixo. Sobra só uma **faixa fininha no meio da tela** (1% da altura). É como olhar a página por uma fresta de porta: só a seção que está passando pela fresta conta.
+
+Dentro da função:
+```js
+mudancas.forEach(function (mudanca) {
+  if (!mudanca.isIntersecting) return;
+  var id = mudanca.target.id;
+```
+- `mudancas.forEach(...)`: "para **cada** mudança da lista, faça isto".
+- `mudanca.isIntersecting`: é `true` (verdadeiro) se a seção **entrou** na fresta e `false` se **saiu**.
+- O `!` quer dizer "**não**". Então `if (!mudanca.isIntersecting) return;` diz: "se a seção **não** está na fresta, pare aqui (`return`) e não faça nada". Só nos interessa quem **entrou**.
+- `mudanca.target`: a seção que entrou. `.id`: o nome dela, por exemplo `"mapa"`.
+
+```js
+links.forEach(function (link) {
+  var eDessa = link.getAttribute("href") === "#" + id;
+  link.classList.toggle("ativo", eDessa);
+  if (eDessa) link.setAttribute("aria-current", "true");
+  else link.removeAttribute("aria-current");
+});
+```
+- Agora passamos por **cada um dos 5 links**.
+- `link.getAttribute("href")`: lê para onde o link aponta, por exemplo `"#mapa"`.
+- `"#" + id`: junta o `#` com o nome da seção, e `"mapa"` vira `"#mapa"`.
+- `===`: "é **exatamente igual**?". A resposta (verdadeiro ou falso) vai para a caixinha `eDessa` ("é desta seção?").
+- `link.classList.toggle("ativo", eDessa)`: `toggle` é um **interruptor**. Se `eDessa` for verdadeiro, **liga** a classe `ativo`. Se for falso, **desliga**. Assim, só o link certo fica aceso e os outros apagam.
+- `aria-current`: um aviso **para leitores de tela** (programas que leem a página em voz alta para quem não enxerga). Diz "este é o link da parte atual". `setAttribute` coloca o aviso e `removeAttribute` tira.
+
+Por último, mandamos o vigia olhar as seções:
+```js
+links.forEach(function (link) {
+  var secao = document.querySelector(link.getAttribute("href"));
+  if (secao) vigia.observe(secao);
+});
+vigia.observe(document.querySelector(".destaque"));
+```
+- Para cada link, `link.getAttribute("href")` dá `"#mapa"`, e `document.querySelector("#mapa")` acha **a seção** com esse nome. O mesmo texto serve para os dois!
+- `if (secao)`: só continua se a seção existir de verdade. É uma proteção para não dar erro se um dia um link apontar para algo que sumiu.
+- `vigia.observe(secao)`: "vigia, fique de olho nesta".
+- A última linha manda vigiar também o **destaque** (o começo da página). Ele não tem `id`, então nenhum link combina com ele, e todos apagam. Sem essa linha, ao voltar para o começo, o "O Souin" continuaria aceso.
+
+**O caminho:** a página abre → o vigia é contratado → recebe as 5 seções e o destaque para olhar → a pessoa rola → uma seção passa pela fresta do meio da tela → o vigia chama a função → a função descobre o nome da seção → passa pelos 5 links, acende o certo e apaga os outros → o CSS desenha a linha verde.
+
+### O que aprendi (e os erros no caminho)
+- Primeiro deixei o link ativo em **negrito**. Mas negrito deixa a palavra mais larga, e os outros links "pulavam" para o lado a cada troca. Tirei o negrito e deixei só a cor e a linha.
+- Esqueci no começo que, voltando ao topo, o último link ficava aceso. Resolvi mandando o vigia olhar o destaque também.
+- Para testar, tirei fotos da página "pulando" direto para uma seção (`index.html#mapa`), e elas saíram **em branco**. Não era defeito do site, era da ferramenta de foto. Testei de novo com uma ferramenta que **clica** nos links como uma pessoa. O topo encolheu de 81 para 65px, cada clique acendeu o link certo, e voltando ao começo todos apagaram.
+- Nesse teste, "passar o mouse" pela ferramenta **rolava a página** sozinho e acendia o link errado. Também era coisa do teste, não do site. **Antes de dizer que quebrou, confiro se o erro é meu ou da ferramenta.**
+
+---
+
+## 16/12/2026 — Botão "Emergência 192" no topo (pedido meu)
+
+### Onde mudou
+- `index.html`: no topo, os dois botões agora ficam juntos numa caixinha `topo__acoes`. O novo é o primeiro.
+- `css/site.css`: estilos `.topo__acoes` e `.botao--emergencia`, e a animação `tremer`.
+
+### O que mudou
+Ao lado do "Abrir o app" entrou uma **pílula com contorno vermelho**, um telefone e "Emergência 192". Quando o mouse passa, ela fica toda vermelha e o telefone **treme**, como um telefone tocando. O link é `tel:192`, o mesmo do app: no celular, ele abre a discagem.
+
+Escolhemos o contorno, e não o botão cheio de vermelho, para ele não "gritar" mais que o "Abrir o app", mas continuar fácil de achar.
+
+### Como funciona (CSS)
+- `background: transparent`: fundo transparente, só o contorno (`border-color`) e o texto ficam vermelhos.
+- `fill: currentColor` no desenho do telefone: o telefone usa **a mesma cor do texto**. Quando o texto fica creme no hover, o telefone fica creme também, sem precisar repetir a cor.
+- `@keyframes tremer`: o telefone gira para um lado (`-14deg`) e para o outro (`14deg`), duas vezes, e volta.
+- `.topo__acoes` com `display: flex` e `gap: 10px`: deixa os dois botões lado a lado, bem pertinho. Antes, cada botão ficaria a 32px do outro, a distância usada entre os pedaços do topo.
+- Na tela média (até 1000px), quem é empurrado para a direita (`margin-left: auto`) agora é a caixinha com os dois botões. Antes era o botão sozinho. Se eu deixasse o jeito antigo, os **dois** botões seriam empurrados e ficariam separados.
+
+### O que aprendi (e os erros no caminho)
+- O espaço entre "Emergência" e "192" saiu **largo demais**. É que o botão (`.botao`) separa cada pedaço de dentro dele com 8px (`gap`), e o "192" estava num pedaço separado (`<b>`). Somou o espaço normal das palavras com os 8px. Juntei tudo num `<span>` só, e o espaço ficou normal.
+- Conferi em foto com a tela grande, com o mouse em cima e com a tela média (900px).
+
+---
+
+## 16/12/2026 — App: conversa mais viva, voltar no topo e 192 em pílula (escolhas minhas)
+
+### Onde mudou
+- `app.html`: tirei a faixa "Emergência? Ligue 192". O topo do início ganhou a pílula do 192. A conversa ganhou o botão de voltar no topo, a barra de progresso e o balão da Annie digitando. O link "← Voltar" de baixo saiu.
+- `css/app.css`: estilos `.pilula-192`, `.inicio__linha`, `.voltar-redondo`, `.progresso`, `.digitando` e as animações `encher`, `digitar` e `pontinho`. Também diminuí espaços perto do rodapé.
+- Como os celulares do site do computador mostram o próprio app por dentro (`iframe`), tudo isso aparece lá também.
+
+### O que mudou
+1. **Voltar fácil de achar:** o link pequeno "← Voltar", lá embaixo, virou um **botão redondo com seta** no canto de cima, à esquerda, antes da foto da Annie. É o lugar onde quase todo app põe o voltar, então a pessoa procura ali sem pensar.
+2. **Conversa com mais vida:**
+   - O texto "Pergunta 3" virou uma **barra de progresso** com "Pergunta 3 de 5". Ao abrir a tela, a barra **anda um pouquinho**, como se tivesse acabado de avançar um passo.
+   - Os balões chegam **um de cada vez**: a pergunta, a resposta da pessoa e então **três pontinhos pulando** (a Annie "digitando"). Os pontinhos somem e a pergunta nova aparece. Por último, chegam os botões de resposta e o "Toque e fale".
+3. **192 em pílula:** a faixa vermelha do alto de todas as telas saiu. No início, entrou uma **pílula vermelha "📞 192"** no canto de cima, ao lado da logo. Nas outras telas, o 192 continua no menu de baixo, sempre à vista.
+4. **Rodapé:** diminuí os espaços antes do aviso "não substitui um profissional de saúde".
+
+### Como funciona (CSS)
+- **Balões em fila:** `.chat > :nth-child(1)` quer dizer "o 1º filho do chat". Cada balão usa a animação `entrar` (que já existia) com um atraso diferente (`0.2s`, `0.7s`, `2.3s`...). É como uma fila de pessoas entrando por uma porta, uma depois da outra.
+- **Pontinhos pulando:** cada pontinho sobe e desce (`pontinho`), e o 2º e o 3º começam um pouco depois (`animation-delay`). Isso faz a "ondinha" de quem está digitando.
+- **O balão de digitando aparecer e sumir:** a animação `digitar` dura 2,3 segundos. Até 48% do tempo ele está invisível, de 56% a 92% fica à vista, e no fim **fecha** até a altura zero (`max-height: 0`). O `margin-bottom: -10px` desfaz o espaço que o chat deixa entre os balões, para não sobrar um buraco onde os pontinhos estavam.
+- **Barra de progresso:** quanto está cheio vem de uma variável escrita no HTML (`style="--feito: 60%"`). É como a "camiseta de uniforme" do `--cor`: o HTML diz o número e o CSS desenha. A animação `encher` começa 20% antes (`calc(var(--feito) - 20%)`) e anda até o lugar certo.
+- **Voltar redondo:** um `<a>` com 44px de largura e altura. 44px é o tamanho mínimo recomendado para um dedo acertar sem errar.
+- **Pílula do 192:** a logo e a pílula ficam numa linha nova, `.inicio__linha`, com `justify-content: space-between`: uma vai para cada ponta.
+- **Celular bem estreito (até 340px):** as peças do topo da conversa encolhem um pouco para caber numa linha só.
+
+### O que aprendi (e os erros no caminho)
+- **O balão de digitando encolhia desde o começo.** Na animação `digitar`, eu tinha escrito a altura zero só no último quadro (100%). Quando um quadro não diz o valor de uma coisa, o navegador vai mudando essa coisa **aos poucos desde o primeiro quadro**. Então o balão ia murchando o tempo todo, e os pontinhos apareciam achatados. A solução foi escrever a altura normal (`max-height: 46px`) também nos quadros do meio. **Lição: numa animação, o que precisa ficar parado tem que estar escrito em todos os quadros.**
+- Para achar esse erro, eu "congelei" as animações em momentos exatos (0,9s, 1,6s, 2,25s e 3,5s) e tirei foto de cada um. Com uma foto tirada na hora errada, eu achava que estava tudo bem.
+- **Quem desliga as animações no aparelho:** o `base.css` desliga todas as animações. Mas aí o balão de digitando **nunca fecharia** e ficaria para sempre na tela! Por isso coloquei uma regra que o esconde (`display: none`) para essas pessoas. Conferi no teste que ele some mesmo.
+- O `app.js` antigo não é carregado pelo `app.html` novo. As telas trocam só com CSS (`:target`). Então essas mudanças são só de HTML e CSS.
+- No celular de vitrine do site (278px de largura), o "Ler tudo" ainda desce para uma segunda linha. Num celular de verdade (a partir de 320px), cabe numa linha só.
+
+---
+
+## 16/12/2026 — O cartão "Emergência" agora liga para o 192 (percebido por mim)
+
+### Onde mudou
+- `app.html`: no início, em "Onde ser atendido", o cartão de Emergência.
+- `css/app.css`: estilos `.lugar--liga` e `.lugar__link`, logo depois de `.lugar__icone`.
+
+### O que mudou
+Eu tinha colocado os quatro cartões de "Onde ser atendido" só como informação, e eles continuam assim. Mas o de Emergência dizia "Ligue 192" e **não ligava**. Numa emergência, a pessoa toca ali e nada acontece. Agora **tocar em qualquer parte desse cartão liga para o 192**, e o texto diz "Toque para ligar **192**". Os outros três continuam só informativos.
+
+### Como funciona (HTML e CSS)
+- No HTML, a palavra "Emergência" virou um link: `<a class="lugar__link" href="tel:192">`. O `tel:` faz o celular abrir a discagem já com o número.
+- Mas um link sozinho só funciona **em cima da palavra**. Para o cartão todo funcionar, usei o truque do **"link esticado"**:
+  - O cartão ganhou `position: relative`: ele vira a "moldura" de referência.
+  - O link ganhou um `::after` (um pedaço extra que o CSS desenha) com `position: absolute` e `inset: 0`. Isso quer dizer: "cole nas 4 bordas da moldura". O pedaço invisível estica e cobre o cartão inteiro.
+  - Como o pedaço faz parte do link, tocar nele é tocar no link. É como um **tapete invisível** em cima do cartão: pisou em qualquer lugar, tocou a campainha.
+- Usei esse truque, e não um link em volta do cartão todo, para não mudar o HTML dos outros cartões nem o desenho deles.
+- `:active` com `scale(0.97)`: o cartão "afunda" um pouquinho quando é tocado, para a pessoa sentir que funcionou.
+- `:has(.lugar__link:focus-visible)`: quem navega pelo teclado vê uma borda vermelha em volta do cartão inteiro quando chega nele.
+
+### O que aprendi
+- **Texto que promete uma ação tem que fazer a ação.** "Ligue 192" num cartão parece um botão.
+- Testei tocando em quatro pontos do cartão (os dois cantos, o ícone e o texto de baixo), e todos levam ao `tel:192`. Os outros três cartões continuam sem link.
+
+---
+
+## 16/12/2026 — Ficha mais esperta e a tela do Mapa (escolhas minhas)
+
+### Onde mudou
+- `app.html`: a ficha ganhou a barra "0 de 6 partes", e as opções "Não tenho", "Não tomo" e "Nenhuma" ganharam a marca `data-nada`. Entrou a **tela nova do mapa** (`id="mapa"`), depois da ficha. No `<head>` entrou o `js/ficha.js`.
+- `js/ficha.js`: **arquivo novo**.
+- `css/app.css`: estilos da ficha (ícone verde e barra grudada no alto), da tela do mapa (filtros e lista) e do menu (o item da tela aberta fica aceso).
+- `css/base.css`: as animações de dentro do mapa (radar, alfinetes e caminho) **saíram do `site.css` e vieram para cá**. Assim, o site e o app usam a mesma animação, sem copiar.
+
+### O que mudou
+**Ficha**
+1. Marcar **"Não tenho"** desmarca as outras alergias e apaga o "Outra". Marcar uma alergia, ou escrever no "Outra", desmarca o "Não tenho". O mesmo vale para "Não tomo" (remédios) e "Nenhuma" (doenças). Antes dava para marcar "Dipirona" e "Não tenho" juntos, o que não faz sentido.
+2. No topo, uma **barra "2 de 6 partes"** que enche conforme a pessoa preenche. Ela **gruda no alto** enquanto a pessoa rola a ficha, que é comprida.
+3. O **ícone de cada parte fica verde** quando ela tem algo marcado ou escrito. Dá para ver de longe o que falta.
+
+**Mapa (tela nova)**
+- Antes, o "Mapa" do menu, o atalho do início e o cartão da UBS levavam para `#mapa`, mas a tela não existia, e o app mostrava o início de novo.
+- Agora tem: o botão redondo de voltar, o **mapa desenhado** (o mesmo do site, com radar, alfinetes pulando e o caminho até a UBS), **filtros em pílula** (Todas, UBS, UPA 24h, Hospital) e a **lista de 4 unidades fictícias**, com distância, horário e movimento agora, em verde, amarelo ou vermelho.
+- Escolher um filtro **esconde as outras unidades** da lista e **apaga os alfinetes** delas no mapa.
+- No menu de baixo, o item da tela aberta fica aceso (Início, Mapa ou Ficha).
+
+### Como funciona (CSS)
+- **Filtros sem JavaScript:** cada pílula é um `radio`, aquela bolinha de "escolha só um", escondida. O CSS pergunta com `:has`: "a tela do mapa **tem** o filtro UBS marcado?". Se tiver, esconde (`display: none`) toda unidade que **não** (`:not`) é UBS. É como um porteiro: "hoje só entra quem está de crachá azul".
+- **Ícone verde:** `.ficha__grupo:has(input:checked)` quer dizer "a parte que tem alguma opção marcada". Para os campos de escrever, uso `:not(:placeholder-shown)`, ou seja, "o texto de exemplo **não** está aparecendo", porque a pessoa escreveu algo.
+- **Barra que gruda:** `position: sticky` com `top: 0`. Ela rola normal até bater no alto e fica ali, como um ímã na porta da geladeira.
+- **Menu aceso:** `.app:has(#mapa:target)` quer dizer "o app está mostrando a tela do mapa". Aí o link do mapa no menu fica claro.
+
+### Como funciona (JavaScript) — `js/ficha.js`
+O JavaScript faz duas coisas que o CSS não consegue: **desmarcar** opções e **contar** as partes.
+
+```js
+var ficha = document.querySelector(".ficha");
+var grupos = ficha.querySelectorAll(".ficha__grupo");
+var progresso = ficha.querySelector(".ficha__progresso");
+var textoProgresso = progresso.querySelector(".progresso__texto");
+```
+- Quatro caixinhas (`var`) guardam as peças que vamos usar:
+  - `ficha`: o formulário inteiro.
+  - `grupos`: a **lista** das 6 partes (Idade, Sangue, Alergias, Remédios, Doenças, Contato). Tem `All` no nome porque pega **todas**.
+  - `progresso`: a barra do topo.
+  - `textoProgresso`: o texto "0 de 6 partes".
+- Repare que busco dentro de `ficha.` e de `progresso.`, e não na página toda. É como procurar a chave **dentro da bolsa**, e não na casa inteira: é mais rápido e não pega coisa errada.
+
+```js
+function aoMudar(evento) {
+  var mexido = evento.target;
+  var grupo = mexido.closest(".ficha__grupo");
+  var nada = grupo.querySelector("[data-nada]");
+```
+- `function aoMudar(evento)`: uma **receita** que roda toda vez que algo muda na ficha. O navegador entrega o `evento`, um "bilhete" contando o que aconteceu.
+- `evento.target`: **quem** foi mexido, a opção tocada ou o campo onde a pessoa escreveu. Guardo em `mexido`.
+- `mexido.closest(".ficha__grupo")`: `closest` quer dizer "o mais próximo". Ele sobe pelos "pais" do elemento até achar a parte (o cartão) onde ele está. É como perguntar "em que sala da casa está esta cadeira?".
+- `grupo.querySelector("[data-nada]")`: procura **nesta parte** a opção marcada com `data-nada` ("Não tenho", "Não tomo" ou "Nenhuma"). Se a parte não tiver uma (Idade, Sangue ou Contato), `nada` fica **vazio** (`null`).
+
+```js
+  if (nada && (mexido.checked || mexido.type === "text")) {
+```
+- `if` é "**se**". `&&` é "**e**". `||` é "**ou**".
+- Lendo em português: "**se** esta parte tem a opção 'nada' **e** (a pessoa **marcou** algo **ou** está **escrevendo**)".
+- `mexido.checked` é verdadeiro quando a opção acabou de ser **marcada**. Quando a pessoa **desmarca** algo, não precisamos fazer nada, então essa parte é pulada.
+
+```js
+    if (mexido === nada) {
+      grupo.querySelectorAll("input").forEach(function (campo) {
+        if (campo === nada) return;
+        if (campo.type === "checkbox") campo.checked = false;
+        else campo.value = "";
+      });
+```
+- `mexido === nada`: "a pessoa tocou **justamente** no 'Não tenho'?".
+- Se sim, passamos por **cada** campo da parte (`forEach`):
+  - `if (campo === nada) return;`: se for o próprio "Não tenho", **pula** (o `return` aqui quer dizer "este não, vai para o próximo").
+  - Se for uma opção de marcar (`checkbox`), **desmarca**: `campo.checked = false` (`false` = falso, desligado).
+  - `else` é "**senão**". Se não for de marcar, é um campo de escrever, então **apaga** o texto: `campo.value = ""` (aspas vazias = nada escrito).
+
+```js
+    } else if (mexido.type === "checkbox" || mexido.value !== "") {
+      nada.checked = false;
+    }
+```
+- `else if` é "**senão, se**". Ou seja: a pessoa **não** tocou no "Não tenho", mas marcou outra opção **ou** escreveu algo (`!==` é "**diferente de**", então `mexido.value !== ""` quer dizer "o texto não está vazio").
+- Então **desmarca o "Não tenho"**.
+- Por que conferir se o texto não está vazio? Se a pessoa **apagar** tudo o que escreveu, não faz sentido mexer no "Não tenho".
+
+```js
+  contarPartes();
+}
+```
+- No fim, **sempre** recontamos as partes, para a barra ficar certa.
+
+```js
+function contarPartes() {
+  var feitas = 0;
+  grupos.forEach(function (grupo) {
+    var temMarcado = grupo.querySelector("input:checked");
+    var temEscrito = Array.prototype.some.call(
+      grupo.querySelectorAll("input[type=text], input[type=tel]"),
+      function (campo) { return campo.value.trim() !== ""; }
+    );
+    if (temMarcado || temEscrito) feitas = feitas + 1;
+  });
+```
+- `var feitas = 0;`: um **placar** que começa no zero.
+- Para cada uma das 6 partes:
+  - `temMarcado`: procura alguma opção marcada (`input:checked`). Se achar, tem algo. Se não, fica vazio.
+  - `temEscrito`: olha os campos de escrever (texto e telefone) e pergunta: **algum** (`some`) tem texto? O `.trim()` tira os espaços das pontas. Assim, quem só apertou a barra de espaço não conta como "escreveu".
+  - `Array.prototype.some.call(...)` parece complicado, mas é só um jeito de usar o `some` ("algum?") numa lista que o navegador entrega. Essa lista não vem com o `some` pronto, então pegamos ele "emprestado".
+  - `if (temMarcado || temEscrito) feitas = feitas + 1;`: se tem algo marcado **ou** escrito, o placar ganha **mais um**.
+
+```js
+  textoProgresso.textContent = feitas + " de " + grupos.length + " partes";
+  progresso.style.setProperty("--feito", (feitas / grupos.length) * 100 + "%");
+}
+```
+- `textContent`: troca o texto. O `+` aqui **junta** pedaços: `2` + `" de "` + `6` + `" partes"` vira "2 de 6 partes". `grupos.length` é o **tamanho** da lista, 6.
+- A segunda linha calcula a porcentagem: `2 / 6 * 100` dá cerca de `33`, e com `"%"` vira `"33.33%"`. Ela coloca esse valor na variável `--feito`, que o CSS usa como **largura da parte verde** da barra. É a mesma "camiseta de uniforme" (variável CSS) da conversa, só que agora quem escreve o número é o JavaScript.
+
+```js
+ficha.addEventListener("change", aoMudar);
+ficha.addEventListener("input", aoMudar);
+```
+- `addEventListener` é "**fique escutando**". Colocamos **um ouvido só** na ficha inteira, e não um em cada opção. Quando qualquer coisa lá dentro muda, o aviso "sobe" até a ficha e ela chama a `aoMudar`. É como **um porteiro no prédio** em vez de um em cada apartamento.
+- `"change"`: avisa quando uma opção é marcada ou desmarcada.
+- `"input"`: avisa **a cada letra** digitada. Por isso, ao escrever "Látex" no "Outra", o "Não tenho" se desmarca na hora.
+
+**O caminho:** a pessoa toca em "Não tenho" → o navegador avisa a ficha (`change`) → a ficha chama a `aoMudar` → ela descobre quem foi mexido e em que parte → vê que foi o "nada" → desmarca as outras e limpa o texto → chama a `contarPartes` → o placar conta as partes preenchidas → troca o texto e a largura da barra → o CSS desenha a barra e pinta o ícone de verde.
+
+### O que aprendi (e os erros no caminho)
+- **A tela do mapa escorregava para o lado.** Os filtros estão num `fieldset`, a caixa que agrupa opções de formulário. O navegador **não deixa um `fieldset` ficar mais estreito que o que tem dentro**. Então a linha das 4 pílulas esticou a página inteira. Resolvi com `min-width: 0`. Conferi depois: a página fica com a largura exata da tela (390px e 320px).
+- A barra grudada da ficha estava meio transparente, e o cartão que passava por baixo aparecia através dela. Deixei o fundo sólido, com uma linha fininha embaixo.
+- Em vez de copiar as animações do mapa para o app, **mudei de lugar** para o `base.css`, que o site e o app usam. Se um dia eu mudar o radar, muda nos dois.
+- Testei tudo com uma ferramenta que clica como uma pessoa:
+  - Os 4 filtros mostram só as unidades certas.
+  - Marcar Dipirona e Penicilina e depois "Não tenho" desmarca as duas.
+  - Escrever "Látex" desmarca o "Não tenho".
+  - Marcar "Não tenho" de novo apaga o "Látex".
+  - A contagem chegou a "4 de 6" depois de preencher Idade, Sangue, Alergias e Contato.
+  - Nenhum erro de JavaScript.
+
+### ⚠️ Atenção
+- A ficha diz **"Fica salva só no seu celular"**, mas ainda **não salva nada**: o "Salvar ficha" só volta para o início, e o "Apagar ficha" não faz nada. Preciso fazer o salvamento (com `localStorage`) ou mudar esse texto antes da entrega.
+
+---
+
+## 16/12/2026 — Ficha de saúde mais completa (pedido meu)
+
+### Por que mudei
+Eu achei as perguntas da ficha **vagas demais**. "Toma remédio de pressão" não diz **qual** remédio nem **quanto**, e é isso que o profissional precisa saber. E a idade era só "criança, adulto ou idoso". Eu quero a **idade de verdade** no resumo que vai ser gerado.
+
+**Correção de rumo que aprendi:** o app **não faz diagnóstico**, quem faz é o médico. A ficha entrega a **história de saúde** já organizada, para o profissional não precisar perguntar tudo de novo. (No jeito SOAP de anotar, é a parte do que a pessoa conta.)
+
+### Onde mudou
+- `app.html`: a ficha foi refeita e passou de 6 para **9 partes**.
+- `js/ficha.js`: conta também o campo de número e a lista de escolher, e ganhou o botão "+ Adicionar outro remédio".
+- `css/app.css`: estilos da idade com "anos", dos dois campos lado a lado, da linha de remédio e do botão de adicionar.
+
+### As 9 partes (escolhas minhas)
+1. **Idade:** um campo de número com "anos" do lado. **Decidido por mim:** digitar a idade, e não a data de nascimento, porque é mais simples. (A data de nascimento ficaria sempre certa sozinha, mas precisaria de conta no JavaScript.) Para bebê com menos de 1 ano, escreve 0.
+2. **Tipo de sangue:** igual.
+3. **Alergias:** mais opções (AAS, Látex, Picada de inseto...) e a pergunta nova **"O que acontece quando tem a alergia?"** (coceira, inchaço, falta de ar, desmaio). A reação mostra se a alergia é **grave**: falta de ar é muito mais séria que coceira.
+4. **Remédios:** **nome + dose + quantas vezes** (ex.: Losartana, 50 mg, 1x ao dia) e o botão **"+ Adicionar outro remédio"**. Tem a dica "olhe na caixa do remédio".
+5. **Doenças:** a lista ficou maior (AVC, rins, epilepsia, câncer...) e ganhou o campo "Outra".
+6. **Cirurgias e internações** (nova, escolha minha): internação no último ano, marcapasso, prótese ou pino, e cirurgias com o ano.
+7. **Vacinas** (nova, ideia minha): "Suas vacinas estão em dia?" e "Quais você já tomou?" (tétano, gripe, COVID-19, hepatite B, febre amarela). O **tétano** importa muito num corte ou numa mordida. Tem a dica de olhar na caderneta ou no app **Meu SUS Digital**.
+8. **Ajuda no atendimento** (nova, escolha minha): Libras, pouca visão, cadeira de rodas, não sabe ler, autismo, acompanhante. Assim a unidade já se prepara.
+9. **Contato de emergência:** agora com **parentesco** (Nome e Parentesco lado a lado, Telefone na linha inteira).
+
+### Como funciona (JavaScript) — o que mudou no `ficha.js`
+
+**1. Uma lista com os tipos de campo**
+```js
+var CAMPOS = "input[type=text], input[type=tel], input[type=number], select";
+```
+- É uma "etiqueta" guardada numa caixinha com nome em MAIÚSCULAS. As maiúsculas são um costume para dizer "isto não muda".
+- Ela lista **todos os tipos de campo onde a pessoa escreve ou escolhe**: texto, telefone, **número** (a idade) e **`select`** (a lista "Quantas vezes"). As vírgulas querem dizer "**ou**".
+- Antes, a contagem só olhava texto e telefone. Sem o `number`, escrever a idade **não contava**.
+
+**2. A condição do "Não tenho" ficou mais geral**
+```js
+if (nada && (mexido.checked || mexido.type !== "checkbox")) {
+```
+- Antes era `mexido.type === "text"` ("é um campo de texto?"). Agora é `mexido.type !== "checkbox"` ("**não** é uma opção de marcar?").
+- Assim vale para **qualquer** campo de escrever ou escolher. Escolher "2x ao dia" na lista também desmarca o "Não tomo remédio".
+- E ao marcar "Não tomo", a limpeza agora também apaga as listas: `grupo.querySelectorAll("input, select")`.
+
+**3. O botão "+ Adicionar outro remédio"**
+```js
+botaoMais.addEventListener("click", function () {
+  var nova = listaRemedios.firstElementChild.cloneNode(true);
+  nova.querySelectorAll("input, select").forEach(function (campo) {
+    campo.value = "";
+  });
+  listaRemedios.append(nova);
+  nova.querySelector("input").focus();
+});
+```
+- `addEventListener("click", ...)`: "quando **clicarem** no botão, faça isto".
+- `listaRemedios.firstElementChild`: o **primeiro filho** da lista, ou seja, a primeira linha de remédio (Nome, Dose, Quantas vezes).
+- `.cloneNode(true)`: faz uma **cópia** dessa linha. O `true` quer dizer "copie **tudo que tem dentro** também" (os campos e os textos). É como tirar uma **xerox** de uma ficha em branco.
+- Só que a xerox copia também o que já estava escrito (por exemplo, "Losartana"). Por isso passamos por cada campo da cópia e apagamos: `campo.value = ""`.
+- `listaRemedios.append(nova)`: cola a cópia **no fim** da lista.
+- `nova.querySelector("input").focus()`: coloca o **cursor** no primeiro campo da linha nova (o nome do remédio). A pessoa já pode digitar, sem precisar tocar no campo.
+
+**O caminho:** a pessoa toca em "+ Adicionar outro remédio" → o navegador avisa o botão (`click`) → ele tira uma "xerox" da primeira linha → apaga o que veio escrito → cola no fim da lista → põe o cursor no nome → o CSS faz a linha nova entrar com animação e com uma linha tracejada separando.
+
+### O que aprendi (e os erros no caminho)
+- **Rótulo em volta do campo, em vez de `for` e `id`:** antes, cada campo tinha um `id` (por exemplo, `id="remedio-nome"`) e o rótulo apontava para ele. Mas, na hora de copiar a linha do remédio, ficariam **dois campos com o mesmo `id`**, e o `id` tem que ser único, como um CPF. Então o `<label>` passou a **abraçar** o campo. Assim ele não precisa de `id`, e a cópia funciona.
+- **O telefone saiu cortado:** com Parentesco e Telefone lado a lado, o exemplo "(00) 00000-0000" não cabia e aparecia "(00) 00000-00". Troquei: Nome e Parentesco lado a lado, Telefone na linha inteira.
+- **Achei que os ícones não ficavam verdes**, mas era a foto tirada no meio da troca de cor (que leva 0,25s). Medi a cor de verdade: o ícone começa bege e, assim que a idade é escrita, fica verde. **Antes de mexer, confiro.**
+- **Testes:**
+  - Idade 68 conta 1 parte.
+  - Escrever um remédio desmarca o "Não tomo remédio", e marcar "Não tomo" de novo apaga os remédios das duas linhas.
+  - O botão cria uma linha nova vazia, com o cursor nela.
+  - A contagem ficou certa (6 de 8 antes das vacinas; com as vacinas, são 9 partes).
+  - A página não escorrega para o lado, nem com 320px.
+  - Nenhum erro de JavaScript.
+
+---
+
+## 16/12/2026 — Vacinas: campo para "outra" (pedido meu)
+
+### Onde mudou
+- `app.html`: na parte **Vacinas** da ficha, depois das opções.
+
+### O que mudou
+Entrou a pergunta **"Tomou outra que não está aqui? Qual?"**, com um campo de escrever (exemplo: "pneumonia, 2023"). Assim, quem tomou uma vacina fora da lista (pneumonia, HPV, sarampo...) também consegue registrar.
+
+### Como funciona
+- É um `<label class="ficha__campo">` com um `<input type="text">` dentro, igual ao "Outra" das alergias e das doenças. Usei o mesmo estilo, então não precisou de CSS novo.
+- **Também não precisei mexer no JavaScript.** A contagem já olha todos os campos de texto da parte (por causa da lista `CAMPOS`). Escrever ali conta a parte Vacinas como preenchida e deixa o ícone verde. É a vantagem de ter feito o código **geral**, e não um para cada campo.
+
+### O que aprendi
+- Testei escrevendo "pneumonia, 2023": a barra foi para "1 de 9 partes".
+
+---
+
+## 16/12/2026 — Ficha: "Motivo da consulta" (pedido meu)
+
+### Onde mudou
+- `app.html`: uma parte nova na ficha, **entre "Ajuda no atendimento" e "Contato de emergência"**. A ficha agora tem **10 partes**.
+- `js/ficha.js`: a lista `CAMPOS` ganhou o `textarea`.
+- `css/app.css`: o `textarea` ganhou o mesmo estilo dos outros campos, e o ícone fica verde quando ele é preenchido.
+
+### O que mudou
+- A pergunta **"Qual o motivo da sua consulta?"**, com um campo **de várias linhas** (`<textarea>`) e a dica "Conte o que sente, desde quando e se está piorando".
+- É **opcional**: a pessoa não é obrigada a contar. No começo, o texto dizia "(se quiser contar)", mas **eu decidi tirar** e deixar só a pergunta, mais limpa.
+
+### Como funciona
+- `<textarea>` é um campo de escrever **com várias linhas**. O `<input>` só tem uma. O `rows="3"` faz ele começar com a altura de 3 linhas.
+- `resize: vertical` deixa a pessoa **puxar o cantinho** para deixar o campo mais alto, mas não mais largo (senão ele sairia da tela).
+- **No JavaScript, mudou uma palavra só:** coloquei `textarea` na lista `CAMPOS`. Como a contagem olha todos os campos dessa lista, o motivo passou a contar sozinho. A vantagem do código geral apareceu de novo.
+
+### Minha ideia do caminho completo (e um cuidado que aprendi)
+Eu pensei assim: com o motivo, o app saberia se é melhor ser atendido em casa ou na UBS, e no fim geraria um PDF com o lugar certo.
+
+**Cuidado:** quem **decide o lugar** deve ser a **conversa com a Annie**, e **não o texto livre do motivo**.
+- A Annie faz perguntas **fechadas** ("tem dor forte no peito?"), e cada resposta tem uma regra clara. Isso é seguro.
+- Um texto livre, como "dor de cabeça há 3 dias", o app **não consegue entender com segurança**. Ler errado numa emergência é perigoso.
+- Então: o **motivo vai para o profissional ler**, no resumo. O **lugar vem das respostas da Annie**.
+- **Meio-termo para depois:** o motivo pode **começar a conversa**. A pessoa escolhe "dor de cabeça" num botão, e a Annie já faz as perguntas certas sobre isso.
+
+O caminho:
+```
+Ficha (uma vez) + Motivo (opcional)
+        ↓
+Conversa com a Annie (perguntas com regras)
+        ↓
+Resultado: "Vá à UBS Jardim das Flores"
+        ↓
+PDF com QR Code na tela → imprimir ou mandar no WhatsApp
+(só o lugar indicado + o motivo + a ficha)
+```
+
+### O que aprendi (e os erros no caminho)
+- **Meu script não achou o trecho do HTML.** O `app.html` tinha sido **reformatado**: as linhas foram quebradas em várias, provavelmente pelo formatador do VS Code ao salvar. O texto que eu procurava estava igual, mas com outras quebras de linha. Olhei o arquivo de novo e fiz a mudança no formato novo. **O script parou antes de gravar qualquer coisa**, então nada quebrou.
+- Testei: a ficha mostra "0 de 10 partes", e escrever o motivo vira "1 de 10" e deixa o ícone verde. Nenhum erro.
+
+---
+
+## 16/12/2026 — "Gerar resumo" virou PDF com QR Code (pedido meu)
+
+### Onde mudou
+- `app.html`:
+  - Na tela de resultado, o botão "Gerar resumo para a unidade" agora leva para a **tela nova `#resumo`**.
+  - A tela nova `#resumo` entrou no fim, antes do `</main>`.
+  - No `<head>`, entraram 3 scripts: as duas bibliotecas e o `resumo.js`.
+  - O campo do motivo ganhou `maxlength="300"` (no máximo 300 letras), para o QR Code não ficar grande demais.
+- `js/resumo.js`: **arquivo novo**, com todo o resumo.
+- `js/vendor/qrcode.js` e `js/vendor/jspdf.umd.min.js`: **bibliotecas grátis** (licença MIT) copiadas para dentro do projeto.
+- `css/app.css`: estilos da tela do resumo.
+
+### O que mudou
+1. Na tela de resultado, "Gerar resumo para a unidade" abre a tela **Resumo para a unidade**, com:
+   - um cartão com o **lugar indicado agora** (ex.: "Procure a UBS · UBS Jardim das Flores · 800 m"), na cor do lugar;
+   - o **QR Code** com o resumo inteiro dentro, e a dica "Na recepção, mostre este código";
+   - o botão **Compartilhar PDF**: no celular, abre o menu de compartilhar (WhatsApp, e-mail...) já com o arquivo PDF;
+   - o botão **Baixar PDF**: salva o arquivo, que dá para imprimir;
+   - "Ver o que vai no resumo": abre a lista de tudo o que está no resumo;
+   - o aviso "Nada é enviado pela internet: o PDF e o QR Code são feitos aqui, no seu celular". **É verdade**: tudo é feito no próprio aparelho.
+2. Se a ficha estiver vazia, aparece um aviso com o link "Preencher minha ficha".
+3. **O PDF** (folha A4) tem: o nome Souin e a data, a caixa colorida com o lugar indicado, o QR Code de 6 cm, e depois o motivo da consulta e a ficha, uma parte embaixo da outra. No rodapé: "Este resumo não é diagnóstico: quem avalia é sempre o profissional de saúde".
+4. Como eu decidi: o PDF mostra **só o lugar indicado para aquele momento**, e não a lista de todos os lugares.
+
+### Por que usei bibliotecas (e por que copiei para dentro do projeto)
+- **Fazer um PDF ou um QR Code do zero é muito difícil.** O QR Code tem matemática de "correção de erros", que deixa ele ser lido mesmo se uma parte estiver suja ou amassada. Por isso usei duas bibliotecas prontas e grátis:
+  - **jsPDF**: monta o arquivo PDF no próprio navegador.
+  - **qrcode-generator**: transforma o texto nos quadradinhos do QR.
+- Eu **copiei as duas para dentro do projeto** (`js/vendor/`, onde "vendor" quer dizer "de fora"), em vez de carregar da internet. Assim, o app funciona **sem sinal**, o que vai ser importante quando virar app instalável (PWA).
+
+### Como funciona (JavaScript) — `js/resumo.js`, parte por parte
+O arquivo tem 6 partes. Imagine uma **cozinha**: primeiro a gente junta os ingredientes (lê a ficha), depois prepara dois pratos (o QR Code e o PDF) e, no fim, entrega (os botões).
+
+#### Parte 0 — Os formulários não recarregam mais a página
+```js
+document.querySelectorAll('form[action^="#"]').forEach(function (formulario) {
+  formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    location.hash = formulario.getAttribute("action");
+  });
+});
+```
+- **O problema que descobri:** "Salvar ficha" **enviava** o formulário. Enviar um formulário faz o navegador **abrir a página de novo**, e tudo o que a pessoa preencheu **sumia**. O resumo sairia sempre vazio!
+- `form[action^="#"]`: "os formulários cujo `action` **começa com** `#`". O `^=` quer dizer "começa com". Pega o da ficha e o do nome.
+- `addEventListener("submit", ...)`: "quando o formulário for **enviado**...".
+- `evento.preventDefault()`: "**não faça** o que você faria normalmente". É como segurar a porta para ela não bater: o envio (e a página nova) não acontece.
+- `location.hash = ...`: em vez disso, só **troca a tela** para o `#inicio`. A página continua a mesma, então a ficha continua preenchida.
+
+#### Parte 1 — Ler o que a pessoa preencheu (juntar os ingredientes)
+Quatro "ajudantes" pequenos, que são usados várias vezes:
+
+```js
+function marcados(nome) {
+  var campos = document.querySelectorAll('.ficha input[name="' + nome + '"]:checked');
+  return Array.prototype.map.call(campos, function (campo) {
+    return campo.value;
+  });
+}
+```
+- Recebe o **nome** de um grupo de opções (ex.: `"alergia"`) e devolve **a lista do que está marcado** (ex.: `["Dipirona", "AAS"]`).
+- `'.ficha input[name="' + nome + '"]:checked'`: monta a busca juntando pedaços. Com `nome = "alergia"`, vira `.ficha input[name="alergia"]:checked` ("as opções da ficha chamadas alergia **que estão marcadas**").
+- `map` ("transformar cada um"): pega cada opção marcada e **troca pelo texto dela** (`campo.value`). É como trocar cada ficha de papel pelo nome escrito nela.
+- O `Array.prototype.map.call` é o mesmo truque do "pegar emprestado" que usei com o `some` no `ficha.js`.
+
+```js
+function escrito(nome) {
+  var campo = document.querySelector('.ficha [name="' + nome + '"]');
+  return campo ? campo.value.trim() : "";
+}
+```
+- Devolve **o que está escrito** num campo (ex.: `escrito("motivo")`).
+- `campo ? A : B` é um "**se** curtinho": "se o campo existe, devolve A; **senão**, devolve B". Aqui: se achou, devolve o texto sem espaços nas pontas (`trim`). Se não achou, devolve vazio (`""`). É uma proteção contra erro.
+
+```js
+function juntar(pedacos, separador) {
+  return pedacos
+    .filter(function (pedaco) { return pedaco !== ""; })
+    .join(separador || ", ");
+}
+```
+- Junta vários pedaços num texto só, **pulando os vazios**.
+- `filter` ("filtrar") deixa passar só os pedaços que **não** são vazios. É como uma **peneira**.
+- `join` ("unir") cola os pedaços com o separador no meio. `["Dipirona", "AAS"]` vira `"Dipirona, AAS"`.
+- `separador || ", "`: "use o separador que mandaram **ou**, se não mandaram nenhum, use vírgula". O `||` aqui funciona como "**se não tiver, use este**".
+- Sem a peneira, sairia `"Dipirona, , AAS"`, com uma vírgula sobrando.
+
+Depois vêm os leitores de cada parte mais complicada:
+- `lerRemedios()`: se "Não tomo remédio" está marcado, devolve "Não toma remédio". Senão, passa por **cada linha de remédio** (`.remedio`), pula as linhas sem nome (`if (nome === "") return;`) e monta "Losartana 50 mg, 1x ao dia". No fim, junta todos com `"; "`.
+- `lerAlergias()`: junta as alergias marcadas com o "Outra" (`.concat(...)` quer dizer "**grudar** mais itens no fim da lista"). Se tiver reação, acrescenta "reação: Falta de ar".
+- `lerContato()`: monta "Ana (filha) · (11) 98888-7777".
+- `lerLugar()`: olha a **tela de resultado** para saber o lugar.
+  - `["casa", "ubs", "upa", "emergencia"].find(...)`: `find` ("achar") passa pela lista e **para no primeiro** que combina, ou seja, o nível que o cartão do resultado tem na classe (`resultado--ubs`).
+  - Depois procura no **mapa** a primeira unidade daquele tipo (`#mapa .unidade--ubs`) e pega o nome (`b`) e o texto pequeno (`small`).
+  - A lista `TIPO_NO_MAPA` é um "**dicionário**": diz que "emergencia" no resultado se chama "hospital" no mapa.
+
+```js
+function lerTudo() {
+  ...
+  return {
+    data: new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }),
+    lugar: lerLugar(),
+    itens: comeco.concat(ficha).filter(preenchido),
+    fichaVazia: ficha.filter(preenchido).length === 0
+  };
+}
+```
+- Junta tudo numa "**caixa com gavetas**" (um objeto, entre `{ }`). Cada gaveta tem um nome:
+  - `data`: a data e a hora de agora. `new Date()` é "agora", e `toLocaleString("pt-BR", ...)` escreve do jeito brasileiro: "16/12/2026, 21:33".
+  - `lugar`: o que o `lerLugar()` achou.
+  - `itens`: uma lista de pares **[título, resposta]**, como `["Idade", "68 anos"]`. Primeiro o nome e o motivo (`comeco`), depois a ficha. O `filter(preenchido)` **tira os vazios**: o que a pessoa não respondeu nem aparece.
+  - `fichaVazia`: verdadeiro se **nenhuma** parte da ficha foi respondida (o tamanho da lista filtrada, `length`, é igual a zero). Serve para mostrar o aviso "Sua ficha está vazia".
+
+#### Parte 2 — O QR Code (primeiro prato)
+```js
+qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+```
+- Configura a biblioteca para **aceitar acentos**. UTF-8 é o "alfabeto" do computador que tem ç, ã, é... Sem isso, "saúde" sairia errado no QR.
+
+- `textoDoQR(dados)`: monta o texto que vai **dentro** do QR, uma informação por linha (`"\n"` quer dizer "pula linha"). Começa com "SOUIN - Resumo para a unidade", a data e o lugar. Depois, cada item vira "Idade: 68 anos". No fim vem "Não é diagnóstico...".
+
+```js
+function criarQR(texto) {
+  var qr = qrcode(0, "M");
+  qr.addData(texto);
+  qr.make();
+  return qr;
+}
+```
+- `qrcode(0, "M")`: chama a biblioteca. O `0` quer dizer "**escolha o tamanho sozinha**, conforme o texto". O `"M"` é o nível de "correção de erros" **médio**: o QR ainda lê com cerca de 15% dele estragado.
+- `addData(texto)`: coloca o texto dentro.
+- `make()`: **calcula** os quadradinhos.
+- `return qr`: devolve o QR pronto.
+
+#### Parte 3 — A tela do resumo
+- `montarResumo()`:
+  1. Lê tudo (`lerTudo()`) e cria o QR.
+  2. Guarda os dois em `atual`, para os botões do PDF usarem depois.
+  3. Pinta o cartão com a cor do lugar: `style.setProperty("--cor", "var(--ubs)")`. É a "camiseta de uniforme" (variável CSS) de novo.
+  4. Escreve o lugar e a unidade com `textContent`.
+  5. Desenha o QR na tela: `qr.createSvgTag(...)` cria o QR como **desenho SVG** (nítido em qualquer tamanho). O `innerHTML` coloca esse desenho na caixa. (Aqui pode usar `innerHTML` porque o desenho vem da biblioteca, e não do que a pessoa digitou.)
+  6. Mostra ou esconde o aviso da ficha vazia: `.hidden = !dados.fichaVazia` ("esconder = **não** está vazia").
+  7. Monta a lista "Ver o que vai no resumo": para cada item, cria um `dt` (o título) e um `dd` (a resposta), com `textContent`. Uso `textContent`, e não `innerHTML`, porque aqui o texto **é o que a pessoa digitou**. Assim, mesmo se alguém escrever um código no campo, ele aparece só como texto e não roda.
+- `aoTrocarTela()`: se a tela aberta é `#resumo`, monta o resumo. Ela roda quando a tela troca (`hashchange`) e uma vez quando o app abre. Assim, o resumo é montado **na hora**, sempre com a ficha mais nova.
+
+#### Parte 4 — O PDF (segundo prato)
+- `paraPDF(texto)`: a fonte do PDF não tem alguns símbolos.
+  - `.replace(/−/g, "-")` troca o "−" (sinal de menos do "A−") por um tracinho comum. O `/ /g` é um "**procurar**" e o `g` quer dizer "**todos**", não só o primeiro.
+  - `.replace(/[^\x00-\xFF]/g, "")` **apaga** qualquer símbolo fora da tabela da fonte (como emojis). O `[^ ]` quer dizer "**o que não está** nesta lista".
+- `desenharQR(doc, qr, x, y, tamanho)`: desenha o QR no PDF **quadradinho por quadradinho**.
+  - `qr.getModuleCount()`: quantos quadradinhos o QR tem de cada lado (no teste, 97).
+  - `lado = tamanho / quantos`: o tamanho de cada quadradinho em milímetros.
+  - Dois `for` (um dentro do outro) passam por **cada linha** e, em cada linha, por **cada coluna**. É como ler uma página: linha por linha, letra por letra.
+    - `for (var linha = 0; linha < quantos; linha++)` quer dizer: "comece a linha no 0; enquanto for menor que o total, faça; depois some 1 (`++`)".
+  - `if (qr.isDark(linha, coluna))`: "este quadradinho é **preto**?". Se sim, `doc.rect(...)` pinta um quadrado.
+  - O `+ 0.05` deixa cada quadrado um fio maior, para não aparecer uma linha branca entre eles.
+- `criarPDF(dados, qr)`: monta a folha.
+  - `new jspdf.jsPDF({ unit: "mm", format: "a4" })`: uma **folha A4 em branco**, medida em **milímetros**. Tudo depois é "escreva tal coisa a tantos milímetros da esquerda e de cima" (`x` e `y`), como num papel quadriculado.
+  - `doc.setFont`, `setFontSize` e `setTextColor` escolhem a letra, o tamanho e a cor. `doc.text("Souin", x, 22)` escreve.
+  - `doc.roundedRect(...)` desenha a caixa colorida de cantos redondos. O `"F"` quer dizer "**preenchida**" (fill).
+  - `doc.splitTextToSize(texto, largura)` **quebra um texto comprido em linhas** que cabem na largura.
+  - As respostas vão uma embaixo da outra. A variável `y` é o "**cursor**": depois de cada resposta, ela desce (`y = y + ...`).
+  - `if (y + ... > 275) { doc.addPage(); y = 22; }`: se não couber até 275 mm (a folha tem 297), **vira a página** e volta o cursor para o alto.
+  - No fim, uma linha cinza e o texto do rodapé.
+
+#### Parte 5 — Os botões (entregar)
+```js
+tela.querySelector('[data-acao="baixar"]').addEventListener("click", function () {
+  criarPDF(atual.dados, atual.qr).save(NOME_DO_ARQUIVO);
+});
+```
+- "Quando clicar em **Baixar PDF**: cria o PDF e **salva** como `resumo-souin.pdf`".
+
+```js
+var arquivo = new File([pdf.output("blob")], NOME_DO_ARQUIVO, { type: "application/pdf" });
+if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+  navigator.share({ files: [arquivo], title: "Resumo para a unidade" }).catch(function () {});
+} else {
+  pdf.save(NOME_DO_ARQUIVO);
+}
+```
+- `pdf.output("blob")`: transforma o PDF num "**pacote de dados**" (blob). `new File(...)` embrulha esse pacote como um **arquivo** com nome e tipo (`application/pdf` = "é um PDF").
+- `navigator` é o "**navegador**". `navigator.canShare(...)` pergunta: "você **consegue** compartilhar este arquivo?".
+- Se consegue, `navigator.share(...)` abre o **menu de compartilhar do celular** (WhatsApp, e-mail, Drive...). É o mesmo menu de quando você compartilha uma foto.
+- `.catch(function () {})`: se a pessoa **fechar** o menu sem escolher, o navegador avisa como se fosse um erro. O `catch` ("pegar") **segura esse aviso** e não faz nada, porque não é problema.
+- `else`: onde não dá para compartilhar arquivo, **baixa** o PDF.
+
+**O caminho completo:** a pessoa preenche a ficha → toca em "Salvar ficha" (a página **não** recarrega e a ficha continua lá) → conversa com a Annie → no resultado, toca em "Gerar resumo" → a tela troca para `#resumo` → o `aoTrocarTela` chama o `montarResumo` → ele lê tudo, monta o QR e mostra na tela → a pessoa toca em "Compartilhar PDF" → o `criarPDF` monta a folha → o celular abre o menu → ela escolhe o WhatsApp.
+
+### O que aprendi (e os erros no caminho)
+- **"Salvar ficha" apagava a ficha!** Enviar o formulário recarregava a página. Eu só descobri porque fui usar os dados no resumo. Corrigi na Parte 0 com `preventDefault`. Testei: depois de salvar, a idade "68" continuou no campo.
+- **O "Compartilhar" no computador não baixou o PDF no teste.** Achei que fosse erro, mas o **Edge no Windows tem menu de compartilhar de verdade**, então ele abriu esse menu, como deveria. Conferi perguntando ao navegador (`canShare` respondeu "sim").
+- **O QR Code foi testado de verdade:** instalei um leitor de QR só para o teste (fora do projeto) e li o QR da tela com a ficha toda preenchida (632 letras, com acentos). O texto lido foi **igualzinho** ao esperado, com todos os acentos. Ele continua legível reduzido até 150 pixels, mas não com 120 (pequeno demais). Por isso deixei o QR do PDF **maior, com 6 cm**: no papel impresso, ler é mais difícil.
+- **O "−" do tipo de sangue** (A−, B−) não existe na fonte do PDF e sairia como um símbolo estranho. O `paraPDF` troca por "-".
+- **Por que o limite de 300 letras no motivo:** quanto mais texto, mais quadradinhos o QR tem e mais difícil fica de ler.
+
+### ⚠️ Atenção (coisas que ainda faltam)
+- **A conversa ainda é de mentirinha:** os dois botões de resposta ("Sim, tem alguma dessas" e "Não, nenhuma dessas") levam para o **mesmo** resultado, "Procure a UBS". Mas **"Sim" deveria levar para a EMERGÊNCIA (192)**. Isso precisa ser arrumado antes da entrega, porque é a parte mais importante do app.
+- **A ficha some se o app for fechado**, porque ainda não salva no celular (`localStorage`). Então o resumo só tem a ficha se a pessoa preencheu **nesta mesma vez** que abriu o app. E o texto "Fica salva só no seu celular" continua não sendo verdade.
+- As respostas da conversa com a Annie ainda **não entram** no resumo (a conversa ainda é só um exemplo).
+
+---
+
+## 16/12/2026 — Queixas e anamnese automática (ideia minha)
+
+### Por que mudei
+Quem está fazendo a ficha **está precisando de atendimento**, então não vai ter tempo nem paciência para escrever. **Ideia minha:** a pessoa **só marca**, e o **app escreve a anamnese por ela**, com sentido, do jeito que o profissional está acostumado a ler: "Paciente tal, idade tal, tipo sanguíneo tal, procura a unidade com queixa tal...".
+
+### Onde mudou
+- `app.html`:
+  - A primeira parte da ficha virou **"Sobre você"**: Nome + Idade.
+  - **Depois do Tipo de sangue**, entrou a parte nova **"Queixas"**.
+  - A parte **"Motivo da consulta"** (de escrever) **saiu**.
+  - Cada opção ganhou uma **"frase de anamnese"** escondida (`data-frase`).
+  - Na tela do resumo, a lista "Ver o que vai no resumo" virou o **cartão "Anamnese"**.
+- `js/resumo.js`: a leitura da ficha foi refeita, para **escrever a anamnese**.
+- `css/app.css`: o aviso vermelho das queixas e o cartão da anamnese.
+- **Feito por mim:** no editor, mudei o título "Doenças" para **"Comorbidades"**, que é o nome que os profissionais usam.
+
+### A parte "Queixas"
+- **O que está sentindo agora?** Para marcar, pode ser mais de uma: febre, dor de cabeça, dor de garganta, tosse, falta de ar, dor no peito, dor de barriga ou estômago, enjoo ou vômito, diarreia, dor ao urinar, dor nas costas, tontura, machucado ou corte, manchas ou coceira na pele. E um campo "Outra queixa", para quem quiser.
+- **Desde quando?** Começou hoje / Há 1 ou 2 dias / Há 3 dias ou mais / Há semanas.
+- **Como está a intensidade?** Leve / Moderada / Forte.
+- **Está...** Melhorando / Igual / Piorando.
+- **Segurança:** se a pessoa marcar **Dor no peito** ou **Falta de ar**, aparece um aviso vermelho: "Dor no peito ou falta de ar forte pode ser emergência. **Ligue 192 agora**". Isso é feito **só com CSS** (`:has`): "se a parte das queixas **tem** a opção 'Dor no peito' marcada, mostre o aviso".
+
+### Exemplo da anamnese que o app escreve
+> Paciente Maria da Silva, 68 anos, tipo sanguíneo O+. Procura a unidade com queixa de febre e cefaleia (dor de cabeça), com início há 3 dias ou mais, de intensidade moderada, com piora. Comorbidades: hipertensão arterial e diabetes. Histórico: cirurgia prévia (vesícula, 2019). Em uso de Losartana 50 mg, 1x ao dia. Alergia a dipirona (reação: falta de ar). Vacinação em dia; já tomou tétano (últimos 10 anos). Precisa de apoio para baixa visão no atendimento.
+
+Com pouca coisa marcada, ela fica curta, mas continua com sentido:
+> Paciente de 1 ano. Procura a unidade com queixa de diarreia. Nega comorbidades. Não faz uso de medicamentos. Nega alergias.
+
+**Não usa inteligência artificial**: são **frases-modelo** (como um formulário de "preencha as lacunas"), e cada opção marcada entra numa lacuna. Por isso, o resultado é **previsível e seguro**: o app nunca "inventa" nada.
+
+### Como funciona (HTML) — a "frase de anamnese" de cada opção
+```html
+<input ... name="doenca" value="Pressão alta" data-frase="hipertensão arterial" />
+```
+- A pessoa vê **"Pressão alta"** (fácil de entender). A anamnese usa **"hipertensão arterial"** (o termo do profissional).
+- `data-frase` é um "**bilhete escondido**" grudado na opção. Todo atributo que começa com `data-` é livre para a gente inventar e guardar o que quiser. A pessoa não vê, mas o JavaScript lê.
+- É como a **etiqueta de preço** colada embaixo de um produto: quem olha a prateleira vê o produto, e o caixa lê a etiqueta.
+- Exemplos: Dor de cabeça → "cefaleia (dor de cabeça)", Dor de barriga → "dor abdominal", Dor ao urinar → "disúria (dor ao urinar)", Há 3 dias ou mais → "com início há 3 dias ou mais", Surdez (Libras) → "intérprete de Libras".
+
+### Como funciona (JavaScript) — o que mudou no `resumo.js`
+
+**1. Ler a frase de cada opção marcada**
+```js
+function frasesMarcadas(nome) {
+  var campos = document.querySelectorAll('.ficha input[name="' + nome + '"]:checked');
+  return Array.prototype.map.call(campos, function (campo) {
+    return campo.dataset.frase || campo.value.toLowerCase();
+  });
+}
+```
+- Procura as opções **marcadas** de um grupo (ex.: `"queixa"`).
+- `campo.dataset.frase`: é assim que o JavaScript lê o `data-frase`. O `dataset` é a "**gaveta**" onde ficam todos os bilhetes `data-`.
+- `|| campo.value.toLowerCase()`: "**se não tiver** bilhete, use o próprio texto da opção **em minúsculas**" (`toLowerCase` = "para letras pequenas"). Assim, "Febre" vira "febre", e eu não preciso escrever `data-frase` em tudo.
+
+**2. Saber se marcou o "nada"**
+```js
+function marcouNada(nome) {
+  return document.querySelector('.ficha input[name="' + nome + '"][data-nada]:checked') !== null;
+}
+```
+- Procura, no grupo, a opção com `data-nada` **que está marcada**. `!== null` quer dizer "**achou alguma coisa**". Devolve verdadeiro ou falso.
+- Serve para escrever "**Nega alergias.**" ou "**Nega comorbidades.**". Na anamnese, "nega" é como o profissional anota "a pessoa disse que não tem".
+
+**3. Juntar do jeito que a gente fala**
+```js
+function emLista(lista) {
+  lista = semVazios(lista);
+  if (lista.length <= 1) return lista.join("");
+  return lista.slice(0, -1).join(", ") + " e " + lista[lista.length - 1];
+}
+```
+- Transforma `["febre", "tosse", "dor de garganta"]` em **"febre, tosse e dor de garganta"**, com "e" antes do último, como em português.
+- `semVazios(lista)`: primeiro tira os vazios (a "peneira").
+- `if (lista.length <= 1)`: se tem **só um** item (ou nenhum), devolve ele mesmo.
+- `lista.slice(0, -1)`: `slice` é "**fatiar**". `(0, -1)` quer dizer "do primeiro até **antes do último**". Isso dá `["febre", "tosse"]`, que vira "febre, tosse" com o `join(", ")`.
+- `lista[lista.length - 1]`: o **último** item. A lista tem 3 itens, mas a contagem começa do 0, então o último está na posição 2 (3 − 1).
+- Junta tudo: "febre, tosse" + " e " + "dor de garganta".
+
+**4. Uma frase para cada parte**
+Cada parte da anamnese tem a sua "receita" (função), e cada uma **devolve uma frase ou nada** (`""`):
+- `fraseIdentificacao()`: "Paciente Maria da Silva, 68 anos, tipo sanguíneo O+."
+  - Se tem nome: "Paciente **Maria**, 68 anos...".
+  - Se **não** tem nome, mas tem idade: "Paciente **de** 68 anos...".
+  - Se só tem o sangue: "Tipo sanguíneo O+.". O `"T" + sangue.slice(1)` troca o "t" minúsculo do começo por "T" maiúsculo.
+  - O nome vem do campo "Seu nome" da ficha **ou**, se estiver vazio, do nome que a pessoa disse para a Annie no começo (`#campo-nome`).
+  - `idade === "1" ? " ano" : " anos"`: "1 **ano**", mas "68 **anos**".
+- `fraseQueixas()`: "Procura a unidade com queixa de febre e cefaleia (dor de cabeça), com início há 3 dias ou mais, de intensidade moderada, com piora."
+- `fraseDoencas()`: "Comorbidades: ..." ou "Nega comorbidades."
+- `fraseHistorico()`: "Histórico: internação no último ano; cirurgia prévia (vesícula, 2019)."
+- `fraseRemedios()`: "Em uso de Losartana 50 mg, 1x ao dia." ou "Não faz uso de medicamentos."
+- `fraseAlergias()`: "Alergia a dipirona (reação: falta de ar)." ou "Nega alergias."
+- `fraseVacinas()`: "Vacinação em dia; já tomou tétano (últimos 10 anos)."
+- `fraseAjuda()`: "Precisa de intérprete de Libras no atendimento."
+
+**5. Montar a anamnese inteira**
+```js
+function escreverAnamnese() {
+  return semVazios([
+    fraseIdentificacao(),
+    fraseQueixas(),
+    ...
+    fraseAjuda()
+  ]).join(" ");
+}
+```
+- Chama as receitas **na ordem de uma anamnese de verdade**: quem é → o que sente → o que já tem → o que toma → alergias → vacinas → ajuda.
+- `semVazios` tira as frases vazias (das partes que a pessoa não marcou) e `join(" ")` junta tudo com um espaço. Vira **um parágrafo**.
+
+**O caminho:** a pessoa marca as opções na ficha → toca em "Gerar resumo" → o `montarResumo` chama o `escreverAnamnese` → cada receita lê suas opções marcadas e os bilhetes `data-frase` → monta a sua frase → as frases são juntadas num parágrafo → o parágrafo vai para a tela, para o QR Code e para o PDF.
+
+### O que aprendi (e os erros no caminho)
+Li a anamnese de teste **como um profissional leria** e achei 3 frases estranhas:
+- "tipo sanguíneo **o+**": como o app deixa as frases em minúsculas, o O+ ficou "o+". Para o sangue, agora uso o **texto exato** da opção.
+- "**Paciente 1 ano.**" (quando não tem nome) virou "**Paciente de 1 ano.**".
+- "Histórico: cirurgia prévia: vesícula", com dois-pontos duplicado, virou "cirurgia prévia (vesícula, 2019)".
+
+E mais dois erros:
+- **O texto do PDF passava da margem** e ficava cortado ("cefaleia (do", "Alergi"). O programa media onde quebrar as linhas **com a letra pequena do título** e depois escrevia com a **letra maior** do texto. Agora ele mede **já com a letra certa**. Lição: **medir com a mesma régua que vai usar**.
+- **Com a ficha vazia, o cartão da anamnese aparecia vazio**, mesmo com `hidden`. O CSS `display: grid` "ganhava" do `hidden`. Coloquei uma regra dizendo que, na tela do resumo, `[hidden]` **sempre** esconde.
+
+**Testes:**
+- O aviso do 192 aparece ao marcar "Dor no peito" e some ao desmarcar.
+- A ficha completa conta "10 de 10 partes".
+- O QR Code com a anamnese (739 letras) foi lido **igualzinho**, com acentos.
+- O PDF ficou numa página, dentro das margens.
+- Nenhum erro de JavaScript.
+
+---
+
+## 16/12/2026 — A ficha agora fica salva no celular (pedido meu)
+
+### Por que mudei
+A ficha **não salvava**: fechou o app, perdeu tudo. E a tela dizia "Fica salva só no seu celular", o que **não era verdade**. Eu já tinha decidido como fazer (está nas Próximas ideias): salvar **só no celular da pessoa**, com `localStorage`, sem login e sem senha.
+
+### Onde mudou
+- `js/ficha.js`: as partes novas "guardar no celular" e "recadinho, Salvar ficha e Apagar ficha".
+- `app.html`: o "Apagar ficha" virou um **botão** de verdade, e entrou o **recadinho** que aparece e some.
+- `css/app.css`: estilos do botão de apagar e do recadinho.
+
+### O que mudou
+- A ficha **salva sozinha** a cada coisa marcada ou escrita. Se a pessoa fechar o app sem querer, não perde nada.
+- **"Salvar ficha"** mostra o recadinho **"Ficha salva neste celular ✓"** em cima do menu, que some depois de 2,5 segundos.
+- Ao abrir o app de novo, **a ficha volta preenchida**, até com as linhas extras de remédio.
+- **"Apagar ficha"** pergunta "Apagar toda a ficha deste celular?". Se a pessoa confirmar, apaga tudo e mostra "Ficha apagada".
+- Agora a frase "Fica salva só no seu celular" **é verdade**. E o que eu queria para a apresentação também: "seus dados de saúde **nunca saem do seu celular**".
+
+### Como funciona (JavaScript)
+
+**O que é o `localStorage`:** uma **gavetinha** que cada navegador tem, em cada celular. Ela guarda **texto** e **não se apaga** quando o app fecha. Cada gaveta tem um nome (a "chave"), e a nossa se chama `"souin-ficha"`. Ninguém de fora consegue abrir: fica só naquele aparelho.
+
+**1. Guardar**
+```js
+var CHAVE = "souin-ficha";
+
+function salvar() {
+  var respostas = Array.from(new FormData(ficha));
+  try {
+    localStorage.setItem(CHAVE, JSON.stringify(respostas));
+  } catch (erro) {
+  }
+}
+```
+- `new FormData(ficha)`: o navegador **lê o formulário inteiro sozinho** e faz uma lista de tudo o que está preenchido. Ele usa o `name` de cada campo e só pega as opções **marcadas**. É como um fiscal que passa por todas as gavetas anotando o que tem dentro.
+- `Array.from(...)`: transforma isso numa lista comum de pares **[nome, valor]**, por exemplo `[["nome", "Maria"], ["sangue", "O+"], ["queixa", "Febre"], ["queixa", "Tosse"]]`. Repare que "queixa" aparece duas vezes, porque duas foram marcadas.
+- `JSON.stringify(...)`: a gaveta **só guarda texto**. O `JSON.stringify` "**empacota**" a lista num texto (JSON é um jeito padrão de escrever listas e caixas como texto). É como **dobrar uma roupa** para caber na gaveta.
+- `localStorage.setItem(CHAVE, ...)`: **guarda** o texto na gaveta "souin-ficha". Se já tinha algo, substitui.
+- `try { ... } catch (erro) { }`: "**tente** fazer isto; **se der erro**, não quebre o app". Em alguns casos o navegador não deixa guardar (celular sem espaço, aba anônima). Aí o app continua funcionando, só não guarda.
+- O `salvar()` é chamado **no fim do `aoMudar`**, ou seja, **a cada mudança**.
+
+**2. Colocar de volta (quando o app abre)**
+```js
+respostas = JSON.parse(localStorage.getItem(CHAVE)) || [];
+```
+- `localStorage.getItem(CHAVE)`: **pega** o texto da gaveta.
+- `JSON.parse(...)`: "**desempacota**" o texto de volta numa lista. É **desdobrar a roupa**.
+- `|| []`: se a gaveta estiver vazia (primeira vez), usa uma lista vazia (`[]`).
+- Fica dentro de um `try/catch`, porque se o texto estiver estragado o `JSON.parse` dá erro.
+
+```js
+var quantosRemedios = respostas.filter(function (resposta) {
+  return resposta[0] === "remedio-nome";
+}).length;
+for (var i = 1; i < quantosRemedios; i++) adicionarRemedio();
+```
+- **Antes** de preencher, conta quantos remédios foram guardados. `resposta[0]` é o **nome** do par (a posição 0) e `resposta[1]` é o **valor** (a posição 1).
+- Se eram 2 remédios, a tela só tem 1 linha. O `for` começa do 1 e **cria as linhas que faltam**. Sem isso, o segundo remédio não teria onde ser colocado.
+- Para isso, transformei o botão "+ Adicionar outro remédio" numa **receita reaproveitável**, a `adicionarRemedio()`. Agora ela é usada pelo botão **e** pelo carregar.
+
+```js
+if (campos[0].type === "checkbox" || campos[0].type === "radio") {
+  campos.forEach(function (campo) {
+    if (campo.value === valor) campo.checked = true;
+  });
+} else {
+  var posicao = usados[nome] || 0;
+  if (campos[posicao]) campos[posicao].value = valor;
+  usados[nome] = posicao + 1;
+}
+```
+- Para cada par guardado, procura os campos com aquele `name`.
+- **Se forem opções** (checkbox ou radio): marca a que tem **o mesmo texto** (`campo.value === valor`).
+- **Se forem campos de escrever**: coloca o texto no campo. Mas tem 2 campos "remedio-nome"! O `usados` é um **caderninho** que anota quantos de cada nome já foram usados: o 1º "remedio-nome" vai no 1º campo (posição 0), o 2º no 2º (posição 1)... É como distribuir **cartas em ordem**, uma para cada lugar.
+- No fim, `contarPartes()` atualiza a barra e os ícones verdes.
+- `carregar();`: a receita roda **uma vez, quando o app abre**.
+
+**3. O recadinho**
+```js
+function mostrarRecado(texto) {
+  recado.textContent = texto;
+  recado.classList.add("recado--visivel");
+  clearTimeout(relogioRecado);
+  relogioRecado = setTimeout(function () {
+    recado.classList.remove("recado--visivel");
+  }, 2500);
+}
+```
+- Escreve o texto e liga a classe que **mostra** o recado (o CSS faz ele subir e aparecer).
+- `setTimeout(..., 2500)`: um **despertador**. "Daqui a 2500 milissegundos (2,5 segundos), tire a classe". Aí o recado some.
+- `clearTimeout(relogioRecado)`: se a pessoa tocar duas vezes seguidas, **desliga o despertador antigo** antes de ligar um novo. Senão, o primeiro despertador apagaria o segundo recado antes da hora.
+
+**4. Apagar**
+```js
+if (!confirm("Apagar toda a ficha deste celular?")) return;
+localStorage.removeItem(CHAVE);
+ficha.reset();
+while (listaRemedios.children.length > 1) {
+  listaRemedios.lastElementChild.remove();
+}
+```
+- `confirm(...)`: abre a janelinha do celular com **OK** e **Cancelar**. Se a pessoa cancelar, o `!` ("não") faz o `return` parar tudo aqui. Assim, ninguém apaga a ficha por um toque sem querer.
+- `localStorage.removeItem(CHAVE)`: **esvazia a gaveta**.
+- `ficha.reset()`: volta **todos os campos** do formulário para vazio, de uma vez.
+- `while (...)`: `while` é "**enquanto**". "**Enquanto** tiver mais de 1 linha de remédio, tire a última". Ele repete até sobrar só uma.
+
+**O caminho:** a pessoa marca "Febre" → o `aoMudar` roda → conta as partes → `salvar()` → o `FormData` lê a ficha → o `JSON.stringify` empacota → o `localStorage` guarda. **No outro dia**, ela abre o app → o `carregar()` pega a gaveta → desempacota → cria as linhas de remédio → coloca cada resposta no lugar → a barra mostra quanto já está preenchido.
+
+### O que aprendi (e os erros no caminho)
+- **Testei como uma pessoa usaria:**
+  - Preenchi nome, idade, sangue, queixa, 2 remédios, "Não tenho" (alergia) e o telefone, toquei em "Salvar ficha" e vi o recadinho.
+  - **Fechei e abri o app de novo**: tudo voltou, inclusive as **2 linhas de remédio** com "1x ao dia" e "2x ao dia". A barra mostrou "6 de 10" antes e "6 de 10" depois.
+  - O resumo usou a ficha guardada para escrever a anamnese.
+  - **Salva sozinha:** marquei "Tosse" sem tocar em salvar, recarreguei, e ela continuava marcada.
+  - **Apagar:** cancelando, nada mudou. Confirmando, tudo foi limpo e a gaveta ficou vazia (mesmo depois de abrir de novo).
+  - Nenhum erro de JavaScript.
+- **Um "erro" que era do meu teste:** a contagem apareceu como "Pergunta 3 de 5", porque o teste leu a barra **da conversa**, que tem o mesmo nome de classe (`progresso__texto`). Quando apontei para a barra **da ficha**, o número estava certo. **Nomes iguais em lugares diferentes confundem: na hora de procurar, digo de onde.**
+- **Limite que vale saber:** se a pessoa **limpar os dados do navegador** ou trocar de celular, a ficha some, porque ela só existe naquele aparelho. É o preço de não ter login, e foi uma escolha minha.
+
+---
+
+## 16/12/2026 — Ficha salva também no computador (Live Server) (pedido meu)
+
+### O problema
+O PC também vai ser usado de exemplo na apresentação, mas pelo **Live Server** a ficha parecia não salvar.
+
+### O que descobri
+- O salvamento **já funcionava no computador**. Testei abrindo o site, clicando em "Abrir o app", preenchendo e abrindo de novo: a ficha voltou.
+- A causa era outra: o navegador guarda a "gaveta" (`localStorage`) **separada para cada endereço**. E, no endereço, **conta até o número da porta** (o número depois dos dois-pontos, como em `127.0.0.1:5500`).
+- O Live Server usa a porta **5500**, mas, **se ela estiver ocupada** (por exemplo, por outra janela do VS Code com o Live Server ligado), ele pula para a **5501, 5502...** Com outra porta, o navegador acha que é **outro site**, com outra gaveta, e a ficha "some".
+- Provei com um teste: liguei um servidor na porta 5599, salvei "Maria Live", desliguei e liguei de novo **na mesma porta**, e a ficha **voltou**. Liguei na porta **5600**, e a ficha veio **vazia**.
+- É como ter **dois armários iguais em salas diferentes**: o que guardei no armário da sala 5500 não aparece no da sala 5501.
+
+### Onde mudou
+- `.vscode/settings.json` (**arquivo novo**, só deste projeto):
+```json
+{
+  "liveServer.settings.port": 5500,
+  "liveServer.settings.host": "127.0.0.1"
+}
+```
+- `port: 5500`: o Live Server **sempre** usa a porta 5500, então o endereço não muda.
+- `host: "127.0.0.1"`: sempre o mesmo "nome" de endereço. Cuidado: `localhost:5500` e `127.0.0.1:5500` levam para o mesmo lugar, mas **para o navegador são endereços diferentes**, com gavetas diferentes.
+
+### O que aprendi
+- **Antes de mudar o código, testar para achar a causa de verdade.** O código estava certo, e o problema estava no endereço.
+- Se o Live Server disser que a **porta 5500 está ocupada**, é porque outro Live Server está ligado. Para desligar, clique em **"Port: 5500"** na barra azul de baixo do VS Code, na janela onde ele estiver ligado.
+- Na apresentação, abrir sempre **pelo mesmo endereço**: `http://127.0.0.1:5500/app.html`. Depois de publicado na HostGator, o endereço vai ser sempre o mesmo, então esse problema some.
+
+---
+
+## 16/12/2026 — O QR Code agora abre o PDF (decidido por mim)
+
+### Por que mudei
+Antes, o QR Code levava o **texto** do resumo dentro dele. Quem lia com a câmera via só um texto corrido, e não o PDF.
+**Eu queria outra coisa:** apontar a câmera e **abrir o PDF** na hora. Decidi também que, para isso, **os dados podem sair do celular**.
+
+Eu tinha duas opções:
+- **A:** guardar cada PDF num servidor (na HostGator, com PHP) e o QR levar o endereço dele. Problema: eu passaria a guardar dados de saúde de outras pessoas.
+- **B (a que eu escolhi):** o QR leva um **link com os dados dentro dele**. Quem lê abre uma página do Souin, e essa página **monta o PDF no celular de quem leu**. **Nada fica guardado em servidor nenhum.**
+
+### Onde mudou
+- `js/pdf-resumo.js` (**arquivo novo**): as peças que o app e a página nova usam juntos: o QR Code, o "pacote" (os dados que vão dentro do link) e o desenho do PDF. Eu tirei essas partes do `resumo.js` e coloquei aqui, para o PDF sair **igualzinho** nos dois lugares.
+- `js/resumo.js`: o QR agora leva o **link**, e não mais o texto. A função antiga `textoDoQR` saiu.
+- `pdf.html` (**página nova**): é a página que o QR abre. Ela mostra o lugar, a anamnese e o contato, e tem os botões **"Abrir PDF"** e **"Baixar PDF"**. No computador, mostra também a **prévia do PDF** na própria tela.
+- `css/pdf.css` (**novo**): o visual da página nova, com as mesmas cores do app. A caixa do lugar muda de cor (casa, UBS, UPA, emergência).
+- `js/pdf-pagina.js` (**novo**): o script da página nova.
+- `app.html`:
+  - entrou `<script src="js/pdf-resumo.js" defer></script>`, **depois** das bibliotecas e **antes** do `resumo.js` (a ordem importa: quem usa uma peça tem que vir depois de quem cria a peça);
+  - a dica embaixo do QR virou: "Com a câmera do celular, eles abrem o PDF do seu resumo";
+  - a nota do fim virou: "Nada fica guardado em servidor: os dados vão só dentro do link do QR Code, e o PDF é montado no celular de quem lê."
+- `pdf.html` tem duas linhas de proteção no `<head>`:
+  - `<meta name="robots" content="noindex, nofollow">`: pede ao Google para **não mostrar** essa página nas buscas;
+  - `<meta name="referrer" content="no-referrer">`: se alguém clicar num link saindo dela, o outro site **não fica sabendo** de onde a pessoa veio.
+
+### O caminho completo (do celular da paciente até a recepção)
+1. A paciente toca em **"Gerar resumo para a unidade"**.
+2. O app junta os dados: data, lugar indicado, anamnese e contato.
+3. O app **empacota** esses dados: transforma em texto, **comprime** (deixa menor) e troca por letras que podem ir num link.
+4. O app monta o link: `.../pdf.html#zXXXXXXX...` (o pacote vai **depois do `#`**).
+5. O QR Code guarda esse link.
+6. Na recepção, alguém aponta a câmera. O celular abre o link.
+7. A página `pdf.html` pega o que vem depois do `#`, **desempacota** e monta o PDF **ali, naquele celular**.
+
+**Por que o `#` é tão importante:** a parte do link que vem **depois do `#`** **nunca é enviada ao servidor**. O navegador pede ao servidor só a página `pdf.html`; os dados ficam no celular de quem abriu. É como um envelope com um bilhete colado **do lado de dentro**: o carteiro (o servidor) leva o envelope, mas não lê o bilhete.
+
+### Como funciona (JavaScript) — `js/pdf-resumo.js`
+
+#### Empacotar: dados → letras de link
+```js
+async function empacotar(dados) {
+  var texto = JSON.stringify(dados);
+  var bytes;
+  var tipo;
+  if (window.CompressionStream) {
+    var fluxo = new Blob([texto]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+    bytes = new Uint8Array(await new Response(fluxo).arrayBuffer());
+    tipo = "z"; // z = comprimido
+  } else {
+    bytes = new TextEncoder().encode(texto);
+    tipo = "t"; // t = texto sem comprimir (navegador antigo)
+  }
+  var binario = "";
+  bytes.forEach(function (byte) {
+    binario += String.fromCharCode(byte);
+  });
+  return tipo + btoa(binario).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+```
+Linha por linha:
+- `async function empacotar(dados)`: cria a receita "empacotar", que recebe os `dados`. A palavra **`async`** avisa: "esta receita tem uma parte que **demora um pouquinho**". É como colocar roupa na máquina: você aperta o botão e **espera** terminar antes de estender.
+- `var texto = JSON.stringify(dados);`: transforma a "caixa de dados" (o objeto) num **texto só**. Por exemplo: `{"data":"16/12/2026","lugar":{...},"anamnese":"Paciente Maria..."}`.
+- `var bytes;` e `var tipo;`: criam duas gavetas vazias, que vão ser preenchidas logo abaixo.
+- `if (window.CompressionStream) {`: pergunta: "este navegador sabe **comprimir**?". Quase todos os navegadores novos sabem.
+- `new Blob([texto])`: coloca o texto dentro de um "pacotinho de arquivo" (um **Blob**).
+- `.stream()`: transforma o pacotinho numa **esteira**, por onde os pedaços vão passando.
+- `.pipeThrough(new CompressionStream("deflate-raw"))`: faz a esteira passar por uma **máquina de compressão**. O `"deflate-raw"` é o tipo de compressão (o mesmo jeito que o `.zip` usa). É como **embalar a vácuo**: o conteúdo é o mesmo, mas ocupa menos espaço.
+- `await new Response(fluxo).arrayBuffer()`: o **`await`** quer dizer "**espere** a esteira terminar". No fim, pega tudo o que saiu da máquina.
+- `new Uint8Array(...)`: transforma o resultado numa **lista de números de 0 a 255** (os "bytes").
+- `tipo = "z";`: anota que o pacote foi comprimido.
+- `} else {`: se o navegador **não** souber comprimir...
+- `bytes = new TextEncoder().encode(texto);`: só transforma o texto em bytes, **sem comprimir**.
+- `tipo = "t";`: anota que o pacote **não** foi comprimido.
+- `var binario = "";` e o `bytes.forEach(...)`: passa por cada número da lista e troca por uma "letra" (`String.fromCharCode` = "me dê a letra deste número"). Precisa disso porque a próxima ferramenta (`btoa`) só aceita letras.
+- `btoa(binario)`: transforma em **base64**, um jeito de escrever qualquer coisa usando só letras, números, `+`, `/` e `=`.
+- `.replace(/\+/g, "-")`: troca todo `+` por `-`. O `/\+/g` é uma "busca": `\+` quer dizer "o sinal de mais de verdade", e o `g` quer dizer "**todos**, não só o primeiro".
+- `.replace(/\//g, "_")`: troca toda `/` por `_`. Num link, a `/` e o `+` têm outros significados e podem confundir o navegador.
+- `.replace(/=+$/, "")`: apaga os `=` do **final** (o `$` quer dizer "no fim"). Eles não fazem falta.
+- `return tipo + ...`: devolve o pacote pronto, começando com `z` ou `t`. Esse jeito de escrever chama **base64url** (base64 "de link").
+
+#### Desempacotar: o caminho de volta
+```js
+async function desempacotar(pacote) {
+  var tipo = pacote.charAt(0);
+  var binario = atob(pacote.slice(1).replace(/-/g, "+").replace(/_/g, "/"));
+  var bytes = Uint8Array.from(binario, function (letra) {
+    return letra.charCodeAt(0);
+  });
+  var texto;
+  if (tipo === "z") {
+    var fluxo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    texto = await new Response(fluxo).text();
+  } else {
+    texto = new TextDecoder().decode(bytes);
+  }
+  return JSON.parse(texto);
+}
+```
+- `pacote.charAt(0)`: pega a **primeira letra** (`z` ou `t`), para saber se tem que descomprimir.
+- `pacote.slice(1)`: pega **o resto**, sem a primeira letra.
+- `.replace(/-/g, "+").replace(/_/g, "/")`: desfaz as trocas (volta o `-` para `+` e o `_` para `/`).
+- `atob(...)`: o contrário do `btoa`: de base64 volta para "letras-bytes".
+- `Uint8Array.from(binario, function (letra) { return letra.charCodeAt(0); })`: volta cada letra para o número dela.
+- `if (tipo === "z")`: se estava comprimido, passa pela máquina **ao contrário** (`DecompressionStream`), como abrir o saco a vácuo. O `.text()` devolve o texto.
+- `else`: se não estava comprimido, só lê os bytes como texto.
+- `return JSON.parse(texto);`: transforma o texto de volta na "caixa de dados".
+
+#### O link
+```js
+function linkDoPDF(pacote) {
+  return new URL("pdf.html#" + pacote, location.href).href;
+}
+```
+- `location.href`: o endereço da página onde estou agora (o `app.html`).
+- `new URL("pdf.html#" + pacote, location.href)`: monta um endereço **ao lado** do app. Se o app está em `https://meusite.com/app.html`, vira `https://meusite.com/pdf.html#z...`. Por isso funciona igual no meu PC e, depois, na HostGator.
+- `.href`: pega o endereço pronto, como texto.
+
+### Como funciona (JavaScript) — `js/resumo.js` (o que mudou)
+```js
+async function montarResumo() {
+  var lido = lerTudo();
+  var dados = { data: lido.data, lugar: lido.lugar, anamnese: lido.anamnese, contato: lido.contato };
+  var link = linkDoPDF(await empacotar(dados));
+  var qr = criarQR(link);
+  atual = { dados: dados, qr: qr, link: link };
+  ...
+}
+```
+- `montarResumo` virou **`async`**, porque agora espera o `empacotar` terminar.
+- `var dados = {...}`: separa **só o que vai para o PDF**. O `fichaVazia` (que serve só para a tela) não entra no link.
+- `await empacotar(dados)`: espera o pacote ficar pronto. Depois, `linkDoPDF(...)` monta o link.
+- `criarQR(link)`: o QR guarda o **link** (antes guardava o texto inteiro).
+- `atual = {...}`: guarda o último resumo, para os botões "Compartilhar" e "Baixar" usarem.
+
+### Como funciona (JavaScript) — `js/pdf-pagina.js` (a página que o QR abre)
+```js
+function mostrarErro() {
+  document.querySelector(".folha__carregando").hidden = true;
+  document.querySelector(".folha__erro").hidden = false;
+}
+
+async function abrirResumo() {
+  var pacote = location.hash.slice(1);
+  if (!pacote) return mostrarErro();
+
+  var dados;
+  try {
+    dados = await desempacotar(pacote);
+  } catch (erro) {
+    return mostrarErro();
+  }
+
+  document.querySelector(".folha__data").textContent = "Feito em " + dados.data;
+  document.querySelector(".folha__lugar").classList.add("folha__lugar--" + dados.lugar.nivel);
+  document.querySelector(".folha__titulo").textContent = dados.lugar.titulo;
+  document.querySelector(".folha__unidade").textContent = dados.lugar.unidade;
+  document.querySelector(".folha__anamnese").textContent =
+    dados.anamnese || "A pessoa não preencheu a ficha.";
+  if (dados.contato) {
+    document.querySelector(".folha__contato").textContent = dados.contato;
+    document.querySelector(".folha__bloco--contato").hidden = false;
+  }
+
+  var pdf = criarPDF(dados, criarQR(location.href));
+  var endereco = URL.createObjectURL(pdf.output("blob"));
+  document.querySelector('[data-pdf="abrir"]').href = endereco;
+  document.querySelector('[data-pdf="baixar"]').href = endereco;
+  document.querySelector(".folha__previa").src = endereco;
+
+  document.querySelector(".folha__carregando").hidden = true;
+  document.querySelector(".folha__conteudo").hidden = false;
+}
+
+abrirResumo();
+```
+O caminho:
+- `mostrarErro()`: esconde o "Abrindo o resumo…" e mostra a mensagem de erro. É a "placa de **desvio**", usada quando algo dá errado.
+- `location.hash`: é a parte do endereço **a partir do `#`** (ex.: `#zXXXX`). O `.slice(1)` tira o próprio `#` e fica só o pacote.
+- `if (!pacote) return mostrarErro();`: o `!` quer dizer "**não**". Se **não** tem pacote (alguém abriu `pdf.html` sozinho), mostra o erro e **para** ali (o `return` encerra a receita).
+- `try { ... } catch (erro) { ... }`: "**tente** fazer isto; se **der errado**, faça aquilo". Se o link veio cortado ou estragado, o `desempacotar` dá erro, e o `catch` mostra a mensagem em vez de a página travar. É como provar o leite antes de pôr no café: se estiver estragado, você não usa.
+- As linhas com `textContent`: colocam cada informação no lugar certo da tela. Uso **`textContent`** (e não `innerHTML`) porque os dados vêm de um link, que qualquer pessoa pode montar. Com `textContent`, se alguém colocar um código escondido no link, ele aparece **como texto** e **não é executado**.
+- `classList.add("folha__lugar--" + dados.lugar.nivel)`: coloca a classe da cor. Se o nível for `ubs`, vira `folha__lugar--ubs`, e o CSS pinta de azul.
+- `dados.anamnese || "A pessoa não preencheu a ficha."`: o `||` quer dizer "**ou então**". Se a anamnese estiver vazia, usa a frase de reserva.
+- `if (dados.contato)`: só mostra o cartão do contato **se existir** contato.
+- `criarPDF(dados, criarQR(location.href))`: monta o PDF **com a mesma função do app**. O QR que vai no PDF é o **próprio link desta página**. Assim, se a unidade **imprimir** o PDF, o QR do papel abre tudo de novo.
+- `pdf.output("blob")`: pede ao jsPDF o PDF pronto como "pacotinho de arquivo".
+- `URL.createObjectURL(...)`: dá um **endereço temporário** para esse arquivo, que só existe **neste aparelho** e enquanto a página estiver aberta (começa com `blob:`). É como uma **senha de guarda-volumes**: serve para pegar o arquivo, mas só ali.
+- As três linhas seguintes colocam esse endereço no botão **"Abrir PDF"**, no botão **"Baixar PDF"** (que tem `download="resumo-souin.pdf"` no HTML, por isso baixa em vez de abrir) e na **prévia** (o `iframe`, a "janelinha" que mostra o PDF no computador).
+- No fim, esconde o "Abrindo…" e mostra o conteúdo.
+- `abrirResumo();`: a última linha **liga** tudo assim que a página carrega.
+
+### Testes que fiz
+- Preenchi uma ficha fictícia (Maria Teste, 68 anos, O+), gerei o resumo e **li o QR com um leitor de QR de verdade**: o texto lido era **exatamente o link**.
+- O link ficou com uns **500 caracteres** (graças à compressão) e o QR ficou com **85 a 89 quadradinhos por lado**. Ainda lê com a imagem bem reduzida (150 px).
+- Abri o link num navegador "limpo" (como se fosse o celular da recepção, sem a ficha salva): a página mostrou a **mesma anamnese**, o lugar (com a cor azul da UBS) e o contato.
+- O **"Baixar PDF"** baixou um PDF de **1 página** com o nome e os remédios.
+- No computador, a **prévia do PDF** aparece na tela.
+- Link estragado (`pdf.html#zQUEBRADO`) e página sem dados: as duas mostram a **mensagem de erro**, sem travar.
+- Testei abrindo direto pelo arquivo e por um servidor local: **funcionou nos dois**, sem nenhum erro de JavaScript.
+
+### O que aprendi (e os erros no caminho)
+- **A parte do link depois do `#` não vai para o servidor.** Foi o que permitiu levar os dados sem guardar nada.
+- **Comprimir** deixa o link bem menor, e link menor = QR com menos quadradinhos = mais fácil de ler com a câmera.
+- **`async` e `await`**: servem para "esperar" uma tarefa que demora, sem travar a página.
+- **Separar o que é usado em dois lugares num arquivo só** (`pdf-resumo.js`): se eu mudar o desenho do PDF, muda no app **e** na página do QR ao mesmo tempo.
+- **A ordem dos `<script>` importa:** o `pdf-resumo.js` tem que vir antes do `resumo.js` e do `pdf-pagina.js`, que usam as peças dele.
+- Erro que conferi: o arquivo foi escrito por um programa, e eu tive medo de as barras das buscas (`/\+/g`) terem saído dobradas. Conferi, e estavam certas.
+- ⚠️ **Limite importante:** o QR só abre o PDF **em outro celular** depois que o site estiver **publicado na HostGator**. Hoje o link aponta para o meu computador (`127.0.0.1` ou `file:///`), e outro celular não enxerga o meu PC. No PC, dá para testar copiando o link.
+- ⚠️ **Cuidado de privacidade:** agora **quem tiver o link** vê os dados. Por isso a página não aparece no Google (`noindex`), e a nota do app avisa que os dados vão dentro do link. A pessoa só deve mostrar o QR na unidade de saúde.
+
+---
+
+## 16/12/2026 — Primeiro commit do app novo (pedido meu)
+
+### O que fiz
+- Juntei num commit tudo o que foi feito desde a primeira versão: o app novo (`app.html`), a ficha, as queixas com a anamnese, o mapa, o resumo em PDF com QR Code, a página `pdf.html` e o topo novo do site.
+- Antes do commit, conferi se algum arquivo do projeto falava de assistente ou de ferramenta de programação. Tirei essas frases dos planos em `docs/`.
+- Uma pasta de ferramenta que fica no meu computador agora é ignorada pelo git **só aqui**, no arquivo `.git/info/exclude`, que não vai para o repositório. Por isso apaguei o `.gitignore`.
+
+### O que aprendi
+- O `.gitignore` vai **junto** com o projeto para o GitHub, e qualquer pessoa pode ler. Já o `.git/info/exclude` faz a mesma coisa (manda o git ignorar arquivos), mas fica **só no meu computador**.
+- **Commit** é como tirar uma **foto** do projeto naquele momento: se algo quebrar depois, dá para voltar para a foto.
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
     - **Souin**: "saúde em dia"
     - **Suade**: "sua saúde"
     - **Soude**: "só saúde"
-  - Outras opções: Pra Onde Vou?, Acolhe, Rumo Saúde, Bússola SUS
+  - Opções que **não gostei**: Pra Onde Vou?, Acolhe, Rumo Saúde, Bússola SUS, Certim, Cuidin, Saudê, Triá, Postin, Calminha, Colo, Chazinho, Sintô, Norte, Trilha, Lugar Certo, Aondi
+  - Ainda sem resposta: Vya, Sana, Aura, Elo, Dona Cida, Nina, Zuzu, E Agora?, Vou ou Não Vou?, Preciso Ir?
+- [x] Refazer o visual (virou o estilo do meu portfólio)
+- [ ] **Hoje à noite (16/12): ajustar o HTML e o CSS** (decidi ajustar **todos** estes):
+  - [x] Trocar a faixa vermelha do 192 por um **topo igual ao do portfólio**: logo à esquerda e botão em pílula "Emergência 192" à direita
+  - [ ] Trocar o desenho do topo (ainda com cara infantil) por **cartões flutuando com ícones**, no estilo das janelinhas do portfólio
+  - [ ] **No computador:** texto à esquerda e ilustração à direita, em vez de uma coluna estreita no meio
+  - [x] **Telas de pergunta:** dar mais vida (um elemento visual) e deixar o "Voltar" fácil de achar
+  - [x] **Rodapé:** acabar com o espaço vazio grande antes dele
+  - [ ] Ver se tiro o 2º parágrafo do topo, que repete o passo 03
+- [ ] **URGENTE: na conversa, "Sim, tem alguma dessas" tem que levar para a EMERGÊNCIA (192)**, e não para "Procure a UBS"
+- [ ] Testar o visual novo e as animações no meu celular e ir ajustando
+- [x] **Ficha: salvar de verdade** no celular (`localStorage`) e fazer o "Apagar ficha" funcionar — feito em 16/12
+- [ ] **Números úteis** na tela inicial, para tocar e ligar (deixei para depois)
+  - 192 SAMU (urgência médica), 193 Bombeiros (acidentes e resgate), 188 CVV (apoio emocional, 24h), 136 Disque Saúde (dúvidas sobre o SUS)
+- [ ] **Triagem por áudio, para idosos e pessoas que não sabem ler** (ideia minha)
+  - Problema: formulário com muito texto afasta idosos e quem tem pouco estudo.
+  - Solução: a pessoa **fala** e o app transforma a voz em texto (pode ser pelo WhatsApp), ou uma tela só com **ícones simples**.
+- [x] **Resumo para levar à UBS/UPA, com QR Code** (ideia minha) — feito em 16/12: tela de resumo + PDF + QR Code
+  - Problema: a pessoa responde tudo em casa, chega no posto e tem que repetir tudo para o enfermeiro.
+  - Solução: no fim, o app gera um **QR Code** com um resumo organizado (no estilo **SOAP**, o jeito que os profissionais de saúde anotam: o que a pessoa sente, o que se observa, a avaliação e o plano). Na recepção, leem em segundos.
+  - **Como eu quero que funcione (decidido por mim, 16/12):** a pessoa termina a conversa com a Annie → aparece na tela dela um **PDF** com QR Code → ela **imprime** ou **compartilha no WhatsApp**, se quiser.
+  - O PDF mostra **só o lugar indicado para ela naquele momento** (ex.: "UBS Jardim das Flores"), e não a lista de todos os lugares. Junto vão o **motivo da consulta** e a **ficha**.
+- [ ] **Tela de "login" com a minha ficha de saúde** (ideia minha)
+  - A pessoa preenche uma vez as informações importantes: **tipo sanguíneo**, **alergia a remédio**, remédios que toma, doenças (diabetes, pressão alta...) e um contato de emergência.
+  - Essas informações entram no **PDF** gerado junto com o **QR Code** (ideia de cima). Na UBS ou na UPA, o profissional já recebe tudo pronto.
+  - Pontos para pensar antes de fazer:
+    - Informação de saúde é **dado sensível** pela LGPD (a lei de proteção de dados). **Decidido por mim: todos os exemplos vão ser fictícios.**
+    - **Decidido por mim: a ficha fica salva só no celular da pessoa** (com `localStorage`), sem login e sem senha. Escolhi o jeito mais fácil.
+      - Correção do que eu achava: a HostGator **tem** PHP e banco de dados MySQL, então login de verdade até seria possível. Mas seria preciso aprender PHP e segurança de senha, e eu passaria a guardar dados de saúde de outras pessoas (responsabilidade grande pela LGPD). Não cabe até 21/12.
+      - Vantagem para a apresentação: "seus dados de saúde **não ficam guardados em servidor nenhum**".
+      - O **PDF** é gerado pelo próprio navegador, com uma biblioteca grátis. **Mudança (16/12, decidido por mim):** o **QR Code** agora leva um **link com os dados dentro**, e esse link **abre o PDF** no celular de quem lê. Os dados saem do celular só dentro do link, sem banco de dados.
+    - Hoje a tela inicial diz "anônima" e "nada fica salvo". Quando a ficha existir, esses textos precisam mudar. Por exemplo: "sua ficha fica só no seu celular".
+    - A ficha tem que ser **opcional**: quem não quiser preencher continua usando o app normalmente.
+- [ ] **Movimento das unidades de verdade** (decidido por mim)
+  - Hoje o "Tranquila agora", o "Movimento médio" e o "Cheia agora" do mapa são **fictícios**, só para mostrar a tela.
+  - **Decidido por mim:** no futuro, esse dado viria do **sistema de senhas** das unidades, que já sabe quantas pessoas estão esperando. O app leria o número sozinho, sem ninguém da unidade precisar atualizar.
+  - Cuidados que aprendi:
+    - **UPA e pronto-socorro** quase sempre têm senha e classificação de risco (as pulseiras de cor), então funciona bem.
+    - **UBS** trabalha muito com **consulta agendada**. Lá o dado útil seria outro, como "tem vaga para hoje?".
+    - **Cada cidade usa um sistema diferente**, então a ligação teria que ser feita **cidade por cidade, em parceria com a prefeitura**.
+  - Outras formas que existem (para comparar na apresentação): a própria unidade aperta um botão "tranquila/cheia", as pessoas contam quanto esperaram (como o Waze) e uma estimativa pelos horários de pico de antes.
+  - Frase para a apresentação: *"No futuro, o movimento viria do sistema de senhas das unidades, em parceria com cada prefeitura."*
+- [ ] **Ligar o resultado ao mapa da rede local** (ideia minha)
+  - Problema: o app diz "procure atendimento", mas não diz **onde**.
+  - Solução: cruzar a gravidade com as unidades próximas. Caso leve (verde): agendar na UBS do bairro. Caso médio (amarelo/laranja): mostrar a UPA mais perto com **menos espera**. Combina com o item "Unidades por perto" do dia 18/12.
 - [ ] Revisar o roteiro das perguntas e os textos dos resultados
 - [ ] 17/12: testar todos os caminhos e ajustar a triagem
 - [ ] 18/12: "Unidades por perto" com dados **fictícios** (horário e "movimento agora")
 - [ ] 19/12: virar app instalável (PWA: manifest e service worker) e testar no celular
 - [ ] 20/12: publicar na HostGator e criar o repositório público no GitHub
+- [ ] Depois de publicar: **testar o QR Code com outro celular** (ele só abre o PDF em outro aparelho quando o site estiver na internet)
 - [ ] 20/12: escrever a descrição da entrega (problema, como ajuda, relevância, tecnologias)
 - [ ] 21/12: revisar tudo e enviar o e-mail para comunidade.techgirls@gmail.com

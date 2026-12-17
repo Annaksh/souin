@@ -1,0 +1,1477 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#314C3B" />
+    <meta
+      name="description"
+      content="No Souin, a Annie conversa com você e ajuda a achar o lugar certo para ser atendido: em casa, na UBS, na UPA ou na emergência."
+    />
+    <title>Souin: o lugar certo para ser atendido</title>
+    <link rel="icon" href="img/icone.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <script src="js/ficha.js" defer></script>
+    <!-- bibliotecas grátis (copiadas aqui para funcionar sem internet) -->
+    <script src="js/vendor/qrcode.js" defer></script>
+    <script src="js/vendor/jspdf.umd.min.js" defer></script>
+    <script src="js/pdf-resumo.js" defer></script>
+    <script src="js/resumo.js" defer></script>
+  </head>
+
+  <body class="app">
+    <!-- Desenhos da Annie (copiado igual em app.html e index.html até o annie.js existir) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="annie-base" viewBox="0 0 200 220">
+        <path
+          d="M52 102 C48 56 74 42 100 42 C126 42 152 56 148 102 L152 150 Q134 160 124 142 L76 142 Q66 160 48 150 Z"
+          fill="#E0B95C"
+        />
+        <rect x="88" y="128" width="24" height="30" fill="#E8BFA0" />
+        <path
+          d="M28 220 C30 172 60 152 100 152 C140 152 170 172 172 220 Z"
+          fill="#6D8C73"
+        />
+        <path
+          d="M62 160 Q100 196 138 160 Q128 150 100 150 Q72 150 62 160 Z"
+          fill="#4C6B55"
+        />
+        <path
+          d="M88 172 L86 198 M112 172 L114 198"
+          stroke="#F7F3EA"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+        <ellipse cx="100" cy="100" rx="40" ry="45" fill="#F6D5BC" />
+        <path
+          d="M60 96 C58 62 80 52 100 52 C120 52 142 62 140 96 Q130 84 120 88 Q110 80 100 88 Q90 80 80 88 Q70 84 60 96 Z"
+          fill="#E9C46A"
+        />
+        <path
+          d="M100 110 q-2 6 2 7"
+          stroke="#D9A88A"
+          stroke-width="2"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </symbol>
+      <symbol id="annie-alegre" viewBox="0 0 200 220">
+        <use href="#annie-base" />
+        <ellipse cx="78" cy="119" rx="7" ry="4" fill="#F4A6A0" opacity=".6" />
+        <ellipse cx="122" cy="119" rx="7" ry="4" fill="#F4A6A0" opacity=".6" />
+        <g class="olhos">
+          <ellipse cx="84" cy="106" rx="7" ry="8" fill="#fff" />
+          <circle cx="84" cy="107" r="5.5" fill="#3B82F6" />
+          <circle cx="84" cy="107" r="2.6" fill="#1E293B" />
+          <circle cx="86" cy="104.5" r="1.6" fill="#fff" />
+          <ellipse cx="116" cy="106" rx="7" ry="8" fill="#fff" />
+          <circle cx="116" cy="107" r="5.5" fill="#3B82F6" />
+          <circle cx="116" cy="107" r="2.6" fill="#1E293B" />
+          <circle cx="118" cy="104.5" r="1.6" fill="#fff" />
+        </g>
+        <path
+          d="M76 93 Q84 88 92 92 M108 92 Q116 88 124 93"
+          stroke="#C99A3E"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <path d="M89 123 Q100 136 111 123 Z" fill="#B5524F" />
+        <path
+          d="M92 124 Q100 127 108 124"
+          stroke="#fff"
+          stroke-width="2"
+          fill="none"
+        />
+      </symbol>
+      <symbol id="annie-atenta" viewBox="0 0 200 220">
+        <use href="#annie-base" />
+        <g class="olhos">
+          <ellipse cx="84" cy="106" rx="7" ry="8" fill="#fff" />
+          <circle cx="84" cy="107" r="5.5" fill="#3B82F6" />
+          <circle cx="84" cy="107" r="2.6" fill="#1E293B" />
+          <circle cx="86" cy="104.5" r="1.6" fill="#fff" />
+          <ellipse cx="116" cy="106" rx="7" ry="8" fill="#fff" />
+          <circle cx="116" cy="107" r="5.5" fill="#3B82F6" />
+          <circle cx="116" cy="107" r="2.6" fill="#1E293B" />
+          <circle cx="118" cy="104.5" r="1.6" fill="#fff" />
+        </g>
+        <path
+          d="M76 92 Q84 94 92 89 M108 89 Q116 94 124 92"
+          stroke="#C99A3E"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <path
+          d="M92 127 Q100 124 108 127"
+          stroke="#B5524F"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </symbol>
+      <symbol id="annie-calma" viewBox="0 0 200 220">
+        <use href="#annie-base" />
+        <ellipse cx="78" cy="119" rx="7" ry="4" fill="#F4A6A0" opacity=".45" />
+        <ellipse cx="122" cy="119" rx="7" ry="4" fill="#F4A6A0" opacity=".45" />
+        <path
+          d="M77 107 Q84 112 91 107 M109 107 Q116 112 123 107"
+          stroke="#1E293B"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <path
+          d="M76 94 Q84 91 92 93 M108 93 Q116 91 124 94"
+          stroke="#C99A3E"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <path
+          d="M92 125 Q100 130 108 125"
+          stroke="#B5524F"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </symbol>
+      <symbol id="logo-souin" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="18" fill="#314c3b" />
+        <text
+          x="9"
+          y="43"
+          fill="#f7f3ea"
+          font-family="DM Sans, Arial, sans-serif"
+          font-size="30"
+          font-weight="700"
+          letter-spacing="-1"
+        >
+          SU
+        </text>
+        <circle cx="52" cy="40" r="4.5" fill="#92aa97" />
+      </symbol>
+    </svg>
+
+    <!-- animação de entrada: a logo cai, balança e o nome aparece -->
+    <div class="splash" aria-hidden="true">
+      <svg class="splash__logo" viewBox="0 0 64 64">
+        <use href="#logo-souin" />
+      </svg>
+      <p class="splash__nome">Souin<span>.</span></p>
+    </div>
+
+    <!-- Cada tela tem um endereço (#inicio, #conversa...). Por enquanto o CSS
+         mostra a tela do endereço; depois o JavaScript faz a troca. -->
+    <main class="telas">
+      <!-- 1. Primeira vez: o nome (logo depois da animação da logo) -->
+      <section class="tela tela--nome" id="nome" aria-labelledby="titulo-nome">
+        <div class="nome__chat">
+          <!-- a Annie fala: a foto dela fica do lado, como num chat -->
+          <div class="nome__annie-fala">
+            <svg
+              class="annie avatar nome__foto"
+              viewBox="0 0 200 220"
+              aria-hidden="true"
+            >
+              <use href="#annie-alegre" />
+            </svg>
+            <div class="nome__baloes">
+              <p class="balao">Oi! Eu sou a <b>Annie</b>.</p>
+              <p class="balao">
+                Sou assistente do Souin. Vou te ajudar a achar o melhor lugar
+                para você ser atendido.
+              </p>
+              <h1 class="balao" id="titulo-nome">Como posso te chamar?</h1>
+            </div>
+          </div>
+
+          <!-- a resposta da pessoa: um balão do lado direito -->
+          <form class="balao balao--eu nome__campo" action="#inicio">
+            <label class="so-leitor" for="campo-nome"
+              >Seu nome ou apelido</label
+            >
+            <input
+              id="campo-nome"
+              type="text"
+              placeholder="Seu nome"
+              autocomplete="given-name"
+            />
+            <button class="nome__seguir" type="submit" aria-label="Continuar">
+              →
+            </button>
+          </form>
+        </div>
+        <a class="nome__pular" href="#inicio">Pular</a>
+      </section>
+
+      <!-- 4. Conversa com a Annie -->
+      <section
+        class="tela tela--conversa"
+        id="conversa"
+        aria-labelledby="titulo-conversa"
+      >
+        <header class="conversa__topo">
+          <a class="voltar-redondo" href="#inicio" aria-label="Voltar"
+            ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 6-6 6 6 6" /></svg
+          ></a>
+          <svg class="annie avatar" viewBox="0 0 200 220" aria-hidden="true">
+            <use href="#annie-atenta" />
+          </svg>
+          <div>
+            <h1 id="titulo-conversa">Annie</h1>
+            <p>sua ajudante</p>
+          </div>
+          <button class="conversa__ler" type="button" aria-pressed="false">
+            🔊 Ler tudo
+          </button>
+          <!-- quanto falta: a barra enche um pouco a cada pergunta -->
+          <div class="progresso" style="--feito: 60%">
+            <span class="progresso__barra" aria-hidden="true"
+              ><span></span
+            ></span>
+            <span class="progresso__texto">Pergunta 3 de 5</span>
+          </div>
+        </header>
+
+        <div class="chat" aria-live="polite">
+          <p class="balao">Para quem é o atendimento?</p>
+          <p class="balao balao--eu">Para uma pessoa idosa (60 anos ou mais)</p>
+          <!-- a Annie "digitando": aparece, some e dá lugar ao balão -->
+          <p class="balao digitando" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </p>
+          <div class="balao">
+            <p>
+              Entendi. Ela está sentindo alguma destas coisas
+              <strong>agora</strong>?
+            </p>
+            <ul class="balao__lista">
+              <li>Dor ou aperto forte no peito</li>
+              <li>Falta de ar forte ou boca roxa</li>
+              <li>Rosto torto ou fala enrolada</li>
+              <li>Desmaio ou confusão</li>
+              <li>Sangramento que não para</li>
+            </ul>
+            <button class="balao__ouvir" type="button">🔊 Ouvir</button>
+          </div>
+        </div>
+
+        <div class="respostas">
+          <a class="resposta resposta--forte" href="#resultado"
+            >Sim, tem alguma dessas</a
+          >
+          <a class="resposta" href="#resultado">Não, nenhuma dessas</a>
+        </div>
+
+        <div class="falar">
+          <span>Toque e fale com a Annie</span>
+          <button
+            class="falar__mic"
+            type="button"
+            aria-label="Falar a resposta"
+          >
+            🎤
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. Resultado -->
+      <section
+        class="tela tela--resultado"
+        id="resultado"
+        aria-labelledby="titulo-resultado"
+      >
+        <article class="resultado resultado--ubs">
+          <svg
+            class="annie resultado__annie"
+            viewBox="0 0 200 220"
+            aria-hidden="true"
+          >
+            <use href="#annie-alegre" />
+          </svg>
+          <p class="etiqueta">O lugar certo para você</p>
+          <h1 id="titulo-resultado">Procure a UBS</h1>
+          <p class="resultado__fala">
+            A UBS do seu bairro cuida bem disso. Lá você é atendido sem a espera
+            longa da UPA.
+          </p>
+          <h2>O que fazer</h2>
+          <ul class="resultado__fazer">
+            <li>Vá até a UBS e peça uma consulta.</li>
+            <li>Leve um documento com foto e o cartão do SUS.</li>
+            <li>Se puder, chegue cedo.</li>
+          </ul>
+          <p class="resultado__piorar">
+            Se piorar muito ou aparecer febre alta que não baixa, vá à UPA.
+          </p>
+        </article>
+        <div class="resultado__acoes">
+          <a class="botao botao--largo" href="#inicio">Ver UBS perto de mim</a>
+          <a class="botao botao--claro botao--largo" href="#resumo"
+            >Gerar resumo para a unidade</a
+          >
+          <a class="resultado__denovo" href="#inicio">Começar de novo</a>
+        </div>
+      </section>
+
+      <!-- 3. Início (tela padrão, sem endereço) -->
+      <section
+        class="tela tela--inicio"
+        id="inicio"
+        aria-labelledby="titulo-inicio"
+      >
+        <header class="inicio__topo">
+          <div class="inicio__linha">
+            <p class="inicio__marca">
+              <svg class="inicio__logo" viewBox="0 0 64 64" aria-hidden="true">
+                <use href="#logo-souin" /></svg
+              ><span>Souin<i>.</i></span>
+            </p>
+            <!-- em emergência, ninguém precisa responder nada -->
+            <a
+              class="pilula-192"
+              href="tel:192"
+              aria-label="Emergência: ligar 192"
+            >
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+                /></svg
+              >192
+            </a>
+          </div>
+          <p class="inicio__saudacao">Boa tarde,</p>
+          <h1 id="titulo-inicio">Maria!</h1>
+        </header>
+
+        <div class="inicio__corpo">
+          <!-- a Annie chama para conversar -->
+          <div class="cartao annie-chama">
+            <div class="annie-chama__fala">
+              <svg
+                class="annie avatar avatar--grande"
+                viewBox="0 0 200 220"
+                aria-hidden="true"
+              >
+                <use href="#annie-alegre" />
+              </svg>
+              <p class="balao">Como você está se sentindo hoje?</p>
+            </div>
+            <div class="annie-chama__acoes">
+              <a class="botao" href="#conversa">Conversar com a Annie</a>
+              <a
+                class="botao botao--redondo"
+                href="#conversa"
+                aria-label="Falar com a Annie"
+                ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+
+          <!-- atalhos -->
+          <div class="atalhos">
+            <a class="atalho" href="#ficha">
+              <span class="atalho__icone"
+                ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M7 3h10a2 2 0 0 1 2 2v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2zm2 5h6M9 12h6M9 16h4"
+                  /></svg
+              ></span>
+              <span
+                ><b>Minha ficha</b
+                ><small>Sangue, alergias e remédios</small></span
+              >
+            </a>
+            <a class="atalho" href="#mapa">
+              <span class="atalho__icone"
+                ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12zm0-9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"
+                  /></svg
+              ></span>
+              <span><b>Mapa</b><small>Unidades perto</small></span>
+            </a>
+          </div>
+
+          <h2 class="secao-titulo">Onde ser atendido</h2>
+          <ul class="lugares">
+            <li class="lugar" style="--cor: var(--casa)">
+              <span class="lugar__icone"
+                ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"
+                  /></svg
+              ></span>
+              <b>Em casa</b>
+              <span>Sintomas leves</span>
+            </li>
+            <li class="lugar" style="--cor: var(--ubs)">
+              <span class="lugar__icone"
+                ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M4 21V9l8-5 8 5v12M9 21v-5h6v5M12 8v5M9.5 10.5h5"
+                  /></svg
+              ></span>
+              <b>UBS</b>
+              <span>Consultas e exames</span>
+            </li>
+            <li class="lugar" style="--cor: var(--upa)">
+              <span class="lugar__icone"
+                ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" /></svg
+              ></span>
+              <b>UPA 24h</b>
+              <span>Urgência</span>
+            </li>
+            <!-- este cartão liga: o link "estica" e cobre o cartão inteiro -->
+            <li class="lugar lugar--liga" style="--cor: var(--emergencia)">
+              <span class="lugar__icone"
+                ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+                  /></svg
+              ></span>
+              <b><a class="lugar__link" href="tel:192">Emergência</a></b>
+              <span>Toque para ligar <strong>192</strong></span>
+            </li>
+          </ul>
+
+          <h2 class="secao-titulo">Perto de você</h2>
+          <a class="cartao unidade" href="#mapa">
+            <span
+              class="unidade__pino"
+              style="--cor: var(--ubs)"
+              aria-hidden="true"
+              ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 21V9l8-5 8 5v12M9 21v-5h6v5M12 8v5M9.5 10.5h5"
+                /></svg
+            ></span>
+            <span class="unidade__texto">
+              <b>UBS Jardim das Flores</b>
+              <small>800 m · aberta até 17h</small>
+              <em class="movimento">● Tranquila agora</em>
+            </span>
+            <svg
+              class="icone unidade__seta"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+          </a>
+          <p class="ficticio">Unidade fictícia, só para demonstração.</p>
+        </div>
+      </section>
+
+      <!-- 5. Ficha de saúde (fica salva só no celular) -->
+      <section
+        class="tela tela--ficha"
+        id="ficha"
+        aria-labelledby="titulo-ficha"
+      >
+        <header class="ficha__topo">
+          <a class="ficha__voltar" href="#inicio">← Início</a>
+          <h1 id="titulo-ficha">Minha ficha</h1>
+          <div class="ficha__annie">
+            <svg class="annie avatar" viewBox="0 0 200 220" aria-hidden="true">
+              <use href="#annie-calma" />
+            </svg>
+            <p class="balao">
+              Toque no que vale para você. Isso vai junto no resumo para a
+              unidade.
+            </p>
+          </div>
+        </header>
+
+        <form class="ficha" action="#inicio">
+          <!-- quanto já foi preenchido (o ficha.js atualiza) -->
+          <div class="progresso ficha__progresso" style="--feito: 0%">
+            <span class="progresso__barra" aria-hidden="true"
+              ><span></span
+            ></span>
+            <span class="progresso__texto" aria-live="polite"
+              >0 de 10 partes</span
+            >
+          </div>
+          <fieldset class="cartao ficha__grupo">
+            <legend class="ficha__titulo">
+              <span class="ficha__icone"
+                ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"
+                  /></svg></span
+              >Sobre você
+            </legend>
+            <label class="ficha__campo"
+              ><span>Seu nome</span
+              ><input type="text" name="nome" autocomplete="name" placeholder="Ex.: Maria da Silva"
+            /></label>
+            <label class="ficha__campo">
+              <span>Quantos anos você tem?</span>
+              <span class="campo-anos"
+                ><input
+                  type="number"
+                  name="idade"
+                  inputmode="numeric"
+                  min="0"
+                  max="120"
+                  placeholder="Ex.: 68"
+                /><b>anos</b></span
+              >
+            </label>
+            <p class="ficha__ajuda">Para bebê com menos de 1 ano, escreva 0.</p>
+          </fieldset>
+          <fieldset class="cartao ficha__grupo">
+            <legend class="ficha__titulo">
+              <span class="ficha__icone"
+                ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"
+                  /></svg></span
+              >Tipo de sangue
+            </legend>
+            <div class="opcoes">
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="sangue"
+                  value="A+"
+                /><span>A+</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="sangue"
+                  value="A−"
+                /><span>A−</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="sangue"
+                  value="B+"
+                /><span>B+</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="sangue"
+                  value="B−"
+                /><span>B−</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="sangue"
+                  value="AB+"
+                /><span>AB+</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="sangue"
+                  value="AB−"
+                /><span>AB−</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="sangue"
+                  value="O+"
+                /><span>O+</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="sangue"
+                  value="O−"
+                /><span>O−</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="sangue"
+                  value="Não sei"
+                /><span>Não sei</span></label
+              >
+            </div>
+          </fieldset>
+          <!-- queixas: a pessoa só marca; o app escreve a anamnese por ela -->
+          <fieldset class="cartao ficha__grupo ficha__queixas">
+            <legend class="ficha__titulo"><span class="ficha__icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6" /></svg></span>Queixas</legend>
+            <p class="ficha__ajuda">O que você está sentindo agora? Pode marcar mais de um.</p>
+            <div class="opcoes">
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Febre" data-frase="febre" /><span>Febre</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Dor de cabeça" data-frase="cefaleia (dor de cabeça)" /><span>Dor de cabeça</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Dor de garganta" data-frase="dor de garganta" /><span>Dor de garganta</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Tosse" data-frase="tosse" /><span>Tosse</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Falta de ar" data-frase="falta de ar (dispneia)" /><span>Falta de ar</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Dor no peito" data-frase="dor torácica (no peito)" /><span>Dor no peito</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Dor de barriga ou estômago" data-frase="dor abdominal" /><span>Dor de barriga ou estômago</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Enjoo ou vômito" data-frase="náuseas ou vômitos" /><span>Enjoo ou vômito</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Diarreia" data-frase="diarreia" /><span>Diarreia</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Dor ao urinar" data-frase="disúria (dor ao urinar)" /><span>Dor ao urinar</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Dor nas costas" data-frase="dor nas costas" /><span>Dor nas costas</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Tontura" data-frase="tontura" /><span>Tontura</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Machucado ou corte" data-frase="ferimento ou trauma" /><span>Machucado ou corte</span></label>
+              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Manchas ou coceira na pele" data-frase="lesões ou coceira na pele" /><span>Manchas ou coceira na pele</span></label>
+            </div>
+            <!-- aparece se marcar dor no peito ou falta de ar -->
+            <p class="queixa__alerta" role="alert">
+              Dor no peito ou falta de ar forte pode ser emergência.
+              <a href="tel:192">Ligue 192 agora</a>
+            </p>
+            <label class="ficha__campo"><span>Outra queixa</span><input type="text" name="queixa-outra" placeholder="Escreva aqui" /></label>
+            <p class="ficha__pergunta">Desde quando?</p>
+            <div class="opcoes">
+              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-desde" value="Começou hoje" data-frase="com início hoje" /><span>Começou hoje</span></label>
+              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-desde" value="Há 1 ou 2 dias" data-frase="com início há 1 ou 2 dias" /><span>Há 1 ou 2 dias</span></label>
+              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-desde" value="Há 3 dias ou mais" data-frase="com início há 3 dias ou mais" /><span>Há 3 dias ou mais</span></label>
+              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-desde" value="Há semanas" data-frase="com início há semanas" /><span>Há semanas</span></label>
+            </div>
+            <p class="ficha__pergunta">Como está a intensidade?</p>
+            <div class="opcoes">
+              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-forca" value="Leve" data-frase="de intensidade leve" /><span>Leve</span></label>
+              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-forca" value="Moderada" data-frase="de intensidade moderada" /><span>Moderada</span></label>
+              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-forca" value="Forte" data-frase="de intensidade forte" /><span>Forte</span></label>
+            </div>
+            <p class="ficha__pergunta">Está...</p>
+            <div class="opcoes">
+              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-evolucao" value="Melhorando" data-frase="em melhora" /><span>Melhorando</span></label>
+              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-evolucao" value="Igual" data-frase="sem mudança" /><span>Igual</span></label>
+              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-evolucao" value="Piorando" data-frase="com piora" /><span>Piorando</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="cartao ficha__grupo">
+            <legend class="ficha__titulo">
+              <span class="ficha__icone"
+                ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4 2.5 20h19zM12 10v4M12 17h.01" /></svg></span
+              >Alergias
+            </legend>
+            <p class="ficha__ajuda">
+              Tem alergia a algum remédio, comida ou outra coisa?
+            </p>
+            <div class="opcoes">
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="alergia"
+                  value="Dipirona"
+                /><span>Dipirona</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="alergia"
+                  value="Penicilina (antibiótico)" data-frase="penicilina"
+                /><span>Penicilina (antibiótico)</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="alergia"
+                  value="Anti-inflamatório" data-frase="anti-inflamatórios"
+                /><span>Anti-inflamatório</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="alergia"
+                  value="AAS" data-frase="AAS"
+                /><span>AAS</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="alergia"
+                  value="Frutos do mar"
+                /><span>Frutos do mar</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="alergia"
+                  value="Látex"
+                /><span>Látex</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="alergia"
+                  value="Picada de inseto"
+                /><span>Picada de inseto</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="alergia"
+                  value="Não tenho"
+                  data-nada
+                /><span>Não tenho</span></label
+              >
+            </div>
+            <label class="ficha__campo"
+              ><span>Outra</span
+              ><input
+                type="text"
+                name="alergia-outra"
+                placeholder="Escreva aqui"
+            /></label>
+            <p class="ficha__pergunta">O que acontece quando tem a alergia?</p>
+            <div class="opcoes">
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="reacao"
+                  value="Coceira ou manchas"
+                /><span>Coceira ou manchas</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="reacao"
+                  value="Inchaço"
+                /><span>Inchaço</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="reacao"
+                  value="Falta de ar"
+                /><span>Falta de ar</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="reacao"
+                  value="Desmaio"
+                /><span>Desmaio</span></label
+              >
+            </div>
+          </fieldset>
+          <fieldset class="cartao ficha__grupo">
+            <legend class="ficha__titulo">
+              <span class="ficha__icone"
+                ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7zM8.5 8.5l7 7"
+                  /></svg></span
+              >Remédios que toma
+            </legend>
+            <p class="ficha__ajuda">
+              Olhe na caixa do remédio: o nome e a dose (mg) estão lá.
+            </p>
+            <div class="opcoes">
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="remedio-nenhum"
+                  value="Não tomo remédio"
+                  data-nada
+                /><span>Não tomo remédio</span></label
+              >
+            </div>
+            <!-- cada remédio é uma linha; o botão de baixo cria mais uma -->
+            <div class="remedios">
+              <div class="remedio">
+                <label class="ficha__campo"
+                  ><span>Nome do remédio</span
+                  ><input
+                    type="text"
+                    name="remedio-nome"
+                    placeholder="Ex.: Losartana"
+                /></label>
+                <div class="ficha__dupla">
+                  <label class="ficha__campo"
+                    ><span>Dose</span
+                    ><input
+                      type="text"
+                      name="remedio-dose"
+                      placeholder="Ex.: 50 mg"
+                  /></label>
+                  <label class="ficha__campo"
+                    ><span>Quantas vezes</span>
+                    <select name="remedio-vezes">
+                      <option value="">Escolha</option>
+                      <option>1x ao dia</option>
+                      <option>2x ao dia</option>
+                      <option>3x ao dia</option>
+                      <option>Só quando precisa</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <button class="ficha__mais" type="button">
+              + Adicionar outro remédio
+            </button>
+          </fieldset>
+          <fieldset class="cartao ficha__grupo">
+            <legend class="ficha__titulo">
+              <span class="ficha__icone"
+                ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
+                  /></svg></span
+              >Comorbidades
+            </legend>
+            <p class="ficha__ajuda">Doenças que você trata ou já tratou.</p>
+            <div class="opcoes">
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="doenca"
+                  value="Pressão alta" data-frase="hipertensão arterial"
+                /><span>Pressão alta</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="doenca"
+                  value="Diabetes" data-frase="diabetes"
+                /><span>Diabetes</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="doenca"
+                  value="Asma ou bronquite" data-frase="asma ou bronquite"
+                /><span>Asma ou bronquite</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="doenca"
+                  value="Coração" data-frase="doença cardíaca"
+                /><span>Coração</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="doenca"
+                  value="Já teve AVC (derrame)" data-frase="AVC prévio"
+                /><span>Já teve AVC (derrame)</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="doenca"
+                  value="Rins" data-frase="doença renal"
+                /><span>Rins</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="doenca"
+                  value="Epilepsia (convulsão)" data-frase="epilepsia"
+                /><span>Epilepsia (convulsão)</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="doenca"
+                  value="Câncer" data-frase="câncer"
+                /><span>Câncer</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="doenca"
+                  value="Nenhuma"
+                  data-nada
+                /><span>Nenhuma</span></label
+              >
+            </div>
+            <label class="ficha__campo"
+              ><span>Outra</span
+              ><input
+                type="text"
+                name="doenca-outra"
+                placeholder="Escreva aqui"
+            /></label>
+          </fieldset>
+          <fieldset class="cartao ficha__grupo">
+            <legend class="ficha__titulo">
+              <span class="ficha__icone"
+                ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M12 10v6M9 13h6"
+                  /></svg></span
+              >Cirurgias e internações
+            </legend>
+            <div class="opcoes">
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="historico"
+                  value="Fiquei internado(a) no último ano" data-frase="internação no último ano"
+                /><span>Fiquei internado(a) no último ano</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="historico"
+                  value="Uso marcapasso" data-frase="uso de marcapasso"
+                /><span>Uso marcapasso</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="historico"
+                  value="Tenho prótese ou pino" data-frase="prótese ou pino"
+                /><span>Tenho prótese ou pino</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="historico"
+                  value="Nenhuma"
+                  data-nada
+                /><span>Nenhuma</span></label
+              >
+            </div>
+            <label class="ficha__campo"
+              ><span>Cirurgias que já fez (e o ano)</span
+              ><input
+                type="text"
+                name="cirurgias"
+                placeholder="Ex.: vesícula, 2019"
+            /></label>
+          </fieldset>
+          <fieldset class="cartao ficha__grupo">
+            <legend class="ficha__titulo">
+              <span class="ficha__icone"
+                ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="m18 2 4 4M16 4l4 4M19 7l-9 9H7v-3l9-9M7 17l-4 4M10 9l2 2M13 6l2 2"
+                  /></svg></span
+              >Vacinas
+            </legend>
+            <p class="ficha__ajuda">
+              Olhe na sua caderneta de vacinação ou no app Meu SUS Digital.
+            </p>
+            <p class="ficha__pergunta">Suas vacinas estão em dia?</p>
+            <div class="opcoes">
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="vacina-em-dia"
+                  value="Sim, em dia" data-frase="em dia"
+                /><span>Sim, em dia</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="vacina-em-dia"
+                  value="Algumas atrasadas" data-frase="com doses atrasadas"
+                /><span>Algumas atrasadas</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="vacina-em-dia"
+                  value="Não sei" data-frase="sem informação"
+                /><span>Não sei</span></label
+              >
+            </div>
+            <p class="ficha__pergunta">Quais você já tomou?</p>
+            <div class="opcoes">
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="vacina"
+                  value="Tétano (nos últimos 10 anos)" data-frase="tétano (últimos 10 anos)"
+                /><span>Tétano (nos últimos 10 anos)</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="vacina"
+                  value="Gripe (este ano)" data-frase="gripe (este ano)"
+                /><span>Gripe (este ano)</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="vacina"
+                  value="COVID-19"
+                /><span>COVID-19</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="vacina"
+                  value="Hepatite B" data-frase="hepatite B"
+                /><span>Hepatite B</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="vacina"
+                  value="Febre amarela" data-frase="febre amarela"
+                /><span>Febre amarela</span></label
+              >
+            </div>
+            <label class="ficha__campo"
+              ><span>Tomou outra que não está aqui? Qual?</span
+              ><input
+                type="text"
+                name="vacina-outra"
+                placeholder="Ex.: pneumonia, 2023"
+            /></label>
+          </fieldset>
+          <fieldset class="cartao ficha__grupo">
+            <legend class="ficha__titulo">
+              <span class="ficha__icone"
+                ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 8.5l8 1.5 8-1.5M12 10v4.5L9 21M12 14.5l3 6.5"
+                  /></svg></span
+              >Ajuda no atendimento
+            </legend>
+            <p class="ficha__ajuda">
+              Assim a unidade já se prepara para te receber.
+            </p>
+            <div class="opcoes">
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="ajuda"
+                  value="Surdez (Libras)" data-frase="intérprete de Libras"
+                /><span>Surdez (Libras)</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="ajuda"
+                  value="Pouca visão" data-frase="apoio para baixa visão"
+                /><span>Pouca visão</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="ajuda"
+                  value="Cadeira de rodas" data-frase="acessibilidade para cadeira de rodas"
+                /><span>Cadeira de rodas</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="ajuda"
+                  value="Não sei ler" data-frase="orientações faladas (não lê)"
+                /><span>Não sei ler</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="ajuda"
+                  value="Autismo" data-frase="atendimento adaptado (autismo)"
+                /><span>Autismo</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="ajuda"
+                  value="Preciso de acompanhante" data-frase="acompanhante"
+                /><span>Preciso de acompanhante</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="ajuda"
+                  value="Não preciso"
+                  data-nada
+                /><span>Não preciso</span></label
+              >
+            </div>
+          </fieldset>
+          <fieldset class="cartao ficha__grupo">
+            <legend class="ficha__titulo">
+              <span class="ficha__icone"
+                ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+                  /></svg></span
+              >Contato de emergência
+            </legend>
+            <p class="ficha__ajuda">Alguém para avisar se você precisar.</p>
+            <div class="ficha__dupla">
+              <label class="ficha__campo"
+                ><span>Nome</span
+                ><input type="text" name="contato-nome" placeholder="Ex.: Ana"
+              /></label>
+              <label class="ficha__campo"
+                ><span>Parentesco</span
+                ><input
+                  type="text"
+                  name="contato-parentesco"
+                  placeholder="Ex.: filha"
+              /></label>
+            </div>
+            <label class="ficha__campo"
+              ><span>Telefone</span
+              ><input
+                type="tel"
+                name="contato-tel"
+                placeholder="(00) 00000-0000"
+            /></label>
+          </fieldset>
+
+          <button class="botao botao--largo" type="submit">Salvar ficha</button>
+          <p class="ficha__nota">
+            Fica salva só no seu celular.
+            <button class="ficha__apagar" type="button">Apagar ficha</button>
+          </p>
+        </form>
+      </section>
+
+      <!-- 6. Mapa: unidades perto (tudo fictício) -->
+      <section class="tela tela--mapa" id="mapa" aria-labelledby="titulo-mapa">
+        <header class="mapa__topo">
+          <a class="voltar-redondo" href="#inicio" aria-label="Voltar"
+            ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 6-6 6 6 6" /></svg
+          ></a>
+          <div>
+            <h1 id="titulo-mapa">Unidades perto</h1>
+            <p>Jardim das Flores</p>
+          </div>
+        </header>
+
+        <svg
+          class="mapa"
+          viewBox="0 0 400 260"
+          role="img"
+          aria-label="Mapa fictício do bairro: você no centro e a UBS mais perto a 800 metros"
+        >
+          <rect width="400" height="260" rx="22" fill="#E2DED2" />
+          <rect x="150" y="96" width="90" height="70" rx="14" fill="#BDC9B8" />
+          <path
+            d="M0 70 H400 M0 190 H400 M110 0 V260 M290 0 V260 M0 250 L400 20"
+            stroke="#F7F3EA"
+            stroke-width="14"
+            fill="none"
+          />
+          <path class="mapa__caminho" d="M195 119 V70 H124" />
+          <circle class="mapa__radar" cx="195" cy="131" r="20" fill="#314C3B" />
+          <circle cx="195" cy="131" r="10" fill="#314C3B" />
+          <g class="pino pino--ubs">
+            <path
+              d="M110 40c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z"
+              fill="#3A6690"
+            />
+            <circle cx="110" cy="56" r="6" fill="#F7F3EA" />
+          </g>
+          <g class="pino pino--upa">
+            <path
+              d="M300 150c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z"
+              fill="#946512"
+            />
+            <circle cx="300" cy="166" r="6" fill="#F7F3EA" />
+          </g>
+          <g class="pino pino--ubs">
+            <path
+              d="M60 165c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z"
+              fill="#3A6690"
+            />
+            <circle cx="60" cy="181" r="6" fill="#F7F3EA" />
+          </g>
+          <g class="pino pino--hospital">
+            <path
+              d="M350 40c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z"
+              fill="#B3261E"
+            />
+            <circle cx="350" cy="56" r="6" fill="#F7F3EA" />
+          </g>
+        </svg>
+
+        <!-- filtros: só CSS (cada pílula é um "radio"; o :has esconde o resto) -->
+        <fieldset class="filtros">
+          <legend class="so-leitor">Mostrar</legend>
+          <label class="opcao"
+            ><input
+              class="so-leitor"
+              type="radio"
+              name="filtro"
+              id="filtro-todas"
+              checked
+            /><span>Todas</span></label
+          >
+          <label class="opcao"
+            ><input
+              class="so-leitor"
+              type="radio"
+              name="filtro"
+              id="filtro-ubs"
+            /><span>UBS</span></label
+          >
+          <label class="opcao"
+            ><input
+              class="so-leitor"
+              type="radio"
+              name="filtro"
+              id="filtro-upa"
+            /><span>UPA 24h</span></label
+          >
+          <label class="opcao"
+            ><input
+              class="so-leitor"
+              type="radio"
+              name="filtro"
+              id="filtro-hospital"
+            /><span>Hospital</span></label
+          >
+        </fieldset>
+
+        <ul class="unidades">
+          <li class="cartao unidade unidade--ubs">
+            <span
+              class="unidade__pino"
+              style="--cor: var(--ubs)"
+              aria-hidden="true"
+              ><svg class="icone" viewBox="0 0 24 24">
+                <path
+                  d="M4 21V9l8-5 8 5v12M9 21v-5h6v5M12 8v5M9.5 10.5h5"
+                /></svg
+            ></span>
+            <span class="unidade__texto">
+              <span class="unidade__selo">Mais perto</span>
+              <b>UBS Jardim das Flores</b>
+              <small>800 m · aberta até 17h</small>
+              <em class="movimento">● Tranquila agora</em>
+            </span>
+          </li>
+          <li class="cartao unidade unidade--ubs">
+            <span
+              class="unidade__pino"
+              style="--cor: var(--ubs)"
+              aria-hidden="true"
+              ><svg class="icone" viewBox="0 0 24 24">
+                <path
+                  d="M4 21V9l8-5 8 5v12M9 21v-5h6v5M12 8v5M9.5 10.5h5"
+                /></svg
+            ></span>
+            <span class="unidade__texto">
+              <b>UBS Vila Nova</b>
+              <small>1,6 km · aberta até 19h</small>
+              <em class="movimento movimento--medio">● Movimento médio</em>
+            </span>
+          </li>
+          <li class="cartao unidade unidade--upa">
+            <span
+              class="unidade__pino"
+              style="--cor: var(--upa)"
+              aria-hidden="true"
+              ><svg class="icone" viewBox="0 0 24 24">
+                <path
+                  d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"
+                /></svg
+            ></span>
+            <span class="unidade__texto">
+              <b>UPA 24h Centro</b>
+              <small>2,3 km · sempre aberta</small>
+              <em class="movimento movimento--cheio"
+                >● Cheia agora · espera de 40 min</em
+              >
+            </span>
+          </li>
+          <li class="cartao unidade unidade--hospital">
+            <span
+              class="unidade__pino"
+              style="--cor: var(--emergencia)"
+              aria-hidden="true"
+              ><svg class="icone" viewBox="0 0 24 24">
+                <path
+                  d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+                /></svg
+            ></span>
+            <span class="unidade__texto">
+              <b>Hospital Municipal</b>
+              <small>3,1 km · pronto-socorro 24h</small>
+              <em class="movimento movimento--cheio">● Só para emergências</em>
+            </span>
+          </li>
+        </ul>
+        <p class="ficticio mapa__nota">
+          Mapa, unidades e movimento fictícios, só para demonstração.
+        </p>
+      </section>
+
+      <!-- 7. Resumo para a unidade (o resumo.js preenche) -->
+      <section
+        class="tela tela--resumo"
+        id="resumo"
+        aria-labelledby="titulo-resumo"
+      >
+        <header class="resumo__topo">
+          <a class="voltar-redondo" href="#resultado" aria-label="Voltar"
+            ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 6-6 6 6 6" /></svg
+          ></a>
+          <div>
+            <h1 id="titulo-resumo">Resumo para a unidade</h1>
+            <p>Feito agora, no seu celular</p>
+          </div>
+        </header>
+
+        <div class="cartao resumo__cartao">
+          <p class="resumo__rotulo">Lugar indicado agora</p>
+          <p class="resumo__lugar"></p>
+          <p class="resumo__unidade"></p>
+          <div class="resumo__qr" role="img" aria-label="QR Code que abre o PDF do resumo"></div>
+          <p class="resumo__dica">
+            Na recepção, mostre este código. Com a câmera do celular, eles
+            abrem o PDF do seu resumo.
+          </p>
+        </div>
+
+        <p class="resumo__vazia" hidden>
+          Sua ficha está vazia. Com ela preenchida, o resumo fica muito mais
+          útil. <a href="#ficha">Preencher minha ficha</a>
+        </p>
+
+        <div class="resumo__acoes">
+          <button class="botao botao--largo" type="button" data-acao="compartilhar">
+            Compartilhar PDF
+          </button>
+          <button class="botao botao--claro botao--largo" type="button" data-acao="baixar">
+            Baixar PDF
+          </button>
+        </div>
+
+        <section class="cartao resumo__anamnese" aria-labelledby="titulo-anamnese">
+          <h2 id="titulo-anamnese">Anamnese</h2>
+          <p class="resumo__texto"></p>
+          <p class="resumo__contato"></p>
+          <p class="resumo__explica">
+            Escrita pelo app com o que você marcou na ficha.
+          </p>
+        </section>
+
+        <p class="ficticio resumo__nota">
+          Nada fica guardado em servidor: os dados vão só dentro do link do QR
+          Code, e o PDF é montado no celular de quem lê.
+        </p>
+      </section>
+    </main>
+
+    <nav class="menu" aria-label="Menu">
+      <a class="menu__item" href="#inicio">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+        </svg>
+        <span>Início</span>
+      </a>
+      <a class="menu__item" href="#mapa">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12zm0-9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"
+          />
+        </svg>
+        <span>Mapa</span>
+      </a>
+      <a
+        class="menu__annie"
+        href="#conversa"
+        aria-label="Conversar com a Annie"
+      >
+        <svg class="annie" viewBox="0 0 200 220" aria-hidden="true">
+          <use href="#annie-alegre" />
+        </svg>
+      </a>
+      <a class="menu__item" href="#ficha">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M7 3h10a2 2 0 0 1 2 2v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2zm2 5h6M9 12h6M9 16h4"
+          />
+        </svg>
+        <span>Ficha</span>
+      </a>
+      <a class="menu__item" href="tel:192">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+          />
+        </svg>
+        <span>192</span>
+      </a>
+    </nav>
+
+    <!-- recadinho que aparece e some ("Ficha salva...") -->
+    <p class="recado" role="status" aria-live="polite"></p>
+
+    <p class="aviso">
+      Este app orienta, mas
+      <strong>não substitui um profissional de saúde</strong>.
+    </p>
+  </body>
+</html>

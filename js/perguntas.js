@@ -179,3 +179,18 @@ const RESULTADOS = {
 
 /* Com "cuidado" (bebê, gestante ou idoso), o caso leve sobe um degrau */
 const SOBE_UM = { casa: "ubs" };
+
+/* ---------- textos da tela inicial ---------- */
+
+const COMO_FUNCIONA = [
+  { titulo: "Responda poucas perguntas", texto: "Leva cerca de 1 minuto, e nada fica salvo." },
+  { titulo: "Descubra o lugar certo", texto: "Em casa, na UBS, na UPA ou na emergência." },
+  { titulo: "Vá direto", texto: "Você é atendido mais rápido e a UPA fica livre para quem precisa." },
+];
+
+const LUGARES = [
+  { nivel: "casa", nome: "Em casa", texto: "Sintomas leves, que melhoram com repouso, água e cuidado." },
+  { nivel: "ubs", nome: "UBS", texto: "Consultas, vacinas, exames, receitas e acompanhamento." },
+  { nivel: "upa", nome: "UPA 24h", texto: "Urgências que não podem esperar, como febre alta ou corte fundo." },
+  { nivel: "emergencia", nome: "Emergência", texto: "Risco de vida: dor no peito, falta de ar forte, desmaio." },
+];

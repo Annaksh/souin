@@ -3,34 +3,482 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F2EFFA" />
-    <meta name="description" content="Responda algumas perguntas e descubra se o melhor lugar para você é em casa, na UBS, na UPA ou na emergência." />
-    <title>Pra Onde Vou?</title>
+    <!-- No celular, vai direto para o app -->
+    <script>
+      if (window.innerWidth <= 768) location.replace("app.html");
+    </script>
+    <meta name="theme-color" content="#314C3B" />
+    <meta
+      name="description"
+      content="Souin: com a assistente Annie, que conversa com você e indica o lugar certo para ser atendido no SUS, ajudando a desafogar as UPAs."
+    />
+    <title>Souin: o lugar certo para ser atendido</title>
     <link rel="icon" href="img/icone.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/estilo.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/site.css" />
+    <script src="js/site.js" defer></script>
   </head>
 
-  <body>
-    <!-- Sempre à vista: em emergência, ninguém precisa responder nada -->
-    <a class="faixa-192" href="tel:192">Emergência? Ligue <strong>192</strong> (SAMU)</a>
+  <body class="site">
+    <!-- Desenhos da Annie (copiado igual em app.html e index.html até o annie.js existir) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="annie-base" viewBox="0 0 200 220">
+        <path
+          d="M52 102 C48 56 74 42 100 42 C126 42 152 56 148 102 L152 150 Q134 160 124 142 L76 142 Q66 160 48 150 Z"
+          fill="#E0B95C"
+        />
+        <rect x="88" y="128" width="24" height="30" fill="#E8BFA0" />
+        <path
+          d="M28 220 C30 172 60 152 100 152 C140 152 170 172 172 220 Z"
+          fill="#6D8C73"
+        />
+        <path
+          d="M62 160 Q100 196 138 160 Q128 150 100 150 Q72 150 62 160 Z"
+          fill="#4C6B55"
+        />
+        <path
+          d="M88 172 L86 198 M112 172 L114 198"
+          stroke="#F7F3EA"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+        <ellipse cx="100" cy="100" rx="40" ry="45" fill="#F6D5BC" />
+        <path
+          d="M60 96 C58 62 80 52 100 52 C120 52 142 62 140 96 Q130 84 120 88 Q110 80 100 88 Q90 80 80 88 Q70 84 60 96 Z"
+          fill="#E9C46A"
+        />
+        <path
+          d="M100 110 q-2 6 2 7"
+          stroke="#D9A88A"
+          stroke-width="2"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </symbol>
+      <symbol id="annie-alegre" viewBox="0 0 200 220">
+        <use href="#annie-base" />
+        <ellipse cx="78" cy="119" rx="7" ry="4" fill="#F4A6A0" opacity=".6" />
+        <ellipse cx="122" cy="119" rx="7" ry="4" fill="#F4A6A0" opacity=".6" />
+        <g class="olhos">
+          <ellipse cx="84" cy="106" rx="7" ry="8" fill="#fff" />
+          <circle cx="84" cy="107" r="5.5" fill="#3B82F6" />
+          <circle cx="84" cy="107" r="2.6" fill="#1E293B" />
+          <circle cx="86" cy="104.5" r="1.6" fill="#fff" />
+          <ellipse cx="116" cy="106" rx="7" ry="8" fill="#fff" />
+          <circle cx="116" cy="107" r="5.5" fill="#3B82F6" />
+          <circle cx="116" cy="107" r="2.6" fill="#1E293B" />
+          <circle cx="118" cy="104.5" r="1.6" fill="#fff" />
+        </g>
+        <path
+          d="M76 93 Q84 88 92 92 M108 92 Q116 88 124 93"
+          stroke="#C99A3E"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <path d="M89 123 Q100 136 111 123 Z" fill="#B5524F" />
+        <path
+          d="M92 124 Q100 127 108 124"
+          stroke="#fff"
+          stroke-width="2"
+          fill="none"
+        />
+      </symbol>
+      <symbol id="annie-atenta" viewBox="0 0 200 220">
+        <use href="#annie-base" />
+        <g class="olhos">
+          <ellipse cx="84" cy="106" rx="7" ry="8" fill="#fff" />
+          <circle cx="84" cy="107" r="5.5" fill="#3B82F6" />
+          <circle cx="84" cy="107" r="2.6" fill="#1E293B" />
+          <circle cx="86" cy="104.5" r="1.6" fill="#fff" />
+          <ellipse cx="116" cy="106" rx="7" ry="8" fill="#fff" />
+          <circle cx="116" cy="107" r="5.5" fill="#3B82F6" />
+          <circle cx="116" cy="107" r="2.6" fill="#1E293B" />
+          <circle cx="118" cy="104.5" r="1.6" fill="#fff" />
+        </g>
+        <path
+          d="M76 92 Q84 94 92 89 M108 89 Q116 94 124 92"
+          stroke="#C99A3E"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <path
+          d="M92 127 Q100 124 108 127"
+          stroke="#B5524F"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </symbol>
+      <symbol id="annie-calma" viewBox="0 0 200 220">
+        <use href="#annie-base" />
+        <ellipse cx="78" cy="119" rx="7" ry="4" fill="#F4A6A0" opacity=".45" />
+        <ellipse cx="122" cy="119" rx="7" ry="4" fill="#F4A6A0" opacity=".45" />
+        <path
+          d="M77 107 Q84 112 91 107 M109 107 Q116 112 123 107"
+          stroke="#1E293B"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <path
+          d="M76 94 Q84 91 92 93 M108 93 Q116 91 124 94"
+          stroke="#C99A3E"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <path
+          d="M92 125 Q100 130 108 125"
+          stroke="#B5524F"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </symbol>
+    </svg>
 
-    <main class="app">
-      <section class="tela" id="tela" aria-live="polite"></section>
+    <header class="topo">
+      <a class="marca" href="#">
+        <!-- logo: S e U com o ponto, lembrando o SUS -->
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="18" fill="#314c3b" />
+          <text
+            x="9"
+            y="43"
+            fill="#f7f3ea"
+            font-size="30"
+            font-weight="700"
+            letter-spacing="-1"
+          >
+            SU
+          </text>
+          <circle class="logo__ponto" cx="52" cy="40" r="4.5" fill="#92aa97" />
+        </svg>
+        <span>Souin<span class="marca__ponto">.</span></span>
+      </a>
+      <nav class="topo__links" aria-label="Seções">
+        <a href="#souin">O Souin</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#annie">A Annie</a>
+        <a href="#resumo">Resumo</a>
+        <a href="#mapa">Mapa</a>
+      </nav>
+      <div class="topo__acoes">
+        <a class="botao botao--emergencia" href="tel:192">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"
+            />
+          </svg>
+          <span>Emergência 192</span>
+        </a>
+        <a class="botao" href="app.html">Abrir o app</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Destaque -->
+      <section class="destaque">
+        <div class="destaque__texto">
+          <p class="etiqueta">Hackathon · Saúde Pública</p>
+          <h1>Souin: sua <em>saúde em dia</em>, no lugar certo.</h1>
+          <p class="destaque__frase">
+            O Souin ajuda você a descobrir onde ser atendido: em casa, na UBS,
+            na UPA ou na emergência. Quem te acompanha é a Annie, uma assistente
+            que conversa com você, com voz e sem palavras difíceis. Assim a UPA
+            fica livre para quem mais precisa e você consegue um atendimento
+            mais rápido e de formas mais eficazes.
+          </p>
+          <div class="destaque__acoes">
+            <a class="botao" href="app.html">APP</a>
+            <div class="qr">
+              <div class="qr__codigo" aria-hidden="true"></div>
+              <p><b>Abra no celular</b>Aponte a câmera para o código</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- carrossel: uma tela na frente e as outras dos lados -->
+        <div class="carrossel" aria-label="Telas do app">
+          <input class="so-leitor" type="radio" name="tela" id="tela-0" />
+          <input class="so-leitor" type="radio" name="tela" id="tela-1" checked />
+          <input class="so-leitor" type="radio" name="tela" id="tela-2" />
+          <input class="so-leitor" type="radio" name="tela" id="tela-3" />
+          <div class="carrossel__palco">
+            <label class="celular" for="tela-0" style="--i: 0">
+              <iframe src="app.html#nome" title="App Souin: Seu nome" loading="lazy" tabindex="-1"></iframe>
+            </label>
+            <label class="celular" for="tela-1" style="--i: 1">
+              <iframe src="app.html#inicio" title="App Souin: Início" loading="lazy" tabindex="-1"></iframe>
+            </label>
+            <label class="celular" for="tela-2" style="--i: 2">
+              <iframe src="app.html#conversa" title="App Souin: Conversa" loading="lazy" tabindex="-1"></iframe>
+            </label>
+            <label class="celular" for="tela-3" style="--i: 3">
+              <iframe src="app.html#resultado" title="App Souin: Resultado" loading="lazy" tabindex="-1"></iframe>
+            </label>
+          </div>
+          <div class="carrossel__pontos">
+            <label for="tela-0">Seu nome</label>
+            <label for="tela-1">Início</label>
+            <label for="tela-2">Conversa</label>
+            <label for="tela-3">Resultado</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- O que é o Souin -->
+      <section class="secao" id="souin">
+        <div class="duas-colunas">
+          <div>
+            <p class="etiqueta">O que é o Souin</p>
+            <h2>Um app para cuidar da saúde sem complicação</h2>
+            <p>
+              O <b>Souin</b> foi feito para quem precisa de atendimento e não
+              sabe aonde ir: com poucas perguntas, mostra o lugar certo, o que
+              fazer agora e qual unidade está mais perto.
+            </p>
+            <p>
+              É só abrir o link no celular: não precisa baixar nada, não tem
+              cadastro e é leve para funcionar até com internet fraca. Quando
+              cada pessoa vai ao lugar certo, a UPA e o pronto-socorro ficam
+              livres para quem está em perigo.
+            </p>
+          </div>
+          <div class="nome-souin">
+            <p class="nome-souin__palavra">Souin<span>.</span></p>
+            <ul class="nome-souin__lugares">
+              <li style="--cor: var(--casa)">Em casa</li>
+              <li style="--cor: var(--ubs)">UBS</li>
+              <li style="--cor: var(--upa)">UPA</li>
+              <li style="--cor: var(--emergencia)">192</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Como funciona -->
+      <section class="secao" id="como-funciona">
+        <p class="etiqueta">Como funciona</p>
+        <h2>Três passos, sem formulário</h2>
+        <ol class="passos">
+          <li class="passo">
+            <span class="passo__numero">01</span>
+            <h3>Converse com a Annie</h3>
+            <p>
+              Abra o Souin e a Annie pergunta o que você está sentindo, com
+              palavras do dia a dia. Dá para tocar nas respostas ou falar.
+            </p>
+          </li>
+          <li class="passo">
+            <span class="passo__numero">02</span>
+            <h3>Descubra o lugar certo</h3>
+            <p>
+              Em casa, UBS, UPA ou emergência. Com o que fazer agora e quando
+              procurar ajuda de novo.
+            </p>
+          </li>
+          <li class="passo">
+            <span class="passo__numero">03</span>
+            <h3>Leve o resumo</h3>
+            <p>
+              Um PDF com QR Code para mostrar na recepção. Você não precisa
+              repetir tudo de novo.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- A Annie -->
+      <section class="secao secao--verde" id="annie">
+        <div class="annie-intro">
+          <div>
+            <p class="etiqueta etiqueta--clara">Conheça a Annie</p>
+            <h2>Dentro do Souin, a Annie te acompanha</h2>
+            <p>
+              A Annie é a assistente do Souin. Ela acompanha você do começo ao
+              fim: faz as perguntas, escuta as respostas e explica com calma
+              aonde ir e o que fazer.
+            </p>
+            <p>
+              Ela foi pensada para quem tem mais dificuldade: idosos, quem não
+              lê bem e quem tem um celular simples. A Annie fala como o povo
+              fala, lê tudo em voz alta e entende quando você responde falando.
+              É gente como a gente.
+            </p>
+            <ul class="lista-check">
+              <li>Frases curtas, sem termo médico</li>
+              <li>🔊 Lê tudo em voz alta</li>
+              <li>🎤 Entende a resposta falada</li>
+              <li>Leve, para funcionar com internet fraca</li>
+            </ul>
+          </div>
+          <ul class="expressoes">
+            <li>
+              <svg class="annie" viewBox="0 0 200 220" aria-hidden="true">
+                <use href="#annie-alegre" />
+              </svg>
+              <b>Alegre</b><span>nos casos leves</span>
+            </li>
+            <li>
+              <svg class="annie" viewBox="0 0 200 220" aria-hidden="true">
+                <use href="#annie-atenta" />
+              </svg>
+              <b>Atenta</b><span>nos sinais de alerta</span>
+            </li>
+            <li>
+              <svg class="annie" viewBox="0 0 200 220" aria-hidden="true">
+                <use href="#annie-calma" />
+              </svg>
+              <b>Calma</b><span>na parte emocional</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Resumo -->
+      <section class="secao" id="resumo">
+        <div class="duas-colunas">
+          <div>
+            <p class="etiqueta">Resumo para a unidade</p>
+            <h2>Chega na recepção e mostra o QR Code</h2>
+            <p>
+              No fim da conversa, a Annie monta um resumo: para quem é, o que a
+              pessoa sente, há quanto tempo e, se ela quiser, tipo sanguíneo e
+              alergias. O profissional lê em segundos, com a câmera, mesmo sem
+              internet.
+            </p>
+            <p class="nota">
+              Os dados ficam só no celular da pessoa. Nada é enviado para lugar
+              nenhum.
+            </p>
+          </div>
+          <article class="folha" aria-label="Exemplo de resumo">
+            <header>
+              <b>Resumo da Annie</b>
+              <span>16/12/2026 · 14:30</span>
+            </header>
+            <dl>
+              <dt>Para quem</dt>
+              <dd>Pessoa idosa</dd>
+              <dt>O que sente</dt>
+              <dd>Tosse e cansaço há 4 dias</dd>
+              <dt>Sinais de alerta</dt>
+              <dd>Nenhum</dd>
+              <dt>Tipo sanguíneo</dt>
+              <dd>O+</dd>
+              <dt>Alergia</dt>
+              <dd>Dipirona</dd>
+            </dl>
+            <footer>
+              <span class="folha__resultado">Resultado: UBS</span>
+              <div
+                class="qr__codigo qr__codigo--pequeno"
+                aria-hidden="true"
+              ></div>
+            </footer>
+            <p class="folha__nota">Exemplo fictício.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Mapa -->
+      <section class="secao secao--bege" id="mapa">
+        <div class="duas-colunas duas-colunas--invertida">
+          <div>
+            <p class="etiqueta">Perto de você</p>
+            <h2>Não basta dizer "procure atendimento"</h2>
+            <p>
+              A Annie mostra onde ir: a UBS do bairro para os casos leves e a
+              UPA mais próxima para as urgências, com horário e movimento do
+              momento.
+            </p>
+            <p class="nota">Mapa e unidades fictícios, só para demonstração.</p>
+          </div>
+          <svg
+            class="mapa"
+            viewBox="0 0 400 260"
+            role="img"
+            aria-label="Mapa fictício de um bairro com unidades de saúde"
+          >
+            <rect width="400" height="260" rx="22" fill="#E2DED2" />
+            <rect
+              x="150"
+              y="96"
+              width="90"
+              height="70"
+              rx="14"
+              fill="#BDC9B8"
+            />
+            <path
+              d="M0 70 H400 M0 190 H400 M110 0 V260 M290 0 V260 M0 250 L400 20"
+              stroke="#F7F3EA"
+              stroke-width="14"
+              fill="none"
+            />
+            <!-- caminho até a UBS mais perto -->
+            <path class="mapa__caminho" d="M195 119 V70 H124" />
+            <circle class="mapa__radar" cx="195" cy="131" r="20" fill="#314C3B" />
+            <circle cx="195" cy="131" r="10" fill="#314C3B" />
+            <g>
+              <path
+                d="M110 40c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z"
+                fill="#3A6690"
+              />
+              <circle cx="110" cy="56" r="6" fill="#F7F3EA" />
+            </g>
+            <g>
+              <path
+                d="M300 150c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z"
+                fill="#946512"
+              />
+              <circle cx="300" cy="166" r="6" fill="#F7F3EA" />
+            </g>
+            <g>
+              <path
+                d="M60 165c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z"
+                fill="#3A6690"
+              />
+              <circle cx="60" cy="181" r="6" fill="#F7F3EA" />
+            </g>
+            <g>
+              <path
+                d="M350 40c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z"
+                fill="#B3261E"
+              />
+              <circle cx="350" cy="56" r="6" fill="#F7F3EA" />
+            </g>
+            <text
+              x="195"
+              y="168"
+              text-anchor="middle"
+              font-family="DM Sans, sans-serif"
+              font-size="13"
+              font-weight="700"
+              fill="#314C3B"
+            >
+              Você está aqui
+            </text>
+          </svg>
+        </div>
+      </section>
     </main>
 
-    <footer class="aviso">
+    <footer class="rodape">
       <p>
-        Este app orienta, mas <strong>não substitui um profissional de saúde</strong>.
-        Na dúvida, procure atendimento ou ligue 136 (Disque Saúde).
-        Os dados de unidades são fictícios.
+        A Annie orienta, mas
+        <strong>não substitui um profissional de saúde</strong>. Em emergência,
+        ligue <a href="tel:192">192</a>. Unidades, mapa e nomes de pessoas são
+        fictícios.
       </p>
     </footer>
-
-    <script src="js/desenhos.js"></script>
-    <script src="js/perguntas.js"></script>
-    <script src="js/app.js"></script>
   </body>
 </html>
