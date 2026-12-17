@@ -44,5 +44,11 @@ Com uma ficha fictícia preenchida (Maria da Silva, 68 anos).
 | `21-resumo-ficha-preenchida-pagina-inteira.png` | O mesmo resumo, a página inteira: QR Code, "Resumo da Annie" e a anamnese. |
 | `22-resumo-depois-de-atualizar-mesma-ubs.png` | Depois de atualizar a página: o mesmo resumo e a mesma UBS (bug corrigido). |
 | `23-historico-tres-atendimentos.png` | Histórico com 3 atendimentos, cada um com a cor do lugar: hospital (vermelho), UPA (amarelo), UBS (azul). |
+| `24-site-no-celular.png` | A página de apresentação agora aparece no celular (antes pulava direto para o app). |
+| `25-site-com-qr-de-verdade.png` | A página no computador, com o QR Code de verdade que abre o app. |
+| `26-mapa-caminho-ate-upa.png` | Mapa com o filtro UPA 24h: o caminho pontilhado vai até o alfinete laranja. |
+| `27-mapa-caminho-ate-hospital.png` | Mapa com o filtro Hospital: o caminho vai até o alfinete vermelho. |
+| `28-anel-no-botao-192.png` | Tela de emergência: o anel vermelho pulsando em volta de "Ligar para o SAMU (192)". |
+| `29-inicio-annie-organizada.png` | Início reorganizado: a Annie com o balão dela, uma pergunta só e um botão só. |
 
 Todos os dados e unidades nas telas são fictícios.

@@ -3366,6 +3366,42 @@ Linha por linha:
 ### Testes
 - Com cada filtro (Todas, UBS, UPA 24h, Hospital): só um caminho e só um anel aparecem, do tipo certo, e o anel está animado. Tudo passou.
 
+## 17/12/2026 — Anel pulsando no botão do SAMU (192) (escolhido por mim)
+
+### Onde mudou
+- `css/app.css`. Não teve JavaScript.
+
+### O que mudou
+- O botão vermelho "Ligar para o SAMU (192)" ganhou um **anel vermelho** que sai dele, cresce e some, sem parar. Ele aparece na tela de emergência e no fim da conversa, quando a Annie manda ligar.
+- **Não** pulsa: o botão vermelho do CVV (188), que usa o mesmo estilo, e o 192 pequeno do topo. Se ele piscasse o tempo todo, assustaria quem está só olhando o app.
+
+### Como funciona (CSS)
+- A regra `.botao--perigo[href="tel:192"]` quer dizer "o botão vermelho **cujo link liga para o 192**". Assim o do 188 fica de fora sem precisar de classe nova.
+- A animação `anel-192` muda a sombra do botão (`box-shadow`): começa grudada no botão, vermelha, e vai até 14 px de distância, ficando transparente. Parece uma onda saindo do botão.
+- Quem pede "menos movimento" no celular vê o botão parado.
+
+### Erros no caminho
+- Na primeira foto o anel não aparecia. Medi a sombra várias vezes e ela estava lá, crescendo. O problema era só o meu jeito de "congelar" a animação para a foto. Pausei a animação no meio (meio segundo) e aí a foto mostrou o anel.
+- Ao rodar os testes antigos, passei o endereço da página de apresentação no lugar do app, e eles falharam. Com o endereço certo (`app.html`), passaram todos: alertas, conversa e voz.
+
+## 17/12/2026 — Início: a Annie mais organizada (pedido meu)
+
+### Onde mudou
+- `app.html` (o cartão da Annie no início) e `css/app.css`.
+
+### O que mudou
+- **Antes:** a Annie perguntava "Como você está se sentindo hoje?" e logo embaixo vinha "Me conte o que você sente...". Era a mesma coisa duas vezes, num balão solto no meio, e havia dois botões (o grande e um redondo de 🎤) que faziam a mesma coisa.
+- **Agora:** a Annie fica à esquerda e o balão dela ao lado, com a pontinha apontando para ela, igual aos balões da conversa: "Oi! Eu sou a Annie. O que você está sentindo hoje?". Embaixo, em letra menor: "Eu te ajudo a achar o lugar certo para ser atendido." E **um botão só**: "Conversar com a Annie" (o microfone continua dentro da conversa).
+
+### Erro no caminho
+- Na primeira foto o balão ficou claro e estreito. O estilo geral dos balões (`.balao`) vinha **depois** no arquivo e passava por cima do meu. No CSS, quando duas regras têm a mesma força, vence a que está mais embaixo. Deixei a minha mais forte escrevendo `.annie-chama .annie-chama__balao` (duas classes vencem uma).
+
+### Testes
+- Uma pergunta só, a Annie à esquerda do balão, um botão só que abre a conversa, e nada passa da largura, nem num celular bem estreito (320 px).
+
+### O que aprendi
+- No CSS, a regra mais **específica** vence. Se a força for igual, vence a que vem **depois**.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -3444,4 +3480,4 @@ Linha por linha:
 - [ ] **Testar o QR Code com outro celular de verdade** (no teste do computador já funcionou) (ele só abre o PDF em outro aparelho quando o site estiver na internet)
 - [ ] 20/12: escrever a descrição da entrega (problema, como ajuda, relevância, tecnologias)
 - [ ] 21/12: revisar tudo e enviar o e-mail para comunidade.techgirls@gmail.com
-- [ ] Mais animações no app (Annie viva no início, Annie falando, toque nos botões, anel no SAMU 192, resultado aparecendo, menu, ficha)
+- [ ] Mais animações no app: Annie viva no início, Annie falando, toque nos botões, resultado aparecendo, menu, ficha (o anel no SAMU 192 e o mapa ficaram prontos em 17/12)

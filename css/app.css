@@ -358,52 +358,42 @@ body:has(.tela:target) .splash {
   padding: 26px 20px 20px;
 }
 
+/* a Annie à esquerda e o balão dela ao lado, como na conversa */
 .annie-chama__fala {
   display: grid;
-  justify-items: center;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
   gap: 12px;
-  text-align: center;
 }
 
 .annie-chama__avatar {
-  width: 112px;
-  height: 112px;
-  padding-top: 10px;
+  width: 84px;
+  height: 84px;
+  padding-top: 8px;
   border: 4px solid var(--bege);
 }
 
-.annie-chama__fala .balao {
+/* a pontinha do balão (canto de baixo, à esquerda) aponta para a Annie
+   (".annie-chama" na frente: vence o estilo geral do .balao, que vem depois) */
+.annie-chama .annie-chama__balao {
+  justify-self: stretch;
+  max-width: none;
+  margin-bottom: 8px;
   background: var(--bege);
   box-shadow: none;
-  font-size: 1.45rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .annie-chama__convite {
-  max-width: 30ch;
   color: var(--texto-suave);
   line-height: 1.45;
 }
 
-.annie-chama__acoes {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.annie-chama__acoes .botao:first-child {
-  flex: 1;
+.annie-chama__botao {
   min-height: 58px;
-  padding-inline: 16px;
   font-size: 1.1rem;
-}
-
-.botao--redondo {
-  flex: none;
-  width: 58px;
-  height: 58px;
-  padding: 0;
 }
 
 /* unidade mais perto */
@@ -452,9 +442,9 @@ body:has(.tela:target) .splash {
 
 /* celular bem estreito: tudo um pouco mais compacto */
 @media (max-width: 340px) {
-  .annie-chama__avatar { width: 92px; height: 92px; }
-  .annie-chama__fala .balao { font-size: 1.2rem; }
-  .annie-chama__acoes .botao:first-child { padding-inline: 10px; font-size: 1rem; }
+  .annie-chama__avatar { width: 68px; height: 68px; }
+  .annie-chama__balao { font-size: 1.05rem; }
+  .annie-chama__botao { font-size: 1rem; }
 }
 
 .ficticio {
@@ -924,6 +914,18 @@ body:has(.tela:target) .splash {
 }
 
 /* só o que acabou de chegar entra animado (o conversa.js marca) */
+/* botão "Ligar para o SAMU (192)": um anel vermelho sai dele, de novo e de novo,
+   para chamar a atenção (só no 192; o do CVV e o 192 do topo ficam parados) */
+.botao--perigo[href="tel:192"] {
+  animation: anel-192 1.8s ease-out infinite;
+}
+
+@keyframes anel-192 {
+  from { box-shadow: 0 0 0 0 rgb(179 38 30 / 55%); }
+  70%,
+  to { box-shadow: 0 0 0 14px rgb(179 38 30 / 0%); }
+}
+
 .balao--novo,
 .respostas > * {
   animation: entrar 0.35s ease both;
