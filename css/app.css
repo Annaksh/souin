@@ -66,14 +66,7 @@ body.app {
 }
 
 body:has(.tela--nome:target) .menu,
-body:has(.tela--nome:target) .aviso,
-.app:not(:has(.tela:target)) .menu,
-.app:not(:has(.tela:target)) .aviso {
-  display: none;
-}
-
-/* no início, só a conversa com a Annie (o aviso aparece nas outras telas) */
-body:has(.tela--inicio:target) .aviso {
+.app:not(:has(.tela:target)) .menu {
   display: none;
 }
 
@@ -1475,13 +1468,4 @@ body:has(.tela:target) .splash {
 .recado--visivel {
   opacity: 1;
   transform: translate(-50%, 0);
-}
-
-/* ---------- aviso ---------- */
-
-.aviso {
-  padding: 12px 22px 0;
-  color: var(--texto-suave);
-  font-size: 0.85rem;
-  text-align: center;
 }

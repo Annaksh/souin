@@ -2746,6 +2746,22 @@ O foco principal do Souin é a **Annie** e a conversa com ela. Mas, na tela inic
 
 ---
 
+## 16/12/2026 — Tirei a frase "não substitui um profissional de saúde" do app (decidido por mim)
+
+### O que mudou
+- A frase "Este app orienta, mas não substitui um profissional de saúde." **saiu de todas as telas do app**.
+- Ela **continua** no `README.md` e no site de apresentação (`index.html`), que não são o app.
+
+### Onde mudou
+- `app.html`: apaguei o `<p class="aviso">` do fim da página.
+- `css/app.css`: apaguei o estilo `.aviso` e as regras que escondiam o aviso em algumas telas (não tem mais o que esconder).
+- Refiz as fotos 10, 11 e 12 de `docs/esbocos/` (e a cópia da Área de Trabalho), que ainda mostravam a frase.
+
+### Erro no caminho
+- Meu primeiro jeito de apagar o estilo falhou duas vezes: eu procurava o texto do `.aviso` **com uma linha em branco depois**, mas ele era o **último** pedaço do arquivo, sem nada depois. Quando a busca não acha o texto **exatamente** igual, a troca não acontece.
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
