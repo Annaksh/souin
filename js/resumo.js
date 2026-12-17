@@ -307,6 +307,8 @@ async function montarResumo() {
   tela.querySelector(".resumo__lugar").textContent = dados.lugar.titulo;
   tela.querySelector(".resumo__unidade").textContent = dados.lugar.unidade;
   tela.querySelector(".resumo__motivo").textContent = dados.lugar.motivo;
+  // "Ver no mapa" abre o mapa filtrado no tipo do lugar (em casa: a UBS, se piorar)
+  tela.querySelector(".resumo__mapa").dataset.filtro = TIPO_NO_MAPA[dados.lugar.nivel] || "ubs";
   tela.querySelector(".resumo__qr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
   tela.querySelector(".resumo__vazia").hidden = !lido.fichaVazia;
 

@@ -2383,6 +2383,135 @@ limparFicha();
 
 ---
 
+## 16/12/2026 — Ligando os botões que não faziam nada (pedido meu)
+
+### O que decidi
+Primeiro **ligar os botões**; os **textos e a lógica da conversa** com a Annie ficam **por último**.
+
+### O que estava solto e para onde foi
+| Botão | Antes | Agora |
+|---|---|---|
+| Resultado → "Ver UBS perto de mim" | voltava ao Início | abre o **Mapa já filtrado em UBS** |
+| Resultado → "Começar de novo" | voltava ao Início | abre a **conversa com a Annie** |
+| Início → cartões **UBS** e **UPA 24h** ("Onde ser atendido") | não faziam nada | abrem o **Mapa filtrado** (UBS / UPA) |
+| Início → cartão "Perto de você" (UBS Jardim das Flores) | Mapa | Mapa **filtrado em UBS** |
+| Resumo → **"Ver no mapa"** (novo) | — | Mapa filtrado no tipo do lugar indicado (em casa: UBS) |
+| Menu **Mapa** e atalho **Mapa** | Mapa | Mapa com **"Todas"** marcado |
+| Conversa → **🔊 Ler tudo** | nada | o celular **lê a conversa em voz alta**; tocando de novo, para |
+| Conversa → **🔊 Ouvir** | nada | lê **só aquele balão** |
+| Conversa → **🎤** | nada | **ouve "sim" ou "não"** e toca na resposta certa |
+
+- O cartão **"Em casa"** continua só informativo (não tem lugar para levar).
+- Ainda falta: as duas respostas da conversa levam para o **mesmo** resultado ("Procure a UBS"). Isso entra quando eu arrumar a conversa.
+
+### Onde mudou
+- `js/ligacoes.js` (**arquivo novo**): o filtro do mapa e os botões de voz.
+- `app.html`: os links ganharam `data-filtro="..."`, os cartões UBS e UPA viraram links (o mesmo truque do cartão da Emergência), entrou o link "Ver no mapa" no resumo e o `<script src="js/ligacoes.js">`.
+- `css/app.css`: o microfone fica **vermelho e pulsando** enquanto ouve; o "Ler tudo" fica **aceso** enquanto lê; o contorno do cartão (quando se usa o teclado) usa a cor do próprio cartão.
+- `js/resumo.js`: escolhe o filtro do "Ver no mapa".
+
+### Como funciona (JavaScript) — `js/ligacoes.js`
+
+#### 1. O mapa já filtrado
+```js
+document.addEventListener("click", function (evento) {
+  var link = evento.target.closest("[data-filtro]");
+  if (!link) return;
+  var filtro = document.getElementById("filtro-" + link.dataset.filtro);
+  if (filtro) filtro.checked = true;
+});
+```
+- `document.addEventListener("click", ...)`: fica de olho em **todos os toques** da página (um "porteiro" só, em vez de um para cada botão).
+- `evento.target`: **onde** a pessoa tocou (pode ser o texto ou o ícone de dentro do link).
+- `.closest("[data-filtro]")`: sobe pelos "pais" até achar um elemento com `data-filtro`. É como perguntar "de quem é esta mão?" e subir até achar a pessoa.
+- `if (!link) return;`: se o toque não foi num desses links, não faz nada.
+- `link.dataset.filtro`: lê o `data-filtro` do HTML (por exemplo, `"ubs"`).
+- `document.getElementById("filtro-" + ...)`: acha o botão redondo do filtro (`filtro-ubs`).
+- `filtro.checked = true`: **marca** esse filtro. O CSS do mapa (que já existia) esconde as outras unidades sozinho.
+- O próprio link (`href="#mapa"`) é quem troca de tela.
+
+#### 2. Ler em voz alta
+```js
+var temVoz = "speechSynthesis" in window;
+```
+- `speechSynthesis` é a **voz do próprio celular** (a mesma dos leitores de tela). `"..." in window` pergunta se o navegador tem essa ferramenta.
+
+```js
+function falar(texto, aoTerminar) {
+  if (!temVoz) { mostrarRecado("Este navegador não lê em voz alta."); return; }
+  speechSynthesis.cancel();
+  var fala = new SpeechSynthesisUtterance(texto);
+  fala.lang = "pt-BR";
+  fala.rate = 0.95;
+  if (aoTerminar) fala.onend = aoTerminar;
+  speechSynthesis.speak(fala);
+}
+```
+- `speechSynthesis.cancel()`: **para** o que estava sendo falado antes (senão as falas se empilham).
+- `new SpeechSynthesisUtterance(texto)`: cria uma "fala" com o texto. É como entregar um **bilhete** para alguém ler.
+- `fala.lang = "pt-BR"`: para ler com **sotaque brasileiro**.
+- `fala.rate = 0.95`: um pouquinho **mais devagar** que o normal.
+- `fala.onend = aoTerminar`: quando terminar de falar, avisa (o "Ler tudo" usa isso para se apagar).
+- `speechSynthesis.speak(fala)`: **fala**.
+
+```js
+function comPonto(frase) {
+  return /[.?!]$/.test(frase) ? frase : frase + ".";
+}
+```
+- `/[.?!]$/` é uma busca: "termina (`$`) com ponto, interrogação ou exclamação?". O `.test(frase)` responde sim ou não.
+- Se já termina, deixa; se não, põe um ponto. O ponto faz a voz **pausar**.
+- **Erro no caminho:** na primeira versão, a voz lia "atendimento?." e emendava a lista ("no peito Falta de ar"). Com o `comPonto` e lendo **cada item da lista** separado (`querySelectorAll("p, li")`), as pausas ficaram certas.
+
+```js
+function textoDoBalao(balao) {
+  var copia = balao.cloneNode(true);
+  copia.querySelectorAll("button").forEach(function (botao) { botao.remove(); });
+  ...
+}
+```
+- `cloneNode(true)`: faz uma **cópia** do balão (com tudo dentro). Mexo na cópia, e a tela não muda.
+- Tira os botões da cópia, para a voz não ler "Ouvir".
+
+#### 3. Responder falando (🎤)
+```js
+var Reconhecer = window.SpeechRecognition || window.webkitSpeechRecognition;
+```
+- É a ferramenta que **transforma voz em texto**. Cada navegador dá um nome diferente para ela, então pego o que existir. Alguns navegadores **não têm** (aí aparece o recado "Este navegador não ouve a voz. Toque na resposta.").
+
+```js
+ouvido.onresult = function (resultado) {
+  var dito = resultado.results[0][0].transcript.toLowerCase();
+  if (/\bsim\b/.test(dito)) {
+    document.querySelector("#conversa .resposta--forte").click();
+  } else if (/\bn[aã]o\b/.test(dito)) {
+    document.querySelector("#conversa .resposta:not(.resposta--forte)").click();
+  } else {
+    mostrarRecado("Não entendi. Fale \"sim\" ou \"não\".");
+  }
+};
+```
+- `onresult`: acontece quando o celular **entendeu** o que a pessoa falou.
+- `results[0][0].transcript`: o **texto** do que foi falado (o primeiro palpite).
+- `/\bsim\b/`: procura a **palavra** "sim" sozinha. O `\b` é a "borda" da palavra: assim, "assim" **não** conta como "sim".
+- `/\bn[aã]o\b/`: procura "não" **ou** "nao" (o `[aã]` aceita as duas letras).
+- `.click()`: o código **toca no botão** como se fosse o dedo da pessoa.
+- `onstart` e `onend`: ligam e desligam o microfone vermelho pulsando.
+
+### Testes
+- "Ver UBS perto de mim": mapa com só as 2 UBS. Menu Mapa: as 4 unidades. Cartão UPA: só a UPA. Cartão UBS (tocando em qualquer lugar do cartão) e "Perto de você": filtro UBS.
+- "Começar de novo": abriu a conversa.
+- Resumo de uma ficha com tosse forte (UPA): "Ver no mapa" abriu o mapa filtrado em UPA.
+- 🔊 e 🎤: testei com uma **voz e um microfone de mentira** (no teste não dá para falar de verdade). "Ler tudo" leu a conversa com as pausas certas e se apagou no fim; "Ouvir" leu só o balão; falando "sim" e "não", tocou na resposta; falando "talvez", avisou "Não entendi"; sem microfone no navegador, avisou para tocar na resposta.
+- Nenhum erro de JavaScript.
+
+### O que aprendi
+- Um "porteiro" só (`document.addEventListener("click")` + `closest`) serve para **vários** botões de uma vez.
+- O navegador tem **voz** (`speechSynthesis`) e **ouvido** (`SpeechRecognition`) prontos, mas o ouvido **não existe em todos** os navegadores: sempre ter um plano B (tocar na resposta).
+- `\b` numa busca = borda de palavra.
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -2399,7 +2528,10 @@ limparFicha();
   - [x] **Telas de pergunta:** dar mais vida (um elemento visual) e deixar o "Voltar" fácil de achar
   - [x] **Rodapé:** acabar com o espaço vazio grande antes dele
   - [ ] Ver se tiro o 2º parágrafo do topo, que repete o passo 03
-- [ ] **URGENTE: na conversa, "Sim, tem alguma dessas" tem que levar para a EMERGÊNCIA (192)**, e não para "Procure a UBS"
+- [x] Ligar os botões soltos (mapa filtrado, voz, microfone) — feito em 16/12
+- [ ] **POR ÚLTIMO (decidido por mim): arrumar a conversa com a Annie** — textos, nomes e o que ela fala
+  - [ ] **URGENTE:** "Sim, tem alguma dessas" tem que levar para a **EMERGÊNCIA (192)**, e não para "Procure a UBS"
+  - [ ] Testar o 🎤 e o 🔊 num celular de verdade (no teste foi com voz e microfone de mentira)
 - [ ] Testar o visual novo e as animações no meu celular e ir ajustando
 - [x] **Ficha: salvar de verdade** no celular (`localStorage`) e fazer o "Apagar ficha" funcionar — feito em 16/12
 - [ ] **Números úteis** na tela inicial, para tocar e ligar (deixei para depois)

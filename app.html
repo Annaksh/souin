@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="css/app.css" />
     <script src="js/ficha.js" defer></script>
     <script src="js/nome.js" defer></script>
+    <script src="js/ligacoes.js" defer></script>
     <!-- bibliotecas grátis (copiadas aqui para funcionar sem internet) -->
     <script src="js/vendor/qrcode.js" defer></script>
     <script src="js/vendor/jspdf.umd.min.js" defer></script>
@@ -320,8 +321,8 @@
           </p>
         </article>
         <div class="resultado__acoes">
-          <a class="botao botao--largo" href="#inicio">Ver UBS perto de mim</a>
-          <a class="resultado__denovo" href="#inicio">Começar de novo</a>
+          <a class="botao botao--largo" href="#mapa" data-filtro="ubs">Ver UBS perto de mim</a>
+          <a class="resultado__denovo" href="#conversa">Começar de novo</a>
         </div>
       </section>
 
@@ -396,7 +397,7 @@
                 ><small>Sangue, alergias e remédios</small></span
               >
             </a>
-            <a class="atalho" href="#mapa">
+            <a class="atalho" href="#mapa" data-filtro="todas">
               <span class="atalho__icone"
                 ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
                   <path
@@ -419,23 +420,24 @@
               <b>Em casa</b>
               <span>Sintomas leves</span>
             </li>
-            <li class="lugar" style="--cor: var(--ubs)">
+            <!-- UBS e UPA: o cartão leva ao mapa, já filtrado -->
+            <li class="lugar lugar--liga" style="--cor: var(--ubs)">
               <span class="lugar__icone"
                 ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     d="M4 21V9l8-5 8 5v12M9 21v-5h6v5M12 8v5M9.5 10.5h5"
                   /></svg
               ></span>
-              <b>UBS</b>
+              <b><a class="lugar__link" href="#mapa" data-filtro="ubs">UBS</a></b>
               <span>Consultas e exames</span>
             </li>
-            <li class="lugar" style="--cor: var(--upa)">
+            <li class="lugar lugar--liga" style="--cor: var(--upa)">
               <span class="lugar__icone"
                 ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="12" cy="12" r="9" />
                   <path d="M12 7v5l3 2" /></svg
               ></span>
-              <b>UPA 24h</b>
+              <b><a class="lugar__link" href="#mapa" data-filtro="upa">UPA 24h</a></b>
               <span>Urgência</span>
             </li>
             <!-- este cartão liga: o link "estica" e cobre o cartão inteiro -->
@@ -452,7 +454,7 @@
           </ul>
 
           <h2 class="secao-titulo">Perto de você</h2>
-          <a class="cartao unidade" href="#mapa">
+          <a class="cartao unidade" href="#mapa" data-filtro="ubs">
             <span
               class="unidade__pino"
               style="--cor: var(--ubs)"
@@ -1386,6 +1388,7 @@
           <p class="resumo__lugar"></p>
           <p class="resumo__unidade"></p>
           <p class="resumo__motivo"></p>
+          <a class="resumo__mapa" href="#mapa" data-filtro="todas">Ver no mapa</a>
           <div class="resumo__qr" role="img" aria-label="QR Code que abre o PDF do resumo"></div>
           <p class="resumo__dica">
             Na recepção, mostre este código. Com a câmera do celular, eles
@@ -1435,7 +1438,7 @@
         </svg>
         <span>Início</span>
       </a>
-      <a class="menu__item" href="#mapa">
+      <a class="menu__item" href="#mapa" data-filtro="todas">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path
             d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12zm0-9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"

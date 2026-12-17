@@ -1,0 +1,123 @@
+// Liga os botões que ainda não faziam nada:
+// os links que abrem o mapa já filtrado e os botões de voz da conversa.
+
+// ---------- 1. links que abrem o mapa já filtrado ----------
+// Um link com data-filtro="ubs" abre o mapa e marca o filtro "UBS".
+
+document.addEventListener("click", function (evento) {
+  var link = evento.target.closest("[data-filtro]");
+  if (!link) return;
+  var filtro = document.getElementById("filtro-" + link.dataset.filtro);
+  if (filtro) filtro.checked = true;
+});
+
+// ---------- 2. a Annie lê em voz alta (🔊) ----------
+
+var temVoz = "speechSynthesis" in window;
+var botaoLerTudo = document.querySelector(".conversa__ler");
+
+// Põe um ponto no fim da frase, se ela ainda não termina com . ? ou !
+function comPonto(frase) {
+  return /[.?!]$/.test(frase) ? frase : frase + ".";
+}
+
+// O texto de um balão, sem o "🔊 Ouvir" do botão de dentro dele.
+// Cada item de lista vira uma frase, para a voz fazer a pausa.
+function textoDoBalao(balao) {
+  var copia = balao.cloneNode(true);
+  copia.querySelectorAll("button").forEach(function (botao) {
+    botao.remove();
+  });
+  var partes = [];
+  copia.querySelectorAll("p, li").forEach(function (pedaco) {
+    partes.push(comPonto(pedaco.textContent.replace(/\s+/g, " ").trim()));
+  });
+  if (partes.length === 0) partes.push(comPonto(copia.textContent.replace(/\s+/g, " ").trim()));
+  return partes.join(" ");
+}
+
+function pararDeFalar() {
+  if (temVoz) speechSynthesis.cancel();
+  botaoLerTudo.setAttribute("aria-pressed", "false");
+}
+
+function falar(texto, aoTerminar) {
+  if (!temVoz) {
+    mostrarRecado("Este navegador não lê em voz alta.");
+    return;
+  }
+  speechSynthesis.cancel(); // para o que estava falando antes
+  var fala = new SpeechSynthesisUtterance(texto);
+  fala.lang = "pt-BR";
+  fala.rate = 0.95; // um pouco mais devagar, para entender bem
+  if (aoTerminar) fala.onend = aoTerminar;
+  speechSynthesis.speak(fala);
+}
+
+// "Ler tudo": lê a conversa e as respostas. Tocando de novo, para.
+botaoLerTudo.addEventListener("click", function () {
+  if (botaoLerTudo.getAttribute("aria-pressed") === "true") {
+    pararDeFalar();
+    return;
+  }
+  var partes = [];
+  document.querySelectorAll("#conversa .chat .balao:not(.digitando)").forEach(function (balao) {
+    var quem = balao.classList.contains("balao--eu") ? "Você: " : "";
+    partes.push(quem + textoDoBalao(balao)); // textoDoBalao já termina com ponto
+  });
+  var respostas = Array.prototype.map.call(document.querySelectorAll("#conversa .resposta"), function (resposta) {
+    return resposta.textContent.trim();
+  });
+  partes.push("Responda: " + respostas.join(", ou ") + ".");
+  botaoLerTudo.setAttribute("aria-pressed", "true");
+  falar(partes.join(" "), pararDeFalar);
+});
+
+// "Ouvir": lê só o balão onde o botão está.
+document.querySelectorAll(".balao__ouvir").forEach(function (botao) {
+  botao.addEventListener("click", function () {
+    falar(textoDoBalao(botao.closest(".balao")));
+  });
+});
+
+// Saiu da conversa: a Annie para de falar.
+window.addEventListener("hashchange", function () {
+  if (location.hash !== "#conversa") pararDeFalar();
+});
+
+// ---------- 3. responder falando (🎤) ----------
+// Ouve "sim" ou "não" e toca na resposta certa.
+
+var Reconhecer = window.SpeechRecognition || window.webkitSpeechRecognition;
+var botaoMic = document.querySelector(".falar__mic");
+
+botaoMic.addEventListener("click", function () {
+  if (!Reconhecer) {
+    mostrarRecado("Este navegador não ouve a voz. Toque na resposta.");
+    return;
+  }
+  pararDeFalar(); // a Annie não pode falar enquanto escuta
+  var ouvido = new Reconhecer();
+  ouvido.lang = "pt-BR";
+  ouvido.onstart = function () {
+    botaoMic.classList.add("falar__mic--ouvindo");
+    mostrarRecado("Pode falar: sim ou não");
+  };
+  ouvido.onend = function () {
+    botaoMic.classList.remove("falar__mic--ouvindo");
+  };
+  ouvido.onerror = function () {
+    mostrarRecado("Não consegui ouvir. Toque na resposta.");
+  };
+  ouvido.onresult = function (resultado) {
+    var dito = resultado.results[0][0].transcript.toLowerCase();
+    if (/\bsim\b/.test(dito)) {
+      document.querySelector("#conversa .resposta--forte").click();
+    } else if (/\bn[aã]o\b/.test(dito)) {
+      document.querySelector("#conversa .resposta:not(.resposta--forte)").click();
+    } else {
+      mostrarRecado("Não entendi. Fale \"sim\" ou \"não\".");
+    }
+  };
+  ouvido.start();
+});

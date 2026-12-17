@@ -497,7 +497,7 @@ body:has(.tela:target) .splash {
 }
 
 .lugar--liga:has(.lugar__link:focus-visible) {
-  outline: 3px solid var(--emergencia);
+  outline: 3px solid var(--cor);
   outline-offset: 2px;
 }
 
@@ -908,6 +908,12 @@ body:has(.tela:target) .splash {
   cursor: pointer;
 }
 
+/* lendo em voz alta: o botão fica "aceso" (toque de novo para parar) */
+.conversa__ler[aria-pressed="true"] {
+  background: var(--verde);
+  color: #fff;
+}
+
 /* celular bem estreito: as peças do topo encolhem para caber numa linha */
 @media (max-width: 340px) {
   .conversa__topo { gap: 8px; padding-inline: 14px; }
@@ -1115,6 +1121,16 @@ body:has(.tela:target) .splash {
   background: var(--verde-escuro);
   font-size: 1.2rem;
   cursor: pointer;
+}
+
+/* ouvindo a pessoa: o microfone fica vermelho e pulsa */
+.falar__mic--ouvindo {
+  background: var(--emergencia);
+  animation: ouvir 1s ease-in-out infinite;
+}
+
+@keyframes ouvir {
+  50% { box-shadow: 0 0 0 10px rgb(179 38 30 / 20%); }
 }
 
 /* ---------- 5. resultado ---------- */
@@ -1348,6 +1364,13 @@ body:has(.tela:target) .splash {
   margin-top: 4px;
   font-size: 0.92rem;
   font-weight: 500;
+}
+
+.resumo__mapa {
+  margin-top: 2px;
+  color: var(--cor);
+  font-size: 0.92rem;
+  font-weight: 700;
 }
 
 .resumo__editar {
