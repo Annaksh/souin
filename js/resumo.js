@@ -266,9 +266,11 @@ function escolherNivel() {
 // editar a ficha não troca a unidade; uma pessoa nova ganha outro sorteio.
 var sorteadas = {}; // tipo -> unidade sorteada nesta visita
 
-// Ficha limpa (ao entrar, "voltar" ou "Apagar ficha") = pessoa nova = novo sorteio.
+// Ficha limpa (ao entrar, "voltar" ou "Apagar ficha") = pessoa nova =
+// novo sorteio e novo atendimento no histórico.
 ficha.addEventListener("reset", function () {
   sorteadas = {};
+  idAtendimento = null;
 });
 
 // Quem tem menos de 14 anos é criança (pode ir ao Hospital Infantil).
@@ -325,13 +327,37 @@ function lerTudo() {
 var tela = document.querySelector("#resumo");
 var CORES_CSS = { casa: "--casa", ubs: "--ubs", upa: "--upa", emergencia: "--emergencia" };
 var atual = null; // o último resumo montado (para o PDF)
+var idAtendimento = null; // o atendimento desta ficha no histórico
+var guardadoParaAbrir = null; // atendimento antigo escolhido no histórico
+
+// Chamada pela tela do histórico: mostra um atendimento antigo no resumo.
+function abrirDoHistorico(dados) {
+  guardadoParaAbrir = dados;
+  if (location.hash === "#resumo") montarResumo();
+  else location.hash = "#resumo";
+}
 
 // "async": esta receita tem uma parte que demora um pouquinho
 // (comprimir os dados), e o "await" espera ela terminar.
 async function montarResumo() {
-  var lido = lerTudo();
-  // só o que vai para o PDF (o resto fica no celular)
-  var dados = { data: lido.data, lugar: lido.lugar, itens: lido.itens, anamnese: lido.anamnese };
+  var antigo = guardadoParaAbrir !== null;
+  var dados, fichaVazia;
+  if (antigo) {
+    dados = guardadoParaAbrir;
+    guardadoParaAbrir = null; // na próxima vez, volta ao resumo da ficha de agora
+    fichaVazia = false;
+  } else {
+    var lido = lerTudo();
+    // só o que vai para o PDF (o resto fica no celular)
+    dados = { data: lido.data, lugar: lido.lugar, itens: lido.itens, anamnese: lido.anamnese };
+    fichaVazia = lido.fichaVazia;
+    // ficha preenchida vira atendimento no histórico (editar só atualiza)
+    if (!fichaVazia) {
+      if (!idAtendimento) idAtendimento = novoIdAtendimento();
+      salvarNoHistorico(idAtendimento, dados);
+    }
+  }
+  mostrarModo(antigo, dados.data);
   var link = linkDoPDF(await empacotar(dados));
   var qr = criarQR(link); // o QR leva o link que abre o PDF
   atual = { dados: dados, qr: qr, link: link };
@@ -343,13 +369,27 @@ async function montarResumo() {
   // "Ver no mapa" abre o mapa filtrado no tipo do lugar (em casa: a UBS, se piorar)
   tela.querySelector(".resumo__mapa").dataset.filtro = TIPO_NO_MAPA[dados.lugar.nivel] || "ubs";
   tela.querySelector(".resumo__qr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
-  tela.querySelector(".resumo__vazia").hidden = !lido.fichaVazia;
+  tela.querySelector(".resumo__vazia").hidden = !fichaVazia;
 
   // textContent (e não innerHTML): o texto vem do que a pessoa digitou
-  tela.querySelector(".resumo__anamnese").hidden = lido.fichaVazia;
+  tela.querySelector(".resumo__anamnese").hidden = fichaVazia;
   tela.querySelector(".resumo__texto").textContent = dados.anamnese;
-  tela.querySelector(".resumo__itens").hidden = lido.fichaVazia;
+  tela.querySelector(".resumo__itens").hidden = fichaVazia;
   mostrarItens(tela.querySelector(".resumo__lista"), dados.itens);
+}
+
+// Resumo de agora x atendimento antigo: muda os textos, o "voltar" e o "Editar".
+function mostrarModo(antigo, data) {
+  var voltar = tela.querySelector(".voltar-redondo");
+  voltar.href = antigo ? "#historico" : "#ficha";
+  voltar.setAttribute("aria-label", antigo ? "Voltar para o histórico" : "Voltar para a ficha");
+  tela.querySelector(".resumo__topo p").textContent = antigo
+    ? "Atendimento de " + data
+    : "Feito agora, com a sua ficha";
+  tela.querySelector(".resumo__rotulo").textContent = antigo
+    ? "Lugar indicado"
+    : "Melhor lugar para ir agora";
+  tela.querySelector(".resumo__editar").hidden = antigo; // a ficha de agora é outra
 }
 
 function aoTrocarTela() {

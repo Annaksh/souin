@@ -25,4 +25,13 @@ Fotos das telas, tiradas em 16/12/2026, na ordem das mudanças.
 | `14-atual-mapa-das-unidades.png` | Mapa com as 8 unidades fictícias, em ordem de distância. |
 | `15-atual-resumo-para-a-unidade.png` | Resumo para a unidade, com QR Code que abre o PDF (aqui com a ficha vazia). |
 
+## Histórico de atendimentos (16/12/2026)
+
+| Foto | O que mostra |
+|---|---|
+| `16-historico-botao-na-ficha.png` | Fim da ficha: Salvar ficha, Ver histórico de atendimentos e Apagar ficha. |
+| `17-historico-lista.png` | A lista: só a data e a unidade de cada atendimento. |
+| `18-historico-atendimento-aberto.png` | Um atendimento antigo aberto: lugar indicado, data e QR Code. |
+| `19-historico-vazio.png` | Histórico ainda vazio. |
+
 Todos os dados e unidades nas telas são fictícios.

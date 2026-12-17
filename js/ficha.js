@@ -71,8 +71,8 @@ ficha.addEventListener("change", aoMudar);
 ficha.addEventListener("input", aoMudar);
 
 // ---------- a ficha começa sempre em branco ----------
-// Nada fica guardado no aparelho: cada pessoa que entra encontra a ficha vazia.
-// (Os dados ficam só enquanto a pessoa usa o app, e vão para o resumo.)
+// A ficha não fica guardada: cada pessoa que entra encontra a ficha vazia.
+// (Os resumos prontos ficam no histórico de atendimentos: historico.js.)
 
 // Apaga a ficha que versões antigas do app guardavam no aparelho.
 try {

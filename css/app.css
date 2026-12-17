@@ -1469,3 +1469,64 @@ body:has(.tela:target) .splash {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
+/* ---------- histórico de atendimentos ---------- */
+
+.tela--historico {
+  display: none;
+  padding: 0 18px 4px;
+}
+
+.tela--historico:target {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.tela--historico [hidden] {
+  display: none;
+}
+
+.historico__lista {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+/* cada atendimento: a data e a unidade, com a cor do lugar na borda */
+.historico__item {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  border: 0;
+  border-left: 6px solid var(--cor);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.historico__item b {
+  font-size: 1.05rem;
+}
+
+.historico__item span {
+  color: var(--texto-suave);
+}
+
+.historico__vazio {
+  display: grid;
+  gap: 10px;
+  text-align: center;
+}
+
+.historico__apagar {
+  justify-self: center;
+  padding: 6px;
+  border: 0;
+  background: none;
+  color: var(--emergencia);
+  font: 700 0.9rem var(--fonte);
+  text-decoration: underline;
+  cursor: pointer;
+}

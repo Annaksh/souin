@@ -2780,6 +2780,188 @@ O foco principal do Souin é a **Annie** e a conversa com ela. Mas, na tela inic
 
 ---
 
+## 16/12/2026 — Histórico de atendimentos (ideia minha)
+
+### Por que fiz
+Para a pessoa **mostrar ao profissional os atendimentos anteriores** e **acompanhar** a própria saúde. Cada resumo que ela leva para a UBS, a UPA ou o hospital agora fica guardado no app.
+
+### Como eu quis (decidido por mim)
+- Na **Minha ficha**: **Salvar ficha**, **Ver histórico de atendimentos** e **Apagar ficha**.
+- Na lista do histórico: **só a data e a unidade** (ex.: "16/12/2026 · UBS Vila Nova").
+- Ao abrir um item: **tudo completo**, como no dia: o lugar, o **QR Code**, o que a pessoa sentia e o PDF.
+- **Editar e salvar de novo no mesmo atendimento só atualiza, não duplica.** Uma ficha nova só começa quando a pessoa começa uma ficha nova.
+
+### Decisões que também ficaram
+- O histórico fica guardado **só neste celular** (`localStorage`), sem servidor e sem login. A ficha continua começando em branco.
+- **Ficha vazia não entra** no histórico (seria um atendimento sem nada).
+- No atendimento antigo: o subtítulo vira "Atendimento de 16/12/2026, 23:36", o rótulo vira "Lugar indicado", some o "Editar minha ficha" (a ficha de agora é outra) e a seta volta para o histórico.
+- Botão **"Apagar histórico"**, que pergunta antes de apagar.
+- Escolhemos entre 2 jeitos: **(A)** reabrir a própria tela de Resumo com os dados guardados, ou **(B)** abrir direto a página do PDF. Escolhi a **A**: funciona sem internet e mostra o QR Code grande na tela.
+- O desenho está em `docs/historico-atendimentos-design.md` e o plano em `docs/historico-atendimentos-plano.md`.
+
+### Onde mudou
+- `js/historico.js` (**arquivo novo**): guarda, lê e apaga o histórico, e monta a lista.
+- `js/resumo.js`: salva o atendimento quando monta o resumo e sabe mostrar um atendimento antigo.
+- `app.html`: o botão "Ver histórico de atendimentos" na ficha, a tela nova `#historico` e o `<script src="js/historico.js">`.
+- `css/app.css`: o estilo da tela do histórico.
+- `js/ficha.js`: só um comentário que estava desatualizado.
+
+### Como funciona (JavaScript)
+
+**Imagine uma gaveta no celular.** O `localStorage` é uma gaveta do navegador onde dá para guardar **texto** com uma etiqueta. Ela continua lá mesmo depois de fechar o app. A etiqueta da nossa gaveta é `"souin-historico"`.
+
+#### 1. Ler a gaveta
+```js
+var CHAVE_HISTORICO = "souin-historico";
+
+function lerHistorico() {
+  try {
+    var lista = JSON.parse(localStorage.getItem(CHAVE_HISTORICO) || "[]");
+    return Array.isArray(lista) ? lista : [];
+  } catch (erro) {
+    return [];
+  }
+}
+```
+- `var CHAVE_HISTORICO = "souin-historico";`: guarda o nome da etiqueta numa "caixinha" (variável), para não escrever o nome errado em algum lugar.
+- `function lerHistorico() { ... }`: uma **receita** com nome. Quem chamar `lerHistorico()` recebe a lista de atendimentos.
+- `try { ... } catch (erro) { ... }`: "**tente** fazer isto; se **der erro**, faça aquilo". É como tentar abrir a gaveta: se ela estiver emperrada (navegador que bloqueia, ou papel rasgado lá dentro), em vez de o app travar, a gente devolve uma lista vazia.
+- `localStorage.getItem(CHAVE_HISTORICO)`: abre a gaveta e pega o texto com aquela etiqueta. Se a gaveta estiver vazia, vem `null` (nada).
+- `|| "[]"`: o `||` quer dizer "**ou então**". Se veio nada, usa `"[]"`, que é o texto de uma lista vazia.
+- `JSON.parse(...)`: a gaveta só guarda **texto**. O `JSON.parse` transforma esse texto de volta numa **lista de verdade**. É como desdobrar uma carta.
+- `Array.isArray(lista) ? lista : []`: "isto **é uma lista**? Se sim (`?`), devolve ela; se não (`:`), devolve uma lista vazia". Proteção caso tenha algo estranho guardado.
+
+#### 2. Escrever na gaveta
+```js
+function gravarHistorico(lista) {
+  try {
+    localStorage.setItem(CHAVE_HISTORICO, JSON.stringify(lista));
+  } catch (erro) {
+  }
+}
+```
+- `JSON.stringify(lista)`: o contrário do `parse`. **Dobra** a lista e vira texto, para caber na gaveta.
+- `localStorage.setItem(etiqueta, texto)`: guarda o texto na gaveta com a etiqueta (se já tinha, troca pelo novo).
+- O `catch` vazio: se não der para guardar, o app segue funcionando; só o histórico não fica.
+
+#### 3. Salvar um atendimento (atualizar ou criar)
+```js
+function salvarNoHistorico(id, dados) {
+  var lista = lerHistorico();
+  var achado = lista.find(function (item) { return item.id === id; });
+  if (achado) {
+    achado.dados = dados;
+  } else {
+    lista.unshift({ id: id, dados: dados });
+  }
+  gravarHistorico(lista);
+}
+```
+- Cada atendimento tem um **`id`**, que é como o **número de uma senha** de atendimento: identifica aquele atendimento e nenhum outro.
+- `lista.find(...)`: procura na lista o **primeiro** item cujo `id` é igual (`===`) ao que recebemos. Se não acha, devolve `undefined` (nada).
+- `if (achado) { achado.dados = dados; }`: **achou** o mesmo atendimento? Então só **troca os dados** por os novos. É aqui que "editar não duplica".
+- `else { lista.unshift(...) }`: **não achou**? Então é atendimento novo. O `unshift` coloca no **começo** da lista, por isso o mais novo aparece primeiro.
+- `{ id: id, dados: dados }`: um "pacotinho" com duas gavetinhas: a senha e os dados do resumo.
+- `gravarHistorico(lista)`: guarda a lista atualizada na gaveta.
+
+#### 4. A "senha" de cada atendimento
+```js
+function novoIdAtendimento() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+```
+- `Date.now()`: o número de milissegundos desde 1970: muda a cada instante.
+- `.toString(36)`: escreve esse número usando letras e números (fica mais curto).
+- `Math.random().toString(36).slice(2, 7)`: mais 5 letrinhas sorteadas, para nunca repetir.
+- O resultado é algo como `"lz3k9ab12c"`.
+
+#### 5. Quando começa um atendimento novo (`resumo.js`)
+```js
+ficha.addEventListener("reset", function () {
+  sorteadas = {};
+  idAtendimento = null;
+});
+```
+- Quando a ficha é **zerada** (ao abrir o app, pelo "voltar" ou em "Apagar ficha"), a senha volta a ser `null` (nenhuma). O próximo resumo ganha uma senha nova = **atendimento novo**.
+
+```js
+if (!fichaVazia) {
+  if (!idAtendimento) idAtendimento = novoIdAtendimento();
+  salvarNoHistorico(idAtendimento, dados);
+}
+```
+- `if (!fichaVazia)`: o `!` quer dizer "**não**". "Se a ficha **não** está vazia...".
+- `if (!idAtendimento) idAtendimento = novoIdAtendimento();`: "se **ainda não tem** senha, pegue uma". Na 2ª vez que salva a mesma ficha, a senha já existe, então ela **continua a mesma**.
+- `salvarNoHistorico(idAtendimento, dados);`: com a mesma senha, o passo 3 **atualiza**; com senha nova, **cria**.
+
+#### 6. Abrir um atendimento antigo
+```js
+var guardadoParaAbrir = null;
+
+function abrirDoHistorico(dados) {
+  guardadoParaAbrir = dados;
+  if (location.hash === "#resumo") montarResumo();
+  else location.hash = "#resumo";
+}
+```
+- `guardadoParaAbrir`: um **bilhete** que diz "da próxima vez que montar o resumo, use **estes** dados antigos".
+- `location.hash = "#resumo"`: muda o fim do endereço para `#resumo`, e o app mostra a tela do resumo.
+
+```js
+var antigo = guardadoParaAbrir !== null;
+if (antigo) {
+  dados = guardadoParaAbrir;
+  guardadoParaAbrir = null;
+  fichaVazia = false;
+} else {
+  ... lê a ficha de agora e salva no histórico ...
+}
+mostrarModo(antigo, dados.data);
+```
+- `antigo` é **verdadeiro** se tem bilhete (`!==` quer dizer "é diferente de").
+- Se tem: usa os dados do bilhete e **rasga o bilhete** (`= null`). Isso é importante: se a pessoa depois salvar a ficha de agora, o resumo novo aparece, e não o antigo.
+- `mostrarModo(...)`: troca os textos ("Atendimento de..." / "Lugar indicado"), esconde o "Editar minha ficha" e faz a seta voltar para o histórico.
+
+#### 7. Montar a lista na tela (`historico.js`)
+```js
+lista.forEach(function (item) {
+  var botao = document.createElement("button");
+  ...
+  data.textContent = soData(item.dados.data);
+  lugar.textContent = ondeFoi(item.dados.lugar);
+  botao.addEventListener("click", function () {
+    abrirDoHistorico(item.dados);
+  });
+  ...
+});
+```
+- `forEach`: "**para cada** atendimento da lista, faça isto". Como passar por cada papel de uma pasta.
+- `document.createElement("button")`: **cria um botão novo** do zero, só com JavaScript.
+- `soData(...)`: de `"16/12/2026, 23:36"` pega só a parte antes da vírgula: `"16/12/2026"`.
+- `ondeFoi(...)`: de `"UBS Vila Nova · 1,6 km · ..."` pega só o nome. Se não tem unidade (cuidar em casa), mostra o lugar indicado.
+- `textContent` (e não `innerHTML`): coloca o texto **como texto**, nunca como código. É mais seguro.
+- `addEventListener("click", ...)`: "quando tocar neste botão, abra **este** atendimento".
+- O caminho todo: abrir a tela `#historico` → `montarHistorico()` lê a gaveta → cria um botão para cada atendimento → tocar num botão → `abrirDoHistorico` deixa o bilhete → vai para `#resumo` → o resumo lê o bilhete e mostra tudo, com o QR Code.
+
+### Testes
+- **Teste da gaveta** (node, com uma gaveta de mentira): guardar 2 → lê 2, o mais novo primeiro; salvar de novo com a mesma senha → continua 2, com os dados novos; apagar → 0; gaveta com papel rasgado ou bloqueada → lista vazia, sem quebrar.
+- **Teste no navegador** (o Edge comandado por um script, como se fosse uma pessoa, na largura de celular de 390 px), 18 conferências, todas certas:
+  - ficha vazia não entra; 1ª ficha entra; editar e salvar **não duplica** e atualiza;
+  - "Apagar ficha" + nova ficha = 2º atendimento; a lista mostra 2;
+  - abrir um antigo mostra a data, o QR Code e o que a pessoa sentia, sem "Editar minha ficha", e a seta volta ao histórico;
+  - depois, salvar a ficha de agora mostra o resumo **de agora**, sem duplicar;
+  - "Apagar histórico" esvazia e mostra a mensagem de vazio; itens estragados não quebram a tela.
+- Fotos em `docs/esbocos/` (16 a 19) e na pasta Esboços da Área de Trabalho (`esboco-26` a `esboco-29`).
+
+### O que aprendi
+- `localStorage` guarda **só texto**: `JSON.stringify` dobra a lista em texto; `JSON.parse` desdobra de volta.
+- Uma **senha (`id`)** por atendimento é o que permite **atualizar em vez de duplicar**.
+- `try/catch` evita que o app trave quando algo dá errado.
+- Um "bilhete" que a gente **rasga depois de usar** evita mostrar a coisa errada depois.
+- Antes, eu tinha decidido que **nada** ficava no celular. Agora a **ficha** continua não ficando, mas o **histórico** fica. Isso muda a frase da apresentação: "seus atendimentos ficam só no seu celular, nunca num servidor".
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -2838,6 +3020,8 @@ O foco principal do Souin é a **Annie** e a conversa com ela. Mas, na tela inic
 - [ ] **Ligar o resultado ao mapa da rede local** (ideia minha)
   - Problema: o app diz "procure atendimento", mas não diz **onde**.
   - Solução: cruzar a gravidade com as unidades próximas. Caso leve (verde): agendar na UBS do bairro. Caso médio (amarelo/laranja): mostrar a UPA mais perto com **menos espera**. Combina com o item "Unidades por perto" do dia 18/12.
+- [x] **Histórico de atendimentos** (ideia minha) — feito em 16/12
+- [ ] Apagar **um** atendimento do histórico por vez (hoje só dá para apagar tudo)
 - [ ] Revisar o roteiro das perguntas e os textos dos resultados
 - [ ] 17/12: testar todos os caminhos e ajustar a triagem
 - [ ] 18/12: "Unidades por perto" com dados **fictícios** (horário e "movimento agora")
