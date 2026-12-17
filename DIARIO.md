@@ -3803,6 +3803,53 @@ document.addEventListener("touchstart", function () {}, { passive: true });
 ### O que aprendi
 - `transform` e `scale` parecem a mesma coisa, mas são propriedades diferentes. Uma animação que trava o `transform` não trava o `scale`.
 
+## 17/12/2026 — Resultado aparecendo (escolhido por mim)
+
+### Onde mudou
+- `css/app.css` (bloco novo "resultado aparecendo", no fim)
+- `js/conversa.js` (uma linha na receita `balaoDoFim`)
+- Fotos: `docs/esbocos/33-resultado-chegando.png` e `34-emergencia-em-cascata.png` (e `esboco-43` e `esboco-44` na pasta Esboços)
+
+### O que mudou
+- **Fim da conversa:** o último balão da Annie (o do resultado) agora:
+  - tem uma **faixa na cor do lugar** indicado: verde (casa), azul (UBS), laranja-escuro (UPA) ou vermelho (emergência);
+  - chega **crescendo, com uma molinha**;
+  - solta um **brilho** em volta, na mesma cor, que se espalha e some.
+  - Os **botões do fim** entram **um depois do outro**. O do SAMU entra e continua com o anel pulsando.
+- **Tela de emergência:** as partes aparecem **em cascata**, de cima para baixo. Primeiro a Annie (com uma molinha), depois a etiqueta, o título "Ligue 192 agora", a frase, a lista e, por último, os botões.
+
+### Como funciona (JavaScript), a linha nova
+
+```js
+  balao.classList.add("conversa__fim--" + lugar.nivel); // a cor do lugar (CSS)
+```
+- `balao` é o balão do resultado que a Annie vai mostrar.
+- `.classList` é a **lista de classes** (as "etiquetas" que o CSS usa para dar estilo).
+- `.add(...)` **cola mais uma etiqueta** no balão.
+- `lugar.nivel` é a palavra que diz o lugar: `"casa"`, `"ubs"`, `"upa"` ou `"emergencia"`.
+- O `+` **junta os textos**: `"conversa__fim--" + "upa"` vira `"conversa__fim--upa"`.
+- Comparação: é como colar uma **etiqueta colorida numa pasta**. O JavaScript só cola a etiqueta com o nome do lugar; quem pinta da cor certa é o CSS (`.conversa__fim--upa { --cor: var(--upa); }`).
+- **O caminho:** a conversa acaba → `balaoDoFim` monta o balão → cola a etiqueta do lugar → o balão entra na tela com a classe `balao--novo` → o CSS vê as duas etiquetas e roda a animação com a cor certa.
+
+### Como funciona (CSS)
+- `--cor` é uma **variável**: cada etiqueta de lugar troca o valor dela, e a faixa e o brilho usam `var(--cor)`.
+- O brilho é uma sombra (`box-shadow`) que começa colada no balão, com a cor a 45%, e cresce até 16px ficando transparente. `color-mix(...)` mistura a cor do lugar com "transparente".
+- A cascata usa `:nth-child(2)`, `:nth-child(3)`... (o 2º filho, o 3º filho...) com **atrasos** (`animation-delay`) cada vez maiores.
+- O botão do SAMU tem **duas animações juntas**, separadas por vírgula: `entrar` (uma vez) e `anel-192` (para sempre), que começa depois que ele já entrou.
+- Quem desliga as animações no celular vê tudo pronto, sem movimento.
+
+### Testes
+- Navegador automático (Chromium):
+  - conversa até o fim pelo caminho "mal emocionalmente": o balão rodou `resultado-chega` e `resultado-brilho`, e os botões entraram com 0,45s e 0,55s de atraso.
+  - resultado de mentira "UPA": o balão ganhou a etiqueta `conversa__fim--upa`, com a faixa laranja-escura e o brilho (foto 33).
+  - tela de emergência: no meio da animação só a Annie e o título tinham aparecido (foto 34); no fim, tudo estava na tela e o 192 continuava pulsando.
+  - nenhum erro na página.
+- Falta testar **no meu celular**.
+
+### O que aprendi
+- Dá para colocar **duas animações** no mesmo elemento, separadas por vírgula, cada uma com seu tempo.
+- O JavaScript só precisa "etiquetar"; a parte visual fica toda no CSS.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -3884,4 +3931,4 @@ document.addEventListener("touchstart", function () {}, { passive: true });
 - [ ] **Testar o QR Code com outro celular de verdade** (no teste do computador já funcionou) (ele só abre o PDF em outro aparelho quando o site estiver na internet)
 - [ ] 20/12: escrever a descrição da entrega (problema, como ajuda, relevância, tecnologias)
 - [ ] 21/12: revisar tudo e enviar o e-mail para comunidade.techgirls@gmail.com
-- [ ] Mais animações no app: resultado aparecendo, menu, ficha (prontos em 17/12: mapa, anel no SAMU 192, Annie viva no início, Annie falando e toque nos botões)
+- [ ] Mais animações no app: menu, ficha (prontos em 17/12: mapa, anel no SAMU 192, Annie viva no início, Annie falando, toque nos botões e resultado aparecendo)

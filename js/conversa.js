@@ -410,6 +410,7 @@ function balaoDoFim(fim) {
     return balao;
   }
   var lugar = lugarFinal;
+  balao.classList.add("conversa__fim--" + lugar.nivel); // a cor do lugar (CSS)
   var unidade = lugar.unidade ? lugar.unidade.split(" · ")[0] : "";
   var fala;
   if (lugar.nivel === "emergencia") {
