@@ -1,15 +1,14 @@
-// O nome que a pessoa conta para a Annie: fica salvo no aparelho
-// e aparece no Início ("Boa tarde, Maria!").
+// O nome que a pessoa conta para a Annie aparece no Início ("Boa tarde, Maria!").
+// Ele NÃO fica guardado: cada pessoa que entra encontra o campo em branco.
 
-var CHAVE_NOME = "souin-nome";
 var campoNome = document.querySelector("#campo-nome");
+var nomeAgora = ""; // o nome só desta visita
 
-function lerNome() {
-  try {
-    return localStorage.getItem(CHAVE_NOME) || "";
-  } catch (erro) {
-    return ""; // navegador que não deixa guardar
-  }
+// Apaga o nome que versões antigas do app guardavam no aparelho.
+try {
+  localStorage.removeItem("souin-nome");
+} catch (erro) {
+  // navegador que não deixa usar o localStorage: não tinha nada guardado
 }
 
 // "Bom dia", "Boa tarde" ou "Boa noite", pela hora do aparelho.
@@ -21,8 +20,7 @@ function saudacaoDaHora() {
 }
 
 function mostrarNome() {
-  var nome = lerNome();
-  var primeiro = nome.split(" ")[0]; // "Maria da Silva" -> "Maria"
+  var primeiro = nomeAgora.split(" ")[0]; // "Maria da Silva" -> "Maria"
   var saudacao = document.querySelector(".inicio__saudacao");
   var titulo = document.querySelector("#titulo-inicio");
   if (primeiro) {
@@ -34,16 +32,17 @@ function mostrarNome() {
   }
 }
 
-// Quando a pessoa toca em "→", guarda o nome (o resumo.js muda a tela).
+// Quando a pessoa toca em "→", usa o nome (o resumo.js muda a tela).
 document.querySelector(".nome__campo").addEventListener("submit", function () {
-  var nome = campoNome.value.trim();
-  try {
-    if (nome) localStorage.setItem(CHAVE_NOME, nome);
-  } catch (erro) {
-    // sem lugar para guardar: o nome só não fica para a próxima vez
-  }
+  nomeAgora = campoNome.value.trim();
   mostrarNome();
 });
 
-campoNome.value = lerNome(); // quem já contou o nome não precisa digitar de novo
-mostrarNome();
+// Sempre em branco ao entrar, mesmo voltando pelo botão "voltar" do navegador.
+function limparNome() {
+  campoNome.value = "";
+  nomeAgora = "";
+  mostrarNome();
+}
+window.addEventListener("pageshow", limparNome);
+limparNome();

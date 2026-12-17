@@ -2248,6 +2248,70 @@ function lugarPelaFicha() {
 
 ---
 
+## 16/12/2026 — O nome para a Annie começa sempre em branco (pedido meu)
+
+### O problema
+Eu preenchi com o meu nome, compartilhei o link e abri de novo: o campo do nome já vinha **com o meu nome**. Coloquei outro nome, e da vez seguinte vinha com **o nome dessa outra pessoa**.
+Eu quero que **cada pessoa que entra** encontre o campo **em branco**, sem o nome de quem entrou antes.
+
+### Por que acontecia
+Na mudança anterior, o `js/nome.js` **guardava** o nome no aparelho (`localStorage`) e colocava de volta no campo. Num aparelho usado por várias pessoas (como o PC da apresentação), isso mostra o nome de quem veio antes.
+
+### Onde mudou
+- `js/nome.js`: o nome **não é mais guardado**. Ele vale só **enquanto a pessoa está usando** o app (fica numa "variável", que some quando a página fecha).
+- O app **apaga** o nome que a versão anterior tinha guardado (`localStorage.removeItem("souin-nome")`).
+- `app.html`: no campo do nome, `autocomplete="given-name"` virou `autocomplete="off"`. Assim o navegador **não sugere** nomes já digitados antes.
+
+### Como funciona (JavaScript) — o que mudou no `js/nome.js`
+```js
+var nomeAgora = "";
+```
+- Uma "gaveta" que existe **só na memória da página**. Quando a página fecha ou recarrega, ela volta a ficar vazia. É como escrever num **quadro branco**: quando a aula acaba, apaga.
+- A diferença para o `localStorage`: o `localStorage` é um **armário** que continua lá depois de fechar o navegador.
+
+```js
+try {
+  localStorage.removeItem("souin-nome");
+} catch (erro) {
+}
+```
+- `removeItem`: **tira** a gaveta "souin-nome" do armário. Serve para limpar o nome que a versão anterior guardou nos aparelhos que já usaram o app.
+
+```js
+document.querySelector(".nome__campo").addEventListener("submit", function () {
+  nomeAgora = campoNome.value.trim();
+  mostrarNome();
+});
+```
+- Quando a pessoa toca em **→**, o nome vai para o `nomeAgora` (o quadro branco), e o Início mostra "Boa noite, Fulana!".
+
+```js
+function limparNome() {
+  campoNome.value = "";
+  nomeAgora = "";
+  mostrarNome();
+}
+window.addEventListener("pageshow", limparNome);
+limparNome();
+```
+- `limparNome`: deixa o campo vazio, apaga o quadro branco e volta a saudação para "Que bom te ver.".
+- `"pageshow"`: é o aviso de que **a página apareceu na tela**. Ele acontece também quando a pessoa usa o botão **"voltar" do navegador**. Nesses casos, alguns navegadores mostram a página **do jeito que estava**, com o nome ainda escrito. Ouvindo o `pageshow`, o app limpa o campo também nessa hora.
+- O `limparNome();` sozinho, na última linha, limpa assim que o app abre.
+
+### Testes
+- Com um nome antigo guardado: o app abriu com o campo **vazio** e apagou o nome antigo.
+- Digitei "Karla Souza": o Início mostrou "Karla!".
+- Entrando de novo: campo **vazio**. Tocando em "Pular": "Que bom te ver.".
+- Usando o "voltar" do navegador: campo **vazio**.
+- Nenhum erro de JavaScript.
+
+### O que aprendi
+- **Guardar** no aparelho é bom para coisas **da pessoa dona do celular**. Num aparelho **compartilhado**, mostra os dados de quem veio antes.
+- Variável comum = **quadro branco** (some ao fechar). `localStorage` = **armário** (fica).
+- `autocomplete="off"` pede ao navegador para **não sugerir** o que já foi digitado antes.
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -2308,7 +2372,8 @@ function lugarPelaFicha() {
 - [x] Tirar o endereço público `souin.vercel.app` — feito em 16/12
 - [x] Abrir o site para todos: **https://souin.vercel.app** — feito em 16/12
 - [ ] Mostrar a regra do "melhor lugar" (ficha) para alguém da saúde revisar
-- [ ] Pensar se o "Apagar ficha" também deve apagar o nome guardado (hoje o nome fica numa gaveta separada)
+- [x] ~~Pensar se o "Apagar ficha" também deve apagar o nome guardado~~ — o nome não é mais guardado (16/12)
+- [ ] Decidir se a **ficha** também deve começar vazia para cada pessoa (hoje ela fica salva no aparelho)
 - [ ] **Testar o QR Code com outro celular de verdade** (no teste do computador já funcionou) (ele só abre o PDF em outro aparelho quando o site estiver na internet)
 - [ ] 20/12: escrever a descrição da entrega (problema, como ajuda, relevância, tecnologias)
 - [ ] 21/12: revisar tudo e enviar o e-mail para comunidade.techgirls@gmail.com
