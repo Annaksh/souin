@@ -51,6 +51,8 @@ function contarPartes() {
 
   textoProgresso.textContent = feitas + " de " + grupos.length + " partes";
   progresso.style.setProperty("--feito", (feitas / grupos.length) * 100 + "%");
+  // tudo preenchido: o CSS faz um brilho passar pela barra
+  progresso.classList.toggle("progresso--completo", feitas === grupos.length);
 }
 
 // "+ Adicionar outro remédio": copia a primeira linha, vazia, no fim da lista.

@@ -3979,6 +3979,51 @@ document.addEventListener("keydown", function (evento) {
 - `aria-expanded` avisa o leitor de tela se o menu está aberto ou fechado.
 - Antes de ajustar, **medir**: saber quantos pixels faltam evita ficar no chute.
 
+## 17/12/2026 — Ficha animada (escolhido por mim)
+
+### Onde mudou
+- `css/app.css` (bloco novo "ficha animada", no fim)
+- `js/ficha.js` (duas linhas na receita `contarPartes`)
+- Fotos: `docs/esbocos/38-ficha-abrindo.png` e `39-ficha-parte-feita.png` (e `esboco-48` e `esboco-49` na pasta Esboços)
+
+### O que mudou
+1. **Ao abrir a ficha:** a Annie chega com uma molinha, o balão sai dela e os cartões entram **um depois do outro**.
+2. **Parte preenchida:** o ícone do cartão (que já ficava verde) dá um **pulinho** e ganha um **selinho ✓** no cantinho.
+3. **Ficha completa (10 de 10):** um **brilho** passa duas vezes pela barra de progresso.
+4. **Ficha completa:** o botão **Salvar ficha** dá um pulinho, chamando para salvar.
+
+### Como funciona (JavaScript), as duas linhas novas
+
+```js
+  // tudo preenchido: o CSS faz um brilho passar pela barra
+  progresso.classList.toggle("progresso--completo", feitas === grupos.length);
+```
+- Essas linhas ficam dentro de `contarPartes`, a receita que já contava quantas partes estão preenchidas. Ela roda **toda vez** que a pessoa marca, desmarca ou escreve algo.
+- `feitas` é quantas partes estão preenchidas. `grupos.length` é quantas partes existem (10).
+- `feitas === grupos.length` pergunta: "**preencheu todas?**". Responde sim (`true`) ou não (`false`).
+- `progresso.classList.toggle("progresso--completo", ...)`: se a resposta for sim, **cola** a etiqueta `progresso--completo` na barra; se for não, **descola**.
+- Por que precisa de JavaScript? O CSS não sabe **contar**. Ele não consegue perguntar "a barra está em 100%?". Então o JavaScript conta e cola a etiqueta, e o CSS só olha a etiqueta.
+- Comparação: é como o **professor que corrige a prova** (JavaScript) e cola uma estrelinha. Quem pinta a estrelinha bonita é o CSS.
+- **O caminho:** a pessoa preenche a última parte → `aoMudar` → `contarPartes` conta 10 de 10 → cola `progresso--completo` → o CSS faz o brilho passar na barra e o botão Salvar dá o pulinho. Se ela apagar alguma coisa, conta 9 → descola a etiqueta.
+
+### Como funciona (CSS)
+- **Cascata ao abrir:** `#ficha:target` quer dizer "quando a ficha é a tela aberta". `:nth-of-type(1)`, `(2)`, `(3)` são o 1º, 2º e 3º cartão, cada um com um atraso maior. Os outros cartões, que ficam lá embaixo, entram todos juntos com o último atraso.
+- **Selinho ✓:** é um `::after` (pedacinho extra criado pelo CSS) com `scale: 0` (invisível). Quando a parte é preenchida, vira `scale: 1`, com molinha.
+- **Pulinho do ícone:** a animação roda quando a regra "esta parte está preenchida" (a mesma que já deixava o ícone verde) começa a valer. Enquanto a pessoa continua escrevendo, ela não repete.
+- **Brilho da barra:** é uma faixa clarinha (um `linear-gradient`) em cima do verde, que anda da esquerda para a direita (`background-position` de -100% a 200%). O `2` na animação faz passar **duas vezes**.
+- Quem desliga as animações no celular vê tudo pronto, sem movimento.
+
+### Testes
+- Navegador automático (Chromium):
+  - ao abrir: no meio da animação, a Annie e o balão já estavam lá e o primeiro cartão estava entrando (foto 38);
+  - escrevendo "Maria" no nome: o ícone estava no meio do pulinho (1,25 do tamanho) e depois o ✓ apareceu (foto 39);
+  - preenchendo as 10 partes: o texto ficou "10 de 10 partes", a barra ganhou `progresso--completo` com o brilho e o botão Salvar fez o pulinho;
+  - nenhum erro na página.
+- Falta testar **no meu celular**.
+
+### O que aprendi
+- O CSS não sabe contar. Quando a animação depende de um número ("preencheu tudo?"), o JavaScript conta e só cola uma etiqueta.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -4060,4 +4105,5 @@ document.addEventListener("keydown", function (evento) {
 - [ ] **Testar o QR Code com outro celular de verdade** (no teste do computador já funcionou) (ele só abre o PDF em outro aparelho quando o site estiver na internet)
 - [ ] 20/12: escrever a descrição da entrega (problema, como ajuda, relevância, tecnologias)
 - [ ] 21/12: revisar tudo e enviar o e-mail para comunidade.techgirls@gmail.com
-- [ ] Mais animações no app: ficha (prontos em 17/12: mapa, anel no SAMU 192, Annie viva no início, Annie falando, toque nos botões, resultado aparecendo e menu)
+- [x] Mais animações no app — todas feitas em 17/12: mapa, anel no SAMU 192, Annie viva no início, Annie falando, toque nos botões, resultado aparecendo, menu e ficha
+- [ ] Testar todas as animações no meu celular
