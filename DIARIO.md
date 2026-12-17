@@ -2694,6 +2694,35 @@ O foco principal do Souin é a **Annie** e a conversa com ela. Mas, na tela inic
 
 ---
 
+## 16/12/2026 — Início só com a conversa (decidido por mim)
+
+### Por que mudei
+- **Não gostei** do cartão branco **cobrindo** o verde do topo: parecia que um estava em cima do outro.
+- Quero que, ao abrir o app, a pessoa veja **só a conversa com a Annie**.
+
+### Como ficou
+- O cartão da Annie agora fica **abaixo** do verde, com um espaço entre os dois.
+- **Saiu** o "Perto de você" (a UBS Jardim das Flores e a nota "Unidade fictícia") do início. O mapa continua no menu de baixo.
+- **Saiu** do início o aviso "Este app orienta, mas não substitui um profissional de saúde". **Ele continua nas outras telas** (resultado, ficha, mapa...), porque o aviso é um só para o app inteiro: escondi só no início.
+
+### Onde mudou
+- `app.html`: tirei o bloco "Perto de você" da tela `#inicio`.
+- `css/app.css`:
+  - `.inicio__corpo`: era `margin-top: -36px` e virou `margin-top: 22px`. Margem **negativa** "puxa" a coisa para cima, por cima da de cima; foi isso que fazia o branco cobrir o verde. Margem positiva **empurra para baixo** e deixa um espaço.
+  - `.inicio__topo`: o espaço embaixo do verde diminuiu (de 58px para 34px), porque não precisa mais sobrar lugar para o cartão "subir".
+  - Regra nova: `body:has(.tela--inicio:target) .aviso { display: none; }`. Em português: "se a tela aberta agora é o início, esconda o aviso". O `:has(...)` pergunta "a página **tem** isso?"; o `:target` é a tela que está no endereço (o `#inicio`); `display: none` esconde.
+  - Apaguei o estilo `.secao-titulo`, que não era mais usado.
+- Sem JavaScript nesta mudança.
+
+### Testes
+- Foto da tela inicial: só o topo verde, o cartão da Annie abaixo dele e o menu. Sem aviso e sem "Perto de você".
+
+### O que aprendi
+- `margin-top` negativo faz um elemento **subir por cima** do outro.
+- Com `:has()` dá para mudar uma parte da página conforme a tela que está aberta.
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -2711,7 +2740,7 @@ O foco principal do Souin é a **Annie** e a conversa com ela. Mas, na tela inic
   - [x] **Rodapé:** acabar com o espaço vazio grande antes dele
   - [ ] Ver se tiro o 2º parágrafo do topo, que repete o passo 03
   - [x] Tirar os atalhos (Minha ficha, Mapa) e o "Onde ser atendido" do início e aumentar a conversa com a Annie — feito em 16/12
-  - [ ] Decidir se tiro também o "Perto de você" do início
+  - [x] Tirar também o "Perto de você" do início — feito em 16/12
 - [x] Ligar os botões soltos (mapa filtrado, voz, microfone) — feito em 16/12
 - [ ] **POR ÚLTIMO (decidido por mim): arrumar a conversa com a Annie** — textos, nomes e o que ela fala
   - [x] **URGENTE:** "Sim, tem alguma dessas" tem que levar para a **EMERGÊNCIA (192)**, e não para "Procure a UBS" — feito em 16/12

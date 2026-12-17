@@ -72,6 +72,11 @@ body:has(.tela--nome:target) .aviso,
   display: none;
 }
 
+/* no início, só a conversa com a Annie (o aviso aparece nas outras telas) */
+body:has(.tela--inicio:target) .aviso {
+  display: none;
+}
+
 /* ---------- avatar da Annie ---------- */
 
 .avatar {
@@ -295,7 +300,7 @@ body:has(.tela:target) .splash {
 }
 
 .inicio__topo {
-  padding: 18px 22px 58px;
+  padding: 18px 22px 34px;
   border-radius: 0 0 50% 50% / 0 0 34px 34px;
   background: var(--verde);
   color: var(--creme);
@@ -342,7 +347,7 @@ body:has(.tela:target) .splash {
 .inicio__corpo {
   display: grid;
   gap: 14px;
-  margin-top: -36px;
+  margin-top: 22px; /* o cartão fica abaixo do verde, sem cobrir */
   padding: 0 18px 8px;
 }
 
@@ -406,11 +411,6 @@ body:has(.tela:target) .splash {
   width: 58px;
   height: 58px;
   padding: 0;
-}
-
-.secao-titulo {
-  margin-top: 8px;
-  font-size: 1.1rem;
 }
 
 /* unidade mais perto */
