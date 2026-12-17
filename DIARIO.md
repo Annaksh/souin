@@ -1994,6 +1994,139 @@ function mostrarItens(lista, itens) {
 - `git push` = **mandar** os commits do meu computador para o GitHub. O `origin` é o "apelido" do endereço do repositório.
 - Repositório **privado** = só eu vejo. Dá para trocar para **público** depois, nas configurações do GitHub (para a entrega, ele precisa ser público).
 - Cada publicação de **prévia** na Vercel ganha um **endereço novo**.
+- Prévia com o "Resumo da Annie" (16/12): https://souin-3vxx69pdu-ak-c9a8.vercel.app/app.html (pede login da Vercel).
+
+---
+
+## 16/12/2026 — Site público na Vercel: souin.vercel.app (decidido por mim)
+
+### O que decidi
+- O **código** continua **privado** no GitHub, mas o **site** fica **público** na Vercel, para eu mandar o link e as pessoas abrirem **sem login**.
+- Endereço para mandar: **https://souin.vercel.app** (no celular, ele leva direto para o app).
+
+### O que fiz
+- Publiquei como **produção** (`vercel deploy --prod`) e coloquei de volta o endereço `souin.vercel.app` no projeto.
+- No `.vercelignore` (a lista do que **não** sobe para a Vercel), entraram também o `DIARIO.md` e a pasta `docs`. Eles não fazem parte do site, então ninguém consegue abrir `souin.vercel.app/DIARIO.md`. Conferi: dá 404, igual ao `.env.local` (a chave secreta).
+
+### Testes no site de verdade
+- Abrindo `souin.vercel.app` como celular: foi para o app e mostrou a Annie.
+- Preenchi uma ficha fictícia (Rosa Teste, 72 anos, dor no peito), gerei o resumo e li o QR: ele leva para `https://souin.vercel.app/pdf.html#...`.
+- Abri esse link num navegador "limpo" (como o celular da recepção): apareceu o Resumo da Annie, com "Dor no peito" nos sinais de alerta, e o PDF ficou pronto.
+- **Agora o QR funciona de verdade em outro celular**, porque o site está na internet.
+
+### O que aprendi
+- **Código privado e site público são coisas diferentes.** O GitHub guarda o código (privado). A Vercel mostra o site (público). Mas atenção: o HTML, o CSS e o JavaScript do site **qualquer pessoa consegue ver** pelo navegador (no "Exibir código-fonte"), porque o navegador precisa baixar esses arquivos para mostrar o site. O que fica protegido de verdade é o **resto**: o diário, os planos e o histórico dos commits.
+- Na Vercel, os endereços de cada versão (`souin-xxxx-ak-c9a8.vercel.app`) continuam pedindo login. Só o endereço principal, `souin.vercel.app`, é aberto.
+- Para atualizar o site público depois: `vercel deploy --prod`.
+
+---
+
+## 16/12/2026 — O Início chama a pessoa pelo nome dela (achado meu)
+
+### O problema
+Eu contava o meu nome para a Annie, mas o Início continuava dizendo **"Boa tarde, Maria!"**. O "Maria" e o "Boa tarde" estavam **escritos direto no HTML**, então nunca mudavam.
+
+### Onde mudou
+- `js/nome.js` (**arquivo novo**): guarda o nome que a pessoa conta para a Annie e mostra no Início.
+- `app.html`:
+  - entrou `<script src="js/nome.js" defer></script>`;
+  - o texto fixo virou `Olá!` / `Que bom te ver.` (é o que aparece se o JavaScript não carregar).
+
+### Como ficou
+- Com nome: **"Boa noite, Joana!"**. Só o **primeiro nome**: "Joana da Silva" vira "Joana".
+- Sem nome (quem tocou em "Pular"): **"Boa noite! Que bom te ver."**
+- O "Bom dia / Boa tarde / Boa noite" muda **pela hora do celular**.
+- Quem volta ao app encontra o nome **já preenchido** na conversa com a Annie.
+- O nome também entra no resumo, se a pessoa não escreveu o nome na ficha.
+
+### Como funciona (JavaScript) — `js/nome.js`, parte por parte
+
+```js
+var CHAVE_NOME = "souin-nome";
+var campoNome = document.querySelector("#campo-nome");
+```
+- `CHAVE_NOME`: o nome da "gaveta" do `localStorage` onde o nome fica guardado. É uma gaveta **separada** da ficha (`souin-ficha`).
+- `campoNome`: guarda o campo onde a pessoa digita o nome, para não ter que procurar de novo toda vez. É como deixar a caneta **ao lado** do caderno.
+
+```js
+function lerNome() {
+  try {
+    return localStorage.getItem(CHAVE_NOME) || "";
+  } catch (erro) {
+    return "";
+  }
+}
+```
+- `localStorage.getItem(CHAVE_NOME)`: abre a gaveta e pega o que tem dentro. Se estiver vazia, vem `null` (nada).
+- `|| ""`: "**ou então** um texto vazio". Assim o resto do código sempre recebe um texto.
+- `try / catch`: alguns navegadores (por exemplo, no modo anônimo de certos celulares) **não deixam** usar o `localStorage` e dão erro. O `catch` segura o erro e devolve vazio, e o app continua funcionando.
+
+```js
+function saudacaoDaHora() {
+  var hora = new Date().getHours();
+  if (hora >= 5 && hora < 12) return "Bom dia";
+  if (hora >= 12 && hora < 18) return "Boa tarde";
+  return "Boa noite";
+}
+```
+- `new Date()`: pega **a data e a hora de agora**, do relógio do celular.
+- `.getHours()`: só a hora, de **0 a 23**.
+- `hora >= 5 && hora < 12`: "a hora é **5 ou mais** **e** (`&&`) **menor que 12**", ou seja, das 5h às 11h59 → "Bom dia".
+- Das 12h às 17h59 → "Boa tarde". Qualquer outra hora (18h às 4h59) → "Boa noite".
+- Cada `return` **encerra** a função: quando um `if` dá certo, as linhas de baixo nem são lidas. É como uma **escada**: desce até achar o degrau certo e para ali.
+
+```js
+function mostrarNome() {
+  var nome = lerNome();
+  var primeiro = nome.split(" ")[0];
+  ...
+  if (primeiro) {
+    saudacao.textContent = saudacaoDaHora() + ",";
+    titulo.textContent = primeiro + "!";
+  } else {
+    saudacao.textContent = saudacaoDaHora() + "!";
+    titulo.textContent = "Que bom te ver.";
+  }
+}
+```
+- `nome.split(" ")`: **corta** o texto em cada espaço: "Joana da Silva" vira `["Joana", "da", "Silva"]`.
+- `[0]`: pega o **primeiro pedaço** (lembrando: a contagem começa em 0) → "Joana".
+- `if (primeiro)`: se tem nome, escreve "Boa noite," em cima e "Joana!" embaixo. Senão, "Boa noite!" e "Que bom te ver.".
+- `textContent`: coloca o nome **como texto**. Se alguém digitar um código no lugar do nome, ele aparece escrito e **não é executado**.
+
+```js
+document.querySelector(".nome__campo").addEventListener("submit", function () {
+  var nome = campoNome.value.trim();
+  try {
+    if (nome) localStorage.setItem(CHAVE_NOME, nome);
+  } catch (erro) {
+  }
+  mostrarNome();
+});
+```
+- `addEventListener("submit", ...)`: fica **esperando** a pessoa tocar na setinha **→** (que envia o formulário do nome).
+- `.value.trim()`: pega o que foi digitado e tira os espaços das pontas ("  Joana da Silva " → "Joana da Silva").
+- `if (nome) localStorage.setItem(CHAVE_NOME, nome);`: se a pessoa digitou algo, **guarda** na gaveta.
+- `mostrarNome()`: atualiza o Início na hora.
+- Quem muda de tela (para o Início) continua sendo o `resumo.js`, que já cuidava de todos os formulários do app. Os dois "ouvem" o mesmo toque, cada um fazendo a sua parte.
+
+```js
+campoNome.value = lerNome();
+mostrarNome();
+```
+- Estas duas linhas rodam **assim que o app abre**: colocam o nome guardado no campo da Annie e escrevem a saudação no Início.
+
+### Testes
+- Sem nome ("Pular"): "Boa noite! Que bom te ver."
+- Com "  Joana da Silva ": "Boa noite, Joana!", e a tela foi para o Início.
+- Abrindo o app de novo: o campo já veio com "Joana da Silva" e o Início com "Joana!".
+- O resumo usou "Joana da Silva" no "Para quem".
+- Nenhum erro de JavaScript.
+
+### O que aprendi
+- Texto escrito **direto no HTML** nunca muda. Para mudar com a pessoa, quem escreve tem que ser o **JavaScript**.
+- `split` corta um texto em pedaços; `[0]` pega o primeiro.
+- `new Date().getHours()` dá a hora do aparelho.
 
 ---
 
@@ -2055,7 +2188,8 @@ function mostrarItens(lista, itens) {
 - [ ] 19/12: virar app instalável (PWA: manifest e service worker) e testar no celular
 - [ ] 20/12: publicar para todos (Vercel ou HostGator) e deixar o repositório do GitHub **público** (já criado, privado, em 16/12)
 - [x] Tirar o endereço público `souin.vercel.app` — feito em 16/12
-- [ ] Quando eu quiser abrir para todos: publicar de novo como produção (Vercel ou HostGator)
-- [ ] Depois de publicar: **testar o QR Code com outro celular** (ele só abre o PDF em outro aparelho quando o site estiver na internet)
+- [x] Abrir o site para todos: **https://souin.vercel.app** — feito em 16/12
+- [ ] Pensar se o "Apagar ficha" também deve apagar o nome guardado (hoje o nome fica numa gaveta separada)
+- [ ] **Testar o QR Code com outro celular de verdade** (no teste do computador já funcionou) (ele só abre o PDF em outro aparelho quando o site estiver na internet)
 - [ ] 20/12: escrever a descrição da entrega (problema, como ajuda, relevância, tecnologias)
 - [ ] 21/12: revisar tudo e enviar o e-mail para comunidade.techgirls@gmail.com
