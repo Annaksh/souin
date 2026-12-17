@@ -4447,6 +4447,19 @@ abrirGrupo(grupos[0], true);
 - Um "acordeão" (partes que abrem e fecham) deixa uma tela comprida organizada **sem tirar nenhuma opção**.
 - Dá para criar botões pelo JavaScript e trocar o conteúdo de um elemento com `replaceChildren`.
 
+## 17/12/2026 — Publiquei as novidades na Vercel (decidido por mim)
+
+### O que mudou
+- Eu tinha decidido publicar só no fim de semana, mas **resolvi publicar hoje à noite**.
+- Foram para o ar (em https://souin.vercel.app) todas as mudanças do dia: voz da Annie, animações (toque nos botões, resultado, menu, ficha), números úteis, topo do site com os três pontinhos, lixeira no histórico, Histórico no menu, revisão do roteiro e a ficha que abre e fecha.
+- O GitHub também recebeu tudo (repositório ainda **privado**).
+
+### Testes
+- No site no ar: `app.html` e `index.html` abrem (código 200), o diário **não** aparece (404, como deve ser), e o app no ar já tem a ficha que abre e fecha e o Histórico no menu.
+
+### O que continua para o fim de semana
+- Deixar o app **instalável** (PWA), a HostGator e deixar o GitHub **público**.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
