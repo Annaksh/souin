@@ -3785,7 +3785,7 @@ var vozesPreferidas = ["Google português do Brasil", "Francisca", "Thalita", "L
 - [x] **Arrumar a conversa com a Annie** — feito em 17/12: conversa de verdade, que preenche a ficha e indica o lugar
   - [x] **URGENTE:** "Sim, tem alguma dessas" tem que levar para a **EMERGÊNCIA (192)**, e não para "Procure a UBS" — feito em 16/12
   - [x] Escolher a voz da Annie no Chrome — feito em 17/12 (Google português, 1,2, tom 0,85)
-  - [ ] Ouvir se as perguntas da Annie ficaram com cara de pergunta
+  - [x] ~~Ouvir se as perguntas da Annie ficaram com cara de pergunta~~ — **decidido por mim (17/12): a voz fica como está.** Já é um grande avanço para o meu primeiro hackathon, e a entonação depende da voz do navegador, não do meu front-end.
   - [ ] Ouvir a voz da Annie no celular (lá as vozes são outras)
   - [ ] **Amanhã:** testar o 🎤 e o 🔊 da conversa nova num celular de verdade (no teste foi com voz e microfone de mentira)
 - [ ] Testar o visual novo e as animações no meu celular e ir ajustando
