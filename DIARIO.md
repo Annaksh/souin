@@ -1768,6 +1768,57 @@ O caminho:
 
 ---
 
+## 16/12/2026 — Publiquei na Vercel, em modo privado (pedido meu)
+
+### O que fiz
+- Escolhi a **Vercel** por enquanto, e **privada**: só quem entra na minha conta da Vercel consegue abrir.
+- Projeto na Vercel: **souin**. Endereço protegido: `https://souin-ak-c9a8.vercel.app` (pede login da Vercel).
+- `.vercelignore` (**novo**, só no meu computador): é a lista do que **não** sobe para a Vercel: a pasta da ferramenta, o `.vscode`, a pasta `.vercel` e o `.env.local`.
+- A Vercel criou sozinha um `.env.local` com uma **chave de acesso** e um `.gitignore`. A chave **nunca** pode ir para o GitHub, então mandei o git ignorar esses arquivos pelo `.git/info/exclude` e apaguei o `.gitignore` que ela criou.
+
+### O erro no caminho
+- Eu achei que ia sair uma "prévia" (protegida), mas a versão nova da Vercel publicou direto como **produção**. Com isso, ela criou também o endereço curto **`souin.vercel.app`**, que ficou **público** (abre sem login). Os outros dois endereços ficaram protegidos.
+- A proteção grátis da Vercel ("Standard Protection") protege **tudo, menos o endereço principal de produção**.
+- Para ficar privado de verdade, era preciso **tirar o endereço `souin.vercel.app`**. A Vercel pediu a **minha aprovação**, eu aprovei, e ele saiu do ar. Conferi: agora ele dá "não encontrado" (erro 404), e os outros dois endereços pedem login.
+- Cuidado: se eu publicar de novo como **produção**, a Vercel pode criar o endereço curto outra vez. Enquanto for privado, publicar só como **prévia**.
+- No site só tem dados **fictícios**, e a ficha de cada pessoa fica no celular dela, então nada pessoal ficou exposto.
+
+### O que aprendi
+- Na Vercel, **prévia** = protegida e **produção** = endereço principal, aberto. Antes de publicar, conferir para qual dos dois vai.
+- Arquivo `.env` guarda **chaves secretas**: nunca vai para o git nem para a internet.
+
+---
+
+## 16/12/2026 — O app volta a abrir na Annie ("Oi! Eu sou a Annie") (achado meu)
+
+### O problema
+Abrindo o app no celular, a tela **"Oi! Eu sou a Annie"** não aparecia: depois da animação da logo, o app ia direto para o **Início**.
+
+### Por quê
+- As telas do app trocam pelo endereço: `app.html#nome` mostra a Annie, `app.html#inicio` mostra o Início.
+- Quando o endereço **não tem nada depois do `#`** (é assim que o celular abre), o CSS mostrava o **Início** como tela padrão.
+- **Nenhum botão** levava para `#nome`. A tela da Annie só aparecia nos celulares de exemplo da página do computador, que abrem `app.html#nome` direto.
+
+### Onde mudou
+`css/app.css`: a tela padrão (quando o endereço não tem `#`) virou a **tela da Annie**.
+```css
+.tela:target,
+.telas:not(:has(.tela:target)) .tela--nome { ... }
+```
+- `.telas:not(:has(.tela:target))` quer dizer: "quando **nenhuma** tela está no endereço".
+- Nas regras que deixam a tela da Annie **ocupando a tela toda** e **escondem o menu**, coloquei esse mesmo caso, para ela ficar igual a quando abre por `#nome`.
+- Tirei a regra que marcava "Início" no menu quando não tinha `#` (o menu fica escondido nessa tela).
+
+### Testes
+- Abrindo `app.html` como celular: aparece a Annie, sem o menu. O **→** e o **Pular** levam para o Início.
+- O site no celular manda para o app, e a Annie aparece.
+- No computador, os celulares de exemplo continuam mostrando a tela certa.
+
+### O que aprendi
+- No CSS, a **tela padrão** é a que aparece quando o endereço não tem `#`. Ela tem que ser a **primeira** do caminho da pessoa.
+
+---
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -1825,6 +1876,8 @@ O caminho:
 - [ ] 18/12: "Unidades por perto" com dados **fictícios** (horário e "movimento agora")
 - [ ] 19/12: virar app instalável (PWA: manifest e service worker) e testar no celular
 - [ ] 20/12: publicar na HostGator e criar o repositório público no GitHub
+- [x] Tirar o endereço público `souin.vercel.app` — feito em 16/12
+- [ ] Quando eu quiser abrir para todos: publicar de novo como produção (Vercel ou HostGator)
 - [ ] Depois de publicar: **testar o QR Code com outro celular** (ele só abre o PDF em outro aparelho quando o site estiver na internet)
 - [ ] 20/12: escrever a descrição da entrega (problema, como ajuda, relevância, tecnologias)
 - [ ] 21/12: revisar tudo e enviar o e-mail para comunidade.techgirls@gmail.com

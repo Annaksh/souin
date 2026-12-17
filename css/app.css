@@ -45,7 +45,7 @@ body.app {
 }
 
 .tela:target,
-.telas:not(:has(.tela:target)) .tela--inicio {
+.telas:not(:has(.tela:target)) .tela--nome { /* sem tela no endereço: abre a Annie */
   display: block;
   animation: entrar 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -56,7 +56,8 @@ body.app {
 }
 
 /* a tela do nome ocupa a tela inteira, sem o menu */
-.tela--nome:target {
+.tela--nome:target,
+.telas:not(:has(.tela:target)) .tela--nome {
   position: fixed;
   inset: 0;
   z-index: 10;
@@ -65,7 +66,9 @@ body.app {
 }
 
 body:has(.tela--nome:target) .menu,
-body:has(.tela--nome:target) .aviso {
+body:has(.tela--nome:target) .aviso,
+.app:not(:has(.tela:target)) .menu,
+.app:not(:has(.tela:target)) .aviso {
   display: none;
 }
 
@@ -154,7 +157,8 @@ body:has(.tela:target) .splash {
 
 /* ---------- 2. nome (uma conversa curta com a Annie) ---------- */
 
-.tela--nome:target {
+.tela--nome:target,
+.telas:not(:has(.tela:target)) .tela--nome {
   display: grid;
   grid-template-columns: minmax(0, 1fr); /* a coluna nunca fica mais larga que a tela */
   align-content: safe center; /* se não couber, começa do topo em vez de cortar */
@@ -1469,8 +1473,7 @@ body:has(.tela:target) .splash {
 /* o item da tela aberta fica aceso */
 .app:has(#mapa:target) .menu__item[href="#mapa"],
 .app:has(#ficha:target) .menu__item[href="#ficha"],
-.app:has(#inicio:target) .menu__item[href="#inicio"],
-.app:not(:has(.tela:target)) .menu__item[href="#inicio"] {
+.app:has(#inicio:target) .menu__item[href="#inicio"] {
   color: var(--creme);
 }
 
