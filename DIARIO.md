@@ -5064,7 +5064,7 @@ telaPequena.addEventListener("change", carregarTelas);
   - [x] Botão "Instalar o Souin" na página (e passo a passo para iPhone) — feito em 20/12
   - [x] Trocar a telinha "Resultado" do carrossel (não existe mais) pelo Mapa — feito em 17/12
   - [x] Virar app instalável (PWA: manifest e service worker) — feito em 20/12
-  - [ ] Instalar num celular de verdade e testar
+  - [x] Instalar num celular de verdade e testar — testado por mim em 20/12, funcionando
 - [x] ~~Subir o `souin-para-hostgator.zip` na HostGator~~ — **decidido por mim (20/12): não vai para a HostGator**, só Vercel
   - [x] Conferir se a entrega pede o link na HostGator — **confirmado por mim (20/12): não precisa ser lá, só precisa estar no ar**
 - [x] Deixar o repositório do GitHub **público** — feito em 20/12
