@@ -4974,6 +4974,22 @@ telaPequena.addEventListener("change", carregarTelas);
 - Se eu mudar o visual do app, preciso tirar de novo as 4 fotos `img/tela-*.jpg`.
 - Animação bonita no computador pode pesar no celular. Mudar **tamanho** durante a rolagem é o que mais pesa.
 
+## 20/12/2026 — O código do Souin ficou público
+
+### Onde
+- No GitHub: github.com/Annaksh/souin
+
+### O que mudou
+- Agora qualquer pessoa pode ver o código (só eu posso mudar).
+- Antes de abrir, foi conferido se havia senhas ou dados reais de saúde: não havia.
+- Os commits passaram a usar o **e-mail anônimo do GitHub**, no lugar do meu pessoal.
+- **Decidido por mim:** abrir como está e, mais para frente, ver se vale criar um repositório novo.
+
+### O que aprendi
+- O git guarda **todas** as versões: apagar uma linha hoje não apaga das versões antigas.
+- O e-mail de quem programa fica gravado em cada commit. Dá para usar o anônimo do GitHub desde o começo.
+- Conferir tudo **antes** de abrir, porque depois alguém já pode ter copiado.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -5051,7 +5067,8 @@ telaPequena.addEventListener("change", carregarTelas);
   - [ ] Instalar num celular de verdade e testar
 - [x] ~~Subir o `souin-para-hostgator.zip` na HostGator~~ — **decidido por mim (20/12): não vai para a HostGator**, só Vercel
   - [x] Conferir se a entrega pede o link na HostGator — **confirmado por mim (20/12): não precisa ser lá, só precisa estar no ar**
-- [ ] 20/12: deixar o repositório do GitHub **público** (já criado, privado, em 16/12)
+- [x] Deixar o repositório do GitHub **público** — feito em 20/12
+- [ ] Mais para frente: ver se quero um repositório novo, sem os commits antigos
 - [x] Tirar o endereço público `souin.vercel.app` — feito em 16/12
 - [x] Abrir o site para todos: **https://souin.vercel.app** — feito em 16/12
 - [ ] Mostrar a regra do "melhor lugar" (ficha) para alguém da saúde revisar
