@@ -5032,6 +5032,20 @@ balao.append(criar("p", "balao__nota", AVISO_SAUDE));
 ### O que aprendi
 - O README envelhece: quando o app muda, ele precisa mudar junto. Quem avalia lê o README primeiro.
 
+## 20/12/2026 — O carrossel não passa mais por cima do topo (z-index)
+
+### Onde
+- `css/site/destaque.css`, no `.carrossel`
+
+### O que mudou
+- Perguntei onde ficava o `z-index` do site e, olhando a lista, apareceu um erro: ao rolar, o carrossel passava **por cima do topo**. O topo tem `z-index: 10`, e as bolinhas do carrossel têm `20`.
+- Entrou a linha `isolation: isolate;` no `.carrossel`.
+
+### O que aprendi
+- `z-index` é a **ordem das camadas**, como folhas empilhadas: o número maior fica na frente.
+- `isolation: isolate` cria uma **pasta separada**: os números de dentro do carrossel só competem entre si, e não com o resto da página.
+- No celular, o erro piorou quando desliguei as animações: uma animação com `transform` também cria essa "pasta separada", e sem ela os números escaparam.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):

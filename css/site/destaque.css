@@ -137,6 +137,7 @@
 
 .carrossel {
   --atual: 1; /* qual tela está na frente (0 a 3) */
+  isolation: isolate; /* os z-index daqui só valem aqui dentro: não passam por cima do topo */
   display: grid;
   justify-items: center;
   gap: 22px;
