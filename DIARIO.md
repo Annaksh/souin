@@ -4905,6 +4905,71 @@ evento.respondWith(
 ### O que aprendi
 - Site instalável se chama **PWA**. Não precisa de loja de aplicativos: é o mesmo site, com um RG e um ajudante.
 
+## 20/12/2026 — A página do site desliza leve no celular
+
+### Onde
+- Novo: `css/site/celular.css`
+- Mudaram: `index.html` (liga o arquivo novo), `js/site.js`, `css/app/geral.css`
+
+### O problema (percebido por mim, no meu celular)
+- Na página do site, não dava para deslizar a tela de uma vez só: ela travava.
+
+### Por que travava
+- O topo **encolhia** enquanto eu rolava. Mudar a altura dele obriga o navegador a recalcular a posição da página toda.
+- O carrossel tem **4 telas do app de verdade** funcionando ao mesmo tempo, com as animações delas.
+- A mancha verde, o celular flutuando e o mapa se mexiam **sem parar**, mesmo fora da tela.
+
+### O que mudou (só no celular e no tablet; no computador continua tudo igual)
+- O topo fica do mesmo tamanho, com cor lisa.
+- As animações que não paravam foram desligadas, e as seções já aparecem prontas.
+- As telinhas do carrossel ficam paradas por dentro. O carrossel só passa quando está aparecendo (isto vale para o computador também).
+
+### JavaScript explicado (`js/site.js`)
+
+**1. O carrossel descansa fora da tela**
+```js
+var aparecendo = true;
+new IntersectionObserver(function (mudancas) {
+  aparecendo = mudancas[mudancas.length - 1].isIntersecting;
+}).observe(carrossel);
+```
+- `IntersectionObserver`: um **vigia** que avisa quando algo entra ou sai da tela.
+- `mudancas`: a lista de avisos. `[mudancas.length - 1]` pega o **último** (a contagem começa no zero, por isso o `- 1`).
+- `isIntersecting`: verdadeiro se está aparecendo, falso se não está.
+- `.observe(carrossel)`: diz ao vigia o que vigiar.
+- Em `passarTela()`, o `if (parado || !aparecendo) return;` quer dizer: "se está parado **ou não** está aparecendo, não faça nada". É como apagar a luz ao sair do quarto.
+
+**2. Acalmar as telinhas**
+```js
+var noCelular = matchMedia("(max-width: 1000px), (hover: none)").matches;
+function acalmarTela(janela) {
+  var pagina = janela.contentDocument;
+  if (pagina && pagina.body) pagina.body.classList.add("sem-animacao");
+}
+if (noCelular) {
+  carrossel.querySelectorAll("iframe").forEach(function (janela) {
+    acalmarTela(janela);
+    janela.addEventListener("load", function () { acalmarTela(janela); });
+  });
+}
+```
+- `matchMedia(...).matches`: faz a mesma pergunta do `@media` do CSS e responde sim ou não. `hover: none` quer dizer "aparelho sem mouse".
+- `iframe`: uma página dentro da outra. `contentDocument` é a página de dentro.
+- `if (pagina && pagina.body)`: só mexe se a página de dentro já existe.
+- `classList.add("sem-animacao")`: coloca uma etiqueta, e o CSS desliga as animações de quem tem essa etiqueta.
+- `forEach`: repete para cada uma das 4 telinhas.
+- `"load"`: quando a telinha terminar de carregar, acalma de novo, porque carregar apaga a etiqueta.
+
+### Testes
+- Simulando um celular lento, com 12 deslizadas: de **964** recálculos de posição para **111**, e cada deslizada passou a ir bem mais longe.
+- No computador, as animações continuam. Os testes da ficha passaram.
+
+### Erro no caminho
+- O meu primeiro teste dizia que nada rolava, nem as telas que funcionam. O errado era o **teste**. Por isso é bom medir também algo que eu sei que funciona, para comparar.
+
+### O que aprendi
+- Animação bonita no computador pode pesar no celular. Mudar **tamanho** durante a rolagem é o que mais pesa.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):

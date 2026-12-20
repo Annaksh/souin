@@ -1,0 +1,25 @@
+/* Página de apresentação no celular e no tablet: menos animação, para deslizar leve.
+   Vem por último no index.html, para valer por cima dos outros. */
+
+@media (max-width: 1000px), (hover: none) {
+  /* o topo não encolhe: mudar a altura dele empurra a página inteira */
+  .topo {
+    animation: none;
+    background: var(--creme); /* cor lisa, sem o vidro embaçado */
+    backdrop-filter: none;
+  }
+
+  /* nada se mexendo sem parar atrás do texto */
+  .destaque::before,
+  .carrossel__palco,
+  .site .mapa * {
+    animation: none;
+  }
+
+  /* as seções já aparecem prontas, sem esperar a rolagem */
+  .site .secao,
+  .site .secao * {
+    animation-timeline: auto;
+    animation: none;
+  }
+}

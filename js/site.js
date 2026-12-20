@@ -13,9 +13,28 @@ carrossel.addEventListener("mouseleave", function () {
   parado = false;
 });
 
+// Fora da tela, o carrossel descansa: não gasta o celular à toa.
+var aparecendo = true;
+new IntersectionObserver(function (mudancas) {
+  aparecendo = mudancas[mudancas.length - 1].isIntersecting;
+}).observe(carrossel);
+
+// No celular, as telas do carrossel ficam sem animação, para a página deslizar leve.
+var noCelular = matchMedia("(max-width: 1000px), (hover: none)").matches;
+function acalmarTela(janela) {
+  var pagina = janela.contentDocument; // vazio quando o arquivo é aberto direto do computador
+  if (pagina && pagina.body) pagina.body.classList.add("sem-animacao");
+}
+if (noCelular) {
+  carrossel.querySelectorAll("iframe").forEach(function (janela) {
+    acalmarTela(janela); // já carregou?
+    janela.addEventListener("load", function () { acalmarTela(janela); });
+  });
+}
+
 // Marca a próxima bolinha; o CSS traz a tela dela para a frente.
 function passarTela() {
-  if (parado) return;
+  if (parado || !aparecendo) return;
   var atual = carrossel.querySelector("input:checked");
   var posicao = Array.prototype.indexOf.call(opcoes, atual);
   var proxima = (posicao + 1) % opcoes.length;

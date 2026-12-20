@@ -160,3 +160,10 @@ body:has(.tela:target) .splash {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
+/* telinhas do carrossel da página, no celular: paradas (js/site.js) */
+.sem-animacao *,
+.sem-animacao *::before,
+.sem-animacao *::after {
+  animation: none !important;
+}
