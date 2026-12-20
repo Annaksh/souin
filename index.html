@@ -266,18 +266,23 @@
           <input class="so-leitor" type="radio" name="tela" id="tela-1" checked />
           <input class="so-leitor" type="radio" name="tela" id="tela-2" />
           <input class="so-leitor" type="radio" name="tela" id="tela-3" />
+          <!-- no computador: o app de verdade (iframe). No celular: uma foto, bem mais leve -->
           <div class="carrossel__palco">
             <label class="celular" for="tela-0" style="--i: 0">
-              <iframe src="app.html#nome" title="App Souin: Seu nome" tabindex="-1"></iframe>
+              <img src="img/tela-nome.jpg" alt="" loading="lazy" width="278" height="588" />
+              <iframe data-src="app.html#nome" title="App Souin: Seu nome" tabindex="-1"></iframe>
             </label>
             <label class="celular" for="tela-1" style="--i: 1">
-              <iframe src="app.html#inicio" title="App Souin: Início" tabindex="-1"></iframe>
+              <img src="img/tela-inicio.jpg" alt="" loading="lazy" width="278" height="588" />
+              <iframe data-src="app.html#inicio" title="App Souin: Início" tabindex="-1"></iframe>
             </label>
             <label class="celular" for="tela-2" style="--i: 2">
-              <iframe src="app.html#conversa" title="App Souin: Conversa" tabindex="-1"></iframe>
+              <img src="img/tela-conversa.jpg" alt="" loading="lazy" width="278" height="588" />
+              <iframe data-src="app.html#conversa" title="App Souin: Conversa" tabindex="-1"></iframe>
             </label>
             <label class="celular" for="tela-3" style="--i: 3">
-              <iframe src="app.html#mapa" title="App Souin: Mapa" tabindex="-1"></iframe>
+              <img src="img/tela-mapa.jpg" alt="" loading="lazy" width="278" height="588" />
+              <iframe data-src="app.html#mapa" title="App Souin: Mapa" tabindex="-1"></iframe>
             </label>
           </div>
           <div class="carrossel__pontos">

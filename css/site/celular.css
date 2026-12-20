@@ -16,6 +16,14 @@
     animation: none;
   }
 
+  /* carrossel: foto no lugar do app de verdade */
+  .celular img {
+    display: block;
+  }
+  .celular iframe {
+    display: none;
+  }
+
   /* as seções já aparecem prontas, sem esperar a rolagem */
   .site .secao,
   .site .secao * {

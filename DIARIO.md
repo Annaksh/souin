@@ -4909,7 +4909,8 @@ evento.respondWith(
 
 ### Onde
 - Novo: `css/site/celular.css`
-- Mudaram: `index.html` (liga o arquivo novo), `js/site.js`, `css/app/geral.css`
+- Novas fotos: `img/tela-nome.jpg`, `tela-inicio.jpg`, `tela-conversa.jpg`, `tela-mapa.jpg`
+- Mudaram: `index.html`, `js/site.js`, `css/site/destaque.css`
 
 ### O problema (percebido por mim, no meu celular)
 - Na página do site, não dava para deslizar a tela de uma vez só: ela travava.
@@ -4922,7 +4923,7 @@ evento.respondWith(
 ### O que mudou (só no celular e no tablet; no computador continua tudo igual)
 - O topo fica do mesmo tamanho, com cor lisa.
 - As animações que não paravam foram desligadas, e as seções já aparecem prontas.
-- As telinhas do carrossel ficam paradas por dentro. O carrossel só passa quando está aparecendo (isto vale para o computador também).
+- O carrossel mostra **fotos** das telas, em vez de abrir o app 4 vezes. Ele só passa quando está aparecendo (isto vale para o computador também).
 
 ### JavaScript explicado (`js/site.js`)
 
@@ -4939,35 +4940,38 @@ new IntersectionObserver(function (mudancas) {
 - `.observe(carrossel)`: diz ao vigia o que vigiar.
 - Em `passarTela()`, o `if (parado || !aparecendo) return;` quer dizer: "se está parado **ou não** está aparecendo, não faça nada". É como apagar a luz ao sair do quarto.
 
-**2. Acalmar as telinhas**
+**2. App de verdade no computador, foto no celular**
 ```js
-var noCelular = matchMedia("(max-width: 1000px), (hover: none)").matches;
-function acalmarTela(janela) {
-  var pagina = janela.contentDocument;
-  if (pagina && pagina.body) pagina.body.classList.add("sem-animacao");
-}
-if (noCelular) {
-  carrossel.querySelectorAll("iframe").forEach(function (janela) {
-    acalmarTela(janela);
-    janela.addEventListener("load", function () { acalmarTela(janela); });
+var telaPequena = matchMedia("(max-width: 1000px), (hover: none)");
+function carregarTelas() {
+  if (telaPequena.matches) return;
+  carrossel.querySelectorAll("iframe[data-src]").forEach(function (janela) {
+    janela.src = janela.dataset.src;
+    janela.removeAttribute("data-src");
   });
 }
+carregarTelas();
+telaPequena.addEventListener("change", carregarTelas);
 ```
-- `matchMedia(...).matches`: faz a mesma pergunta do `@media` do CSS e responde sim ou não. `hover: none` quer dizer "aparelho sem mouse".
-- `iframe`: uma página dentro da outra. `contentDocument` é a página de dentro.
-- `if (pagina && pagina.body)`: só mexe se a página de dentro já existe.
-- `classList.add("sem-animacao")`: coloca uma etiqueta, e o CSS desliga as animações de quem tem essa etiqueta.
-- `forEach`: repete para cada uma das 4 telinhas.
-- `"load"`: quando a telinha terminar de carregar, acalma de novo, porque carregar apaga a etiqueta.
+- `matchMedia(...)`: faz a mesma pergunta do `@media` do CSS. `hover: none` quer dizer "aparelho sem mouse".
+- `if (telaPequena.matches) return;`: é celular? Sai daqui e não carrega nada.
+- `iframe`: uma página dentro da outra. No HTML, o endereço agora está em `data-src`, que é só uma **anotação**: o navegador não abre nada.
+- `janela.src = janela.dataset.src`: copia a anotação para o `src`, que é o endereço de verdade. Só **aí** a tela carrega.
+- `removeAttribute`: apaga a anotação, para não carregar duas vezes.
+- `carregarTelas();`: roda uma vez ao abrir. A última linha roda de novo se a janela mudar de tamanho.
+- **Comparação:** é como o cardápio com fotos. No celular, mostro a foto do prato; no computador, trago o prato.
 
 ### Testes
 - Simulando um celular lento, com 12 deslizadas: de **964** recálculos de posição para **111**, e cada deslizada passou a ir bem mais longe.
 - No computador, as animações continuam. Os testes da ficha passaram.
 
-### Erro no caminho
+### Erros no caminho
+- Primeiro só desliguei as animações das 4 telinhas. No meu computador ficou ótimo, mas **no site no ar** ainda pesava, porque elas continuavam carregando durante a rolagem. Por isso troquei por fotos.
 - O meu primeiro teste dizia que nada rolava, nem as telas que funcionam. O errado era o **teste**. Por isso é bom medir também algo que eu sei que funciona, para comparar.
 
 ### O que aprendi
+- Testar também no site **no ar**: a internet muda o resultado.
+- Se eu mudar o visual do app, preciso tirar de novo as 4 fotos `img/tela-*.jpg`.
 - Animação bonita no computador pode pesar no celular. Mudar **tamanho** durante a rolagem é o que mais pesa.
 
 ## 📌 Próximas ideias

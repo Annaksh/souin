@@ -19,18 +19,18 @@ new IntersectionObserver(function (mudancas) {
   aparecendo = mudancas[mudancas.length - 1].isIntersecting;
 }).observe(carrossel);
 
-// No celular, as telas do carrossel ficam sem animação, para a página deslizar leve.
-var noCelular = matchMedia("(max-width: 1000px), (hover: none)").matches;
-function acalmarTela(janela) {
-  var pagina = janela.contentDocument; // vazio quando o arquivo é aberto direto do computador
-  if (pagina && pagina.body) pagina.body.classList.add("sem-animacao");
-}
-if (noCelular) {
-  carrossel.querySelectorAll("iframe").forEach(function (janela) {
-    acalmarTela(janela); // já carregou?
-    janela.addEventListener("load", function () { acalmarTela(janela); });
+// No computador, o carrossel abre o app de verdade.
+// No celular ficam as fotos: carregar 4 vezes o app travava a página.
+var telaPequena = matchMedia("(max-width: 1000px), (hover: none)");
+function carregarTelas() {
+  if (telaPequena.matches) return;
+  carrossel.querySelectorAll("iframe[data-src]").forEach(function (janela) {
+    janela.src = janela.dataset.src;
+    janela.removeAttribute("data-src"); // já carregou: não repete
   });
 }
+carregarTelas();
+telaPequena.addEventListener("change", carregarTelas); // a janela aumentou
 
 // Marca a próxima bolinha; o CSS traz a tela dela para a frente.
 function passarTela() {
