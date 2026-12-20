@@ -5027,6 +5027,7 @@ balao.append(criar("p", "balao__nota", AVISO_SAUDE));
 - Saíram coisas que **não existem mais** no app: o "exercício de respiração", o "o que levar" e o cuidado especial para gestantes.
 - Saiu o "sem bibliotecas": o app usa duas prontas, uma para o PDF e outra para o QR Code.
 - Entraram a Annie, o PDF com QR Code, a voz, o app instalável e o link do site.
+- Ajustei a parte dos dados: as fichas geradas ficam no histórico, só no celular da pessoa.
 
 ### O que aprendi
 - O README envelhece: quando o app muda, ele precisa mudar junto. Quem avalia lê o README primeiro.
