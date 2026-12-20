@@ -160,3 +160,13 @@ body:has(.tela:target) .splash {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
+/* aviso: dados inventados e "não substitui um profissional de saúde" */
+.aviso-saude {
+  max-width: 34em;
+  margin: 14px auto;
+  color: var(--verde-escuro);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: center;
+}

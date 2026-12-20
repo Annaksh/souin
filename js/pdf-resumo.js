@@ -202,7 +202,7 @@ function criarPDF(dados, qr) {
   doc.setTextColor(110, 110, 110);
   doc.text(
     doc.splitTextToSize(
-      paraPDF("Gerado no app Souin em " + dados.data + ", no celular da pessoa. Este resumo não é diagnóstico: quem avalia é sempre o profissional de saúde."),
+      paraPDF("Gerado no app Souin em " + dados.data + ", no celular da pessoa. Este resumo não é diagnóstico e não substitui um profissional de saúde."),
       largura
     ),
     x,

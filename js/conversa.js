@@ -410,10 +410,14 @@ function escolherVarias(id) {
 
 // ---------- 7. o fim ----------
 
+// aparece no fim de toda conversa, qualquer que seja o resultado
+var AVISO_SAUDE = "Esta é uma orientação e não substitui um profissional de saúde.";
+
 function balaoDoFim(fim) {
   var balao = criar("div", "balao conversa__fim");
   if (FINAIS_MENTE[fim]) {
     balao.append(criar("p", "", FINAIS_MENTE[fim].fala));
+    balao.append(criar("p", "balao__nota", AVISO_SAUDE));
     return balao;
   }
   var lugar = lugarFinal;
@@ -429,6 +433,7 @@ function balaoDoFim(fim) {
   }
   balao.append(criar("p", "", fala));
   balao.append(criar("p", "balao__nota", lugar.motivo + " Já preenchi a sua ficha com o que você contou."));
+  balao.append(criar("p", "balao__nota", AVISO_SAUDE));
   return balao;
 }
 

@@ -9,7 +9,7 @@ Projeto feito para o **Hackathon Tech Girls #1, tema Saúde Pública**.
 2. O app mostra o lugar indicado, o que levar e quando procurar ajuda mais urgente.
 3. Bebês, gestantes e pessoas com 60 anos ou mais recebem uma orientação mais cuidadosa.
 
-> Este app orienta, mas **não substitui um profissional de saúde**. Os dados de unidades são fictícios.
+> Este app orienta, mas **não substitui um profissional de saúde**. As unidades, o mapa e os exemplos são fictícios. **Ao testar, use só dados inventados**: nada de nome, CPF ou informação de saúde real.
 
 ## Onde ficam os dados
 - **Nada fica guardado em servidor.** O app não tem servidor nem banco de dados.

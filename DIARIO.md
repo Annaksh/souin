@@ -4990,6 +4990,34 @@ telaPequena.addEventListener("change", carregarTelas);
 - O e-mail de quem programa fica gravado em cada commit. Dá para usar o anônimo do GitHub desde o começo.
 - Conferir tudo **antes** de abrir, porque depois alguém já pode ter copiado.
 
+## 20/12/2026 — Aviso claro: dados inventados e "não substitui um profissional de saúde"
+
+### Onde
+- `app.html`, `index.html`, `pdf.html`, `README.md`, `js/conversa.js`, `js/pdf-resumo.js`, `css/app/geral.css` e as fotos `img/tela-*.jpg`
+
+### Por quê
+- É uma regra do hackathon, e eu pedi para conferir se estava clara. **Não estava:** o aviso aparecia no site, mas em nenhuma tela do app, que é onde a pessoa fala dos sintomas.
+
+### O que mudou
+- **Entrada do app e ficha:** "Versão de demonstração: use só dados inventados. Nada de nome, CPF ou informação de saúde real."
+- **Entrada, início, resumo, PDF e fim da conversa:** "não substitui um profissional de saúde".
+- **Site e README:** pedem para usar só dados inventados ao testar.
+
+### JavaScript explicado (`js/conversa.js`)
+```js
+var AVISO_SAUDE = "Esta é uma orientação e não substitui um profissional de saúde.";
+balao.append(criar("p", "balao__nota", AVISO_SAUDE));
+```
+- `var AVISO_SAUDE = "..."`: guarda a frase numa caixa com nome. Ela é usada em **dois** lugares (fim da conversa sobre o corpo e fim da conversa sobre a mente). Se eu quiser mudar o texto, mudo uma vez só.
+- `criar("p", "balao__nota", AVISO_SAUDE)`: uma função nossa que monta um parágrafo (`p`), com a classe `balao__nota` (letra menor) e o texto da caixa.
+- `balao.append(...)`: cola esse parágrafo no fim do balão da Annie.
+
+### Testes
+- O aviso aparece nas 4 telas e em todos os finais da conversa. Os testes da ficha passaram.
+
+### O que aprendi
+- Um aviso importante tem que estar **onde a pessoa usa**, e não só na página de apresentação.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
