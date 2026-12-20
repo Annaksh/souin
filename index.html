@@ -10,6 +10,9 @@
     />
     <title>Souin: o lugar certo para ser atendido</title>
     <link rel="icon" href="img/icone.svg" type="image/svg+xml" />
+    <!-- para instalar como aplicativo (o 2º é o ícone do iPhone) -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="img/icone-180.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -25,6 +28,7 @@
     <link rel="stylesheet" href="css/site/rodape.css" />
     <script src="js/vendor/qrcode.js" defer></script>
     <script src="js/site.js" defer></script>
+    <script src="js/instalar.js" defer></script>
   </head>
 
   <body class="site">
@@ -215,9 +219,42 @@
           </p>
           <div class="destaque__acoes">
             <a class="botao" href="app.html">Abrir o app</a>
+            <button class="botao botao--claro instalar" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14" />
+              </svg>
+              Instalar o Souin
+            </button>
             <div class="qr">
               <div class="qr__codigo qr__codigo--real" role="img" aria-label="QR Code que abre o app Souin"></div>
               <p><b>Abra no celular</b>Aponte a câmera para o código</p>
+            </div>
+          </div>
+          <!-- passo a passo, para quando o navegador não instala com um toque -->
+          <div class="instalar-passos" role="status" hidden>
+            <div data-aparelho="iphone" hidden>
+              <b>No iPhone ou iPad</b>
+              <ol>
+                <li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima).</li>
+                <li>Escolha <b>Adicionar à Tela de Início</b>.</li>
+                <li>Toque em <b>Adicionar</b>.</li>
+              </ol>
+            </div>
+            <div data-aparelho="android" hidden>
+              <b>No Android</b>
+              <ol>
+                <li>Abra esta página no <b>Chrome</b>.</li>
+                <li>Toque nos <b>três pontinhos</b>, no alto da tela.</li>
+                <li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li>
+              </ol>
+            </div>
+            <div data-aparelho="computador" hidden>
+              <b>No computador</b>
+              <ol>
+                <li>Abra esta página no <b>Chrome</b> ou no <b>Edge</b>.</li>
+                <li>Clique no ícone de <b>instalar</b>, no fim da barra de endereço.</li>
+                <li>Se ele não aparecer, o Souin pode já estar instalado.</li>
+              </ol>
             </div>
           </div>
         </div>

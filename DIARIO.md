@@ -4782,6 +4782,129 @@ voltar.href = "#" + (origem ? origem.id : "inicio");
 - A **ordem das linhas importa**: primeiro tirar a foto, depois limpar.
 - Depois de mexer no HTML, vale olhar se toda etiqueta começa com `<` e termina com `>`.
 
+## 20/12/2026 — Botão "Instalar o Souin" (o site vira aplicativo)
+
+### Onde
+- Novos: `manifest.webmanifest`, `sw.js`, `js/instalar.js` e os ícones `img/icone-180.png`, `icone-192.png`, `icone-512.png`, `icone-maskable-512.png`
+- Mudaram: `index.html` (botão e passo a passo), `app.html` (ligações no `<head>`), `css/site/destaque.css`
+
+### O que mudou
+- Na página tem o botão **Instalar o Souin**, ao lado do "Abrir o app".
+  - **Android e computador (Chrome ou Edge):** abre a janelinha do navegador e instala com um toque.
+  - **iPhone:** a Apple não deixa instalar com um toque. O botão mostra o passo a passo (Compartilhar → Adicionar à Tela de Início).
+- Instalado, o Souin tem **ícone próprio**, abre direto no app e **sem a barra do navegador**.
+- O app também abre **sem internet** (com a letra padrão do aparelho, porque a DM Sans vem da internet).
+- **Decidido por mim:** não vou colocar na HostGator. O site fica só na Vercel.
+
+### As três peças
+- **`manifest.webmanifest`** é o **RG do app**: nome, ícones, cores e qual página abrir (`start_url`). `"display": "standalone"` quer dizer "abra sozinho, sem a barra do navegador".
+- **`sw.js`** (service worker) é um **ajudante** que fica entre o app e a internet e guarda cópias dos arquivos.
+- **`js/instalar.js`** liga o ajudante e cuida do botão.
+
+### JavaScript explicado
+
+**1. Ligar o ajudante** (`js/instalar.js`)
+```js
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js").catch(function () {});
+}
+```
+- `navigator`: o navegador. `"serviceWorker" in navigator` pergunta: "você sabe trabalhar com ajudantes?".
+- `&&`: "e também". As duas coisas precisam ser verdade.
+- `location.protocol !== "file:"`: `!==` é "diferente de". Se abri o arquivo direto do computador, não tenta, porque só funciona em site.
+- `.register("sw.js")`: contrata o ajudante que está nesse arquivo.
+- `.catch(...)`: se der errado, não faz nada, e o app segue normal.
+
+**2. Guardar o convite** (`js/instalar.js`)
+```js
+var convite = null;
+window.addEventListener("beforeinstallprompt", function (evento) {
+  evento.preventDefault();
+  convite = evento;
+});
+```
+- `convite = null`: começa sem nada.
+- `addEventListener`: "quando acontecer isto, faça aquilo".
+- `"beforeinstallprompt"`: o aviso do navegador de que **este site pode ser instalado**.
+- `evento.preventDefault()`: "não mostre o seu convite agora".
+- `convite = evento`: guarda o convite **no bolso**, para usar quando a pessoa tocar no botão.
+
+**3. O toque no botão** (`js/instalar.js`)
+```js
+botaoInstalar.addEventListener("click", function () {
+  if (convite) {
+    convite.prompt();
+    convite = null;
+    passosInstalar.hidden = true;
+  } else {
+    mostrarPassos();
+  }
+});
+```
+- `if (convite)`: "tenho convite no bolso?".
+- `convite.prompt()`: entrega o convite, e abre a janelinha do navegador.
+- `convite = null`: cada convite **só vale uma vez**, como um ingresso.
+- `else`: sem convite (iPhone, por exemplo), mostra o passo a passo.
+
+**4. Descobrir o aparelho** (`js/instalar.js`)
+```js
+function qualAparelho() {
+  var nome = navigator.userAgent;
+  var iPad = /Macintosh/.test(nome) && navigator.maxTouchPoints > 1;
+  if (/iPhone|iPad|iPod/.test(nome) || iPad) return "iphone";
+  if (/Android/.test(nome)) return "android";
+  return "computador";
+}
+```
+- `navigator.userAgent`: um texto em que o navegador se apresenta.
+- `/Android/.test(nome)`: procura essa palavra no texto e responde sim ou não. O `|` quer dizer "ou".
+- O iPad diz que é um Mac. Mas Mac não tem tela de toque, então "Mac com toque" é iPad.
+- `return` devolve a resposta e **sai** da função. Se não for nenhum dos dois, sobra "computador".
+
+**5. Internet primeiro, cópia depois** (`sw.js`, parte principal)
+```js
+evento.respondWith(
+  fetch(pedido)
+    .then(function (resposta) {
+      if (resposta.status === 200) {
+        var copia = resposta.clone();
+        evento.waitUntil(
+          caches.open(GAVETA).then(function (gaveta) { return gaveta.put(pedido, copia); })
+        );
+      }
+      return resposta;
+    })
+    .catch(function () {
+      return caches.match(pedido).then(function (guardada) {
+        return guardada || Response.error();
+      });
+    })
+);
+```
+- `evento.respondWith(...)`: "deixa que eu respondo este pedido".
+- `fetch(pedido)`: busca o arquivo na internet.
+- `.then(...)`: "quando chegar, faça isto". A internet demora, então o código combina o que fazer **depois**.
+- `status === 200`: 200 quer dizer "deu certo" (404 é "não achei").
+- `resposta.clone()`: faz uma cópia. A resposta só pode ser lida uma vez: uma vai para a tela, e a outra para a gaveta.
+- `evento.waitUntil(...)`: pede ao navegador para esperar a cópia ser guardada.
+- `caches.open(GAVETA)` e `gaveta.put(...)`: abre a gaveta e guarda.
+- `.catch(...)`: caiu aqui? A internet falhou. `caches.match(pedido)` procura a cópia na gaveta.
+- **Comparação:** é como ligar para a padaria para saber o preço de hoje. Se ninguém atende, uso o preço que anotei da última vez.
+
+### Cuidado importante
+- Um app instalado pode ficar **preso numa versão velha**, se o ajudante olhar a gaveta primeiro. Por isso aqui é sempre **internet primeiro**: mudou no site, mudou no app.
+- Se eu criar um arquivo novo para o app, coloco o nome dele na lista `ARQUIVOS` do `sw.js`. Se algum nome da lista estiver errado, o ajudante **não liga**.
+
+### Erros no caminho
+- Os ícones que já estavam prontos tinham **barras de rolagem** no desenho (a foto foi tirada numa janela pequena demais). Foram refeitos. Lição: abrir a imagem e olhar antes de usar.
+
+### Testes
+- O navegador reconhece o Souin como **instalável**; botão com e sem convite; passo a passo certo no iPhone, no Android e no computador; versão nova aparece; com o servidor **desligado**, o app abre e gera a ficha. Tudo passou, e os testes da ficha também.
+- O iPhone e o Android foram **simulados** no computador. Falta instalar num celular de verdade.
+
+### O que aprendi
+- Site instalável se chama **PWA**. Não precisa de loja de aplicativos: é o mesmo site, com um RG e um ajudante.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -4853,11 +4976,13 @@ voltar.href = "#" + (origem ? origem.id : "inicio");
 - [ ] 18/12: "Unidades por perto" com dados **fictícios** (horário e "movimento agora")
 - [ ] **Separar a página de apresentação e o app** (ideia minha, desenho pronto em `docs/site-e-app-separados-design.md`):
   - [x] Tirar o pulo automático do celular para o app (a página aparece no celular também) — feito em 17/12
-  - [ ] **Sexta 18/12 à noite:** botão "Instalar o Souin" na página (e passo a passo para iPhone) — mudei de sábado, porque no sábado não vou poder
+  - [x] Botão "Instalar o Souin" na página (e passo a passo para iPhone) — feito em 20/12
   - [x] Trocar a telinha "Resultado" do carrossel (não existe mais) pelo Mapa — feito em 17/12
-  - [ ] **Sexta 18/12 à noite:** virar app instalável (PWA: manifest e service worker) e testar no celular — mudei de sábado, porque no sábado não vou poder
-- [ ] **Subir o `souin-para-hostgator.zip` na HostGator** e testar o link com https (o da Vercel já está no ar)
-- [ ] 20/12: publicar para todos (Vercel e HostGator) e deixar o repositório do GitHub **público** (já criado, privado, em 16/12)
+  - [x] Virar app instalável (PWA: manifest e service worker) — feito em 20/12
+  - [ ] Instalar num celular de verdade e testar
+- [x] ~~Subir o `souin-para-hostgator.zip` na HostGator~~ — **decidido por mim (20/12): não vai para a HostGator**, só Vercel
+  - [ ] Conferir no regulamento se a entrega pede o link na HostGator (a inscrição pediu o plano de lá)
+- [ ] 20/12: deixar o repositório do GitHub **público** (já criado, privado, em 16/12)
 - [x] Tirar o endereço público `souin.vercel.app` — feito em 16/12
 - [x] Abrir o site para todos: **https://souin.vercel.app** — feito em 16/12
 - [ ] Mostrar a regra do "melhor lugar" (ficha) para alguém da saúde revisar

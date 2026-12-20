@@ -49,9 +49,40 @@
 
 .destaque__acoes {
   display: flex;
+  flex-wrap: wrap; /* não coube do lado? desce */
   align-items: center;
-  gap: 28px;
+  gap: 16px;
   margin-top: 6px;
+}
+
+/* botão de instalar e o passo a passo */
+.instalar svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.instalar[hidden] {
+  display: none;
+}
+
+.instalar-passos {
+  width: 100%;
+  max-width: 30em;
+  padding: 16px 20px;
+  border-left: 4px solid var(--verde-medio);
+  border-radius: 12px;
+  background: var(--cartao);
+  box-shadow: var(--sombra);
+}
+
+.instalar-passos ol {
+  margin-top: 6px;
+  padding-left: 1.3em;
 }
 
 .qr {
@@ -204,6 +235,12 @@
 @media (max-width: 600px) {
   .destaque__acoes .qr {
     display: none;
+  }
+  .destaque__acoes {
+    width: 100%;
+  }
+  .destaque__acoes .botao {
+    width: 100%;
   }
 }
 
