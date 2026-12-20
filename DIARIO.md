@@ -4981,7 +4981,7 @@ evento.respondWith(
   - [x] Virar app instalável (PWA: manifest e service worker) — feito em 20/12
   - [ ] Instalar num celular de verdade e testar
 - [x] ~~Subir o `souin-para-hostgator.zip` na HostGator~~ — **decidido por mim (20/12): não vai para a HostGator**, só Vercel
-  - [ ] Conferir no regulamento se a entrega pede o link na HostGator (a inscrição pediu o plano de lá)
+  - [x] Conferir se a entrega pede o link na HostGator — **confirmado por mim (20/12): não precisa ser lá, só precisa estar no ar**
 - [ ] 20/12: deixar o repositório do GitHub **público** (já criado, privado, em 16/12)
 - [x] Tirar o endereço público `souin.vercel.app` — feito em 16/12
 - [x] Abrir o site para todos: **https://souin.vercel.app** — feito em 16/12
