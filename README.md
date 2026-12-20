@@ -19,7 +19,7 @@ A Annie segue um **roteiro de perguntas com regras fixas**, escrito em JavaScrip
 - **Nada fica guardado em servidor.** O app não tem servidor nem banco de dados.
 - A **ficha** começa em branco e volta a ficar em branco depois de gerada.
 - O **QR Code** leva os dados só **dentro do próprio link**, e o **PDF é montado no celular de quem lê** o código.
-- As fichas geradas ficam no **histórico de atendimentos**, guardado **só no celular da pessoa** (`localStorage`), e pode ser apagado no botão "Apagar histórico".
+- As fichas geradas ficam no **histórico de atendimentos**, guardado **só no celular da pessoa** (`localStorage`). Dá para apagar tudo no botão "Apagar histórico".
 
 ## Tecnologias
 HTML, CSS e JavaScript puros, sem framework e sem servidor próprio. O site está publicado na Vercel.
