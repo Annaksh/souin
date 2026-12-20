@@ -9,6 +9,13 @@ document.addEventListener("click", function (evento) {
   if (!link) return;
   var filtro = document.getElementById("filtro-" + link.dataset.filtro);
   if (filtro) filtro.checked = true;
+
+  // a seta do mapa volta para a tela de onde a pessoa veio
+  // (ficha gerada ou emergência); pelo menu, volta para o início
+  var origem = link.closest("#resumo, #emergencia");
+  var voltar = document.querySelector("#mapa .voltar-redondo");
+  voltar.href = "#" + (origem ? origem.id : "inicio");
+  voltar.setAttribute("aria-label", origem && origem.id === "resumo" ? "Voltar para a ficha gerada" : "Voltar");
 });
 
 // ---------- 2. a Annie lê em voz alta (🔊) ----------

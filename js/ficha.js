@@ -1,7 +1,7 @@
 // Ficha de saúde: "Não tenho" não fica marcado junto com as outras
 // opções, a barra do topo mostra quantas partes já foram preenchidas,
 // o botão "+ Adicionar outro remédio" cria mais uma linha
-// e a ficha fica guardada no celular (localStorage).
+// e a ficha volta a ficar em branco depois de gerada.
 
 var ficha = document.querySelector(".ficha");
 var grupos = ficha.querySelectorAll(".ficha__grupo");
@@ -150,6 +150,36 @@ function limparFicha() {
   while (listaRemedios.children.length > 1) {
     listaRemedios.lastElementChild.remove(); // tira as linhas extras de remédio
   }
+  grupos.forEach(function (grupo, i) { abrirGrupo(grupo, i === 0); }); // só "Sobre você" aberta
+  contarPartes();
+}
+
+// Tira uma "foto" das respostas: uma lista de [nome do campo, valor].
+function lerRespostas() {
+  return Array.from(new FormData(ficha));
+}
+
+// O caminho de volta: coloca a "foto" na ficha (para editar).
+function colocarRespostas(respostas) {
+  limparFicha();
+  var quantosRemedios = respostas.filter(function (r) { return r[0] === "remedio-nome"; }).length;
+  for (var i = 1; i < quantosRemedios; i++) adicionarRemedio();
+
+  var usados = {}; // quantos campos com o mesmo nome já foram preenchidos
+  respostas.forEach(function (resposta) {
+    var campos = Array.from(ficha.elements).filter(function (campo) { return campo.name === resposta[0]; });
+    if (campos.length === 0) return;
+    if (campos[0].type === "checkbox" || campos[0].type === "radio") {
+      campos.forEach(function (campo) {
+        if (campo.value === resposta[1]) campo.checked = true;
+      });
+    } else {
+      // campos de escrever: o 1º valor vai no 1º campo, o 2º no 2º...
+      var posicao = usados[resposta[0]] || 0;
+      if (campos[posicao]) campos[posicao].value = resposta[1];
+      usados[resposta[0]] = posicao + 1;
+    }
+  });
   contarPartes();
 }
 

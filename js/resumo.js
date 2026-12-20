@@ -279,11 +279,13 @@ function escolherNivel() {
 // editar a ficha não troca a unidade; uma pessoa nova ganha outro sorteio.
 var sorteadas = {}; // tipo -> unidade sorteada nesta visita
 
-// Ficha limpa (ao entrar, "voltar" ou "Apagar ficha") = pessoa nova =
+// Ficha limpa (ao entrar, depois de gerar ou "Apagar ficha") = ficha nova =
 // novo sorteio e novo atendimento no histórico.
 ficha.addEventListener("reset", function () {
   sorteadas = {};
   idAtendimento = null;
+  fichaDaAnnie = false;
+  ficha.querySelector(".ficha__editando").hidden = true;
   delete ficha.dataset.paraOutra; // ficha nova: ainda não se sabe para quem é
 });
 
@@ -293,8 +295,13 @@ function eCrianca() {
   return !isNaN(idade) && idade < 14;
 }
 
+// Criança e adulto têm sorteios separados.
+function chaveDoSorteio(tipo) {
+  return tipo + (eCrianca() ? "-crianca" : "");
+}
+
 function sortearUnidade(tipo) {
-  var chave = tipo + (eCrianca() ? "-crianca" : "");
+  var chave = chaveDoSorteio(tipo);
   if (!sorteadas[chave]) {
     var opcoes = Array.from(document.querySelectorAll("#mapa .unidade--" + tipo));
     // unidade só para crianças (data-publico="crianca") não entra para adultos
@@ -341,38 +348,65 @@ function lerTudo() {
 var tela = document.querySelector("#resumo");
 var CORES_CSS = { casa: "--casa", ubs: "--ubs", upa: "--upa", emergencia: "--emergencia" };
 var atual = null; // o último resumo montado (para o PDF)
-var idAtendimento = null; // o atendimento desta ficha no histórico
-var guardadoParaAbrir = null; // atendimento antigo escolhido no histórico
+
+// A ficha gerada que está na tela: { id, dados, respostas, antigo }.
+// Ela fica separada do formulário, que volta a ficar em branco.
+var aberta = null;
+var idAtendimento = null; // a ficha que está sendo editada (null = ficha nova)
+var fichaDaAnnie = false; // a conversa acabou de preencher o formulário
+
+// Transforma o que está no formulário em ficha gerada e limpa o formulário.
+function gerarFicha() {
+  var lido = lerTudo();
+  // só o que vai para o PDF (o resto fica no celular)
+  var dados = { data: lido.data, lugar: lido.lugar, itens: lido.itens, anamnese: lido.anamnese };
+  if (lido.fichaVazia) {
+    aberta = { id: null, dados: dados, respostas: null, antigo: false };
+  } else {
+    var nome = nomeDoPaciente(); // pode ter vindo da entrada do app
+    var respostas = lerRespostas().map(function (r) {
+      return r[0] === "nome" ? ["nome", nome] : r;
+    });
+    // editando: atualiza a mesma ficha no histórico; nova: entra outra
+    var id = idAtendimento || novoIdAtendimento();
+    salvarNoHistorico(id, dados, respostas);
+    aberta = { id: id, dados: dados, respostas: respostas, antigo: false };
+  }
+  limparFicha();
+}
+
+ficha.addEventListener("submit", gerarFicha);
 
 // Chamada pela tela do histórico: mostra um atendimento antigo no resumo.
-function abrirDoHistorico(dados) {
-  guardadoParaAbrir = dados;
-  if (location.hash === "#resumo") montarResumo();
-  else location.hash = "#resumo";
+function abrirDoHistorico(item) {
+  aberta = { id: item.id, dados: item.dados, respostas: item.respostas, antigo: true };
+  location.hash = "#resumo";
+}
+
+// "Editar minha ficha": as respostas da ficha gerada voltam ao formulário.
+function editarAberta() {
+  colocarRespostas(aberta.respostas); // limpa e preenche
+  idAtendimento = aberta.id;
+  // sem nome: não deixa entrar o nome de quem está usando o app agora
+  if (!escrito("nome")) ficha.dataset.paraOutra = "1";
+  // a mesma unidade de antes (só muda se o tipo de lugar mudar)
+  var tipo = TIPO_NO_MAPA[aberta.dados.lugar.nivel];
+  var nome = aberta.dados.lugar.unidade.split(" · ")[0];
+  Array.from(document.querySelectorAll("#mapa .unidade--" + tipo)).forEach(function (unidade) {
+    if (unidade.querySelector("b").textContent.trim() === nome) sorteadas[chaveDoSorteio(tipo)] = unidade;
+  });
+  ficha.querySelector(".ficha__editando").hidden = false;
 }
 
 // "async": esta receita tem uma parte que demora um pouquinho
 // (comprimir os dados), e o "await" espera ela terminar.
 async function montarResumo() {
-  var antigo = guardadoParaAbrir !== null;
-  var dados, fichaVazia;
-  if (antigo) {
-    dados = guardadoParaAbrir;
-    guardadoParaAbrir = null; // na próxima vez, volta ao resumo da ficha de agora
-    fichaVazia = false;
-  } else {
-    var lido = lerTudo();
-    // só o que vai para o PDF (o resto fica no celular)
-    dados = { data: lido.data, lugar: lido.lugar, itens: lido.itens, anamnese: lido.anamnese };
-    fichaVazia = lido.fichaVazia;
-    // ficha preenchida vira atendimento no histórico (editar só atualiza)
-    if (!fichaVazia) {
-      if (!idAtendimento) idAtendimento = novoIdAtendimento();
-      salvarNoHistorico(idAtendimento, dados);
-    }
-  }
-  mostrarModo(antigo, dados.data);
-  lembrarResumoNaTela(fichaVazia ? null : dados);
+  if (!aberta) gerarFicha(); // abriu direto aqui, sem ficha gerada
+  var dados = aberta.dados;
+  var fichaVazia = !aberta.id;
+  mostrarModo(aberta.antigo, dados.data);
+  tela.querySelector(".resumo__editar").hidden = !aberta.respostas; // fichas de antes não têm as respostas
+  lembrarResumoNaTela(fichaVazia ? null : aberta);
   var link = linkDoPDF(await empacotar(dados));
   var qr = criarQR(link); // o QR leva o link que abre o PDF
   atual = { dados: dados, qr: qr, link: link };
@@ -393,18 +427,17 @@ async function montarResumo() {
   mostrarItens(tela.querySelector(".resumo__lista"), dados.itens);
 }
 
-// Resumo de agora x atendimento antigo: muda os textos, o "voltar" e o "Editar".
+// Resumo de agora x atendimento antigo: muda os textos e o "voltar".
 function mostrarModo(antigo, data) {
   var voltar = tela.querySelector(".voltar-redondo");
-  voltar.href = antigo ? "#historico" : "#ficha";
-  voltar.setAttribute("aria-label", antigo ? "Voltar para o histórico" : "Voltar para a ficha");
+  voltar.href = antigo ? "#historico" : "#inicio";
+  voltar.setAttribute("aria-label", antigo ? "Voltar para o histórico" : "Voltar para o início");
   tela.querySelector(".resumo__topo p").textContent = antigo
     ? "Atendimento de " + data
     : "Feito agora, com a sua ficha";
   tela.querySelector(".resumo__rotulo").textContent = antigo
     ? "Lugar indicado"
     : "Melhor lugar para ir agora";
-  tela.querySelector(".resumo__editar").hidden = antigo; // a ficha de agora é outra
 }
 
 // Atualizar a página zera a ficha (cada entrada começa em branco). Para o
@@ -412,9 +445,9 @@ function mostrarModo(antigo, data) {
 // enquanto a aba estiver aberta (sessionStorage) e volta igualzinho.
 var CHAVE_RESUMO_NA_TELA = "souin-resumo-na-tela";
 
-function lembrarResumoNaTela(dados) {
+function lembrarResumoNaTela(gerada) {
   try {
-    if (dados) sessionStorage.setItem(CHAVE_RESUMO_NA_TELA, JSON.stringify(dados));
+    if (gerada) sessionStorage.setItem(CHAVE_RESUMO_NA_TELA, JSON.stringify(gerada));
     else sessionStorage.removeItem(CHAVE_RESUMO_NA_TELA);
   } catch (erro) {
     // navegador que não deixa guardar: segue sem lembrar
@@ -423,22 +456,40 @@ function lembrarResumoNaTela(dados) {
 
 function resumoLembrado() {
   try {
-    return JSON.parse(sessionStorage.getItem(CHAVE_RESUMO_NA_TELA));
+    var gerada = JSON.parse(sessionStorage.getItem(CHAVE_RESUMO_NA_TELA));
+    return gerada && gerada.dados ? gerada : null;
   } catch (erro) {
     return null;
   }
 }
 
 function aoTrocarTela() {
-  if (location.hash === "#resumo") montarResumo();
+  if (location.hash === "#resumo") {
+    if (fichaDaAnnie) gerarFicha(); // a conversa terminou: vira ficha gerada
+    montarResumo();
+  }
+  // abriu a ficha pelo menu depois da conversa: começa em branco
+  if (location.hash === "#ficha" && fichaDaAnnie) limparFicha();
 }
 
 window.addEventListener("hashchange", aoTrocarTela);
 // abriu (ou atualizou) a página já no resumo: mostra o mesmo de antes
-if (location.hash === "#resumo") guardadoParaAbrir = resumoLembrado();
+if (location.hash === "#resumo") aberta = resumoLembrado();
 aoTrocarTela();
 
 // ---------- 4. os botões ----------
+
+tela.querySelector(".resumo__editar").addEventListener("click", editarAberta);
+tela.querySelector(".resumo__nova").addEventListener("click", limparFicha);
+ficha.querySelector(".ficha__nova").addEventListener("click", function () {
+  limparFicha(); // a ficha já gerada continua guardada no histórico
+  mostrarRecado("Ficha nova, em branco");
+});
+
+// Estava editando, saiu e tocou em "Ficha" no menu: começa uma nova.
+document.querySelector('.menu__item[href="#ficha"]').addEventListener("click", function () {
+  if (idAtendimento && location.hash !== "#ficha") limparFicha();
+});
 
 var NOME_DO_ARQUIVO = "resumo-souin.pdf";
 

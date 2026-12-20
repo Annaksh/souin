@@ -7,6 +7,7 @@
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
     <meta name="theme-color" content="#314C3B" />
+    <!-- BARRA DO NAVEGADOR DO CELULAR VERDE -->
     <meta
       name="description"
       content="No Souin, a Annie conversa com você e ajuda a achar o lugar certo para ser atendido: em casa, na UBS, na UPA ou na emergência."
@@ -46,8 +47,10 @@
 
   <body class="app">
     <!-- Desenhos da Annie (copiado igual em app.html e index.html até o annie.js existir) -->
+    <!-- annie desenhada em SVG) -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <symbol id="annie-base" viewBox="0 0 200 220">
+        <!-- Desenha o que não vai mudar, cabelo rosto e roupa -->
         <path
           d="M52 102 C48 56 74 42 100 42 C126 42 152 56 148 102 L152 150 Q134 160 124 142 L76 142 Q66 160 48 150 Z"
           fill="#E0B95C"
@@ -82,6 +85,7 @@
       </symbol>
       <symbol id="annie-alegre" viewBox="0 0 200 220">
         <use href="#annie-base" />
+        <!-- desenha sa feições reaproveitando a base e colcoando olhos, boca etc -->
         <ellipse cx="78" cy="119" rx="7" ry="4" fill="#F4A6A0" opacity=".6" />
         <ellipse cx="122" cy="119" rx="7" ry="4" fill="#F4A6A0" opacity=".6" />
         <g class="olhos">
@@ -300,13 +304,24 @@
           <ul class="resultado__fazer">
             <li>Ligue 192 (SAMU) ou vá direto ao pronto-socorro mais perto.</li>
             <li>Não dirija se estiver passando mal: peça ajuda a alguém.</li>
-            <li>Enquanto espera, fique em local seguro e não coma nem beba nada.</li>
+            <li>
+              Enquanto espera, fique em local seguro e não coma nem beba nada.
+            </li>
           </ul>
         </article>
         <div class="resultado__acoes">
-          <a class="botao botao--perigo botao--largo" href="tel:192">Ligar para o SAMU (192)</a>
-          <a class="botao botao--claro botao--largo" href="#resumo">Ver meu resumo para levar</a>
-          <a class="botao botao--claro botao--largo" href="#mapa" data-filtro="hospital">Ver hospitais perto de mim</a>
+          <a class="botao botao--perigo botao--largo" href="tel:192"
+            >Ligar para o SAMU (192)</a
+          >
+          <a class="botao botao--claro botao--largo" href="#resumo"
+            >Ver meu resumo para levar</a
+          >
+          <a
+            class="botao botao--claro botao--largo"
+            href="#mapa"
+            data-filtro="hospital"
+            >Ver hospitais perto de mim</a
+          >
           <a class="resultado__denovo" href="#conversa">Começar de novo</a>
         </div>
       </section>
@@ -373,13 +388,15 @@
                 <b>192</b><span>SAMU</span><small>Urgência médica</small>
               </a>
               <a class="numero numero--bombeiros" href="tel:193">
-                <b>193</b><span>Bombeiros</span><small>Acidentes e resgate</small>
+                <b>193</b><span>Bombeiros</span
+                ><small>Acidentes e resgate</small>
               </a>
               <a class="numero numero--cvv" href="tel:188">
                 <b>188</b><span>CVV</span><small>Apoio emocional, 24h</small>
               </a>
               <a class="numero numero--disque" href="tel:136">
-                <b>136</b><span>Disque Saúde</span><small>Dúvidas sobre o SUS</small>
+                <b>136</b><span>Disque Saúde</span
+                ><small>Dúvidas sobre o SUS</small>
               </a>
             </div>
           </section>
@@ -407,6 +424,11 @@
         </header>
 
         <form class="ficha" action="#resumo" autocomplete="off">
+          <!-- só aparece quando a pessoa toca em "Editar minha ficha" -->
+          <p class="ficha__editando" hidden>
+            Você está editando uma ficha já gerada.
+            <button class="ficha__nova" type="button">Fazer uma nova</button>
+          </p>
           <!-- quanto já foi preenchido (o ficha.js atualiza) -->
           <div class="progresso ficha__progresso" style="--feito: 0%">
             <span class="progresso__barra" aria-hidden="true"
@@ -427,7 +449,11 @@
             </legend>
             <label class="ficha__campo"
               ><span>Seu nome</span
-              ><input type="text" name="nome" autocomplete="name" placeholder="Ex.: Maria da Silva"
+              ><input
+                type="text"
+                name="nome"
+                autocomplete="name"
+                placeholder="Ex.: Maria da Silva"
             /></label>
             <label class="ficha__campo">
               <span>Quantos anos você tem?</span>
@@ -530,51 +556,285 @@
           </fieldset>
           <!-- queixas: a pessoa só marca; o app escreve a anamnese por ela -->
           <fieldset class="cartao ficha__grupo ficha__queixas">
-            <legend class="ficha__titulo"><span class="ficha__icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6" /></svg></span>Queixas</legend>
-            <p class="ficha__ajuda">O que você está sentindo agora? Pode marcar mais de um.</p>
+            <legend class="ficha__titulo">
+              <span class="ficha__icone"
+                ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 12h4l2-6 4 12 2-6h6" /></svg></span
+              >Queixas
+            </legend>
+            <p class="ficha__ajuda">
+              O que você está sentindo agora? Pode marcar mais de um.
+            </p>
             <div class="opcoes">
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Febre" data-frase="febre" /><span>Febre</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Dor de cabeça" data-frase="cefaleia (dor de cabeça)" /><span>Dor de cabeça</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Dor de garganta" data-frase="dor de garganta" /><span>Dor de garganta</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Tosse" data-frase="tosse" /><span>Tosse</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Falta de ar" data-frase="falta de ar (dispneia)" data-alerta /><span>Falta de ar</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Dor no peito" data-frase="dor torácica (no peito)" data-alerta /><span>Dor no peito</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Desmaio ou confusão" data-frase="síncope ou confusão mental" data-alerta /><span>Desmaio ou confusão</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Rosto torto ou fala enrolada" data-frase="desvio da face ou fala alterada" data-alerta /><span>Rosto torto ou fala enrolada</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Sangramento que não para" data-frase="sangramento ativo" data-alerta /><span>Sangramento que não para</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Dor de barriga ou estômago" data-frase="dor abdominal" /><span>Dor de barriga ou estômago</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Enjoo ou vômito" data-frase="náuseas ou vômitos" /><span>Enjoo ou vômito</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Diarreia" data-frase="diarreia" /><span>Diarreia</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Dor ao urinar" data-frase="disúria (dor ao urinar)" /><span>Dor ao urinar</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Dor nas costas" data-frase="dor nas costas" /><span>Dor nas costas</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Tontura" data-frase="tontura" /><span>Tontura</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Machucado ou corte" data-frase="ferimento ou trauma" /><span>Machucado ou corte</span></label>
-              <label class="opcao"><input class="so-leitor" type="checkbox" name="queixa" value="Manchas ou coceira na pele" data-frase="lesões ou coceira na pele" /><span>Manchas ou coceira na pele</span></label>
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="queixa"
+                  value="Febre"
+                  data-frase="febre"
+                /><span>Febre</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="queixa"
+                  value="Dor de cabeça"
+                  data-frase="cefaleia (dor de cabeça)"
+                /><span>Dor de cabeça</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="queixa"
+                  value="Dor de garganta"
+                  data-frase="dor de garganta"
+                /><span>Dor de garganta</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="queixa"
+                  value="Tosse"
+                  data-frase="tosse"
+                /><span>Tosse</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="queixa"
+                  value="Falta de ar"
+                  data-frase="falta de ar (dispneia)"
+                  data-alerta
+                /><span>Falta de ar</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="queixa"
+                  value="Dor no peito"
+                  data-frase="dor torácica (no peito)"
+                  data-alerta
+                /><span>Dor no peito</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="queixa"
+                  value="Desmaio ou confusão"
+                  data-frase="síncope ou confusão mental"
+                  data-alerta
+                /><span>Desmaio ou confusão</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="queixa"
+                  value="Rosto torto ou fala enrolada"
+                  data-frase="desvio da face ou fala alterada"
+                  data-alerta
+                /><span>Rosto torto ou fala enrolada</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="queixa"
+                  value="Sangramento que não para"
+                  data-frase="sangramento ativo"
+                  data-alerta
+                /><span>Sangramento que não para</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="queixa"
+                  value="Dor de barriga ou estômago"
+                  data-frase="dor abdominal"
+                /><span>Dor de barriga ou estômago</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="queixa"
+                  value="Enjoo ou vômito"
+                  data-frase="náuseas ou vômitos"
+                /><span>Enjoo ou vômito</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="queixa"
+                  value="Diarreia"
+                  data-frase="diarreia"
+                /><span>Diarreia</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="queixa"
+                  value="Dor ao urinar"
+                  data-frase="disúria (dor ao urinar)"
+                /><span>Dor ao urinar</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="queixa"
+                  value="Dor nas costas"
+                  data-frase="dor nas costas"
+                /><span>Dor nas costas</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="queixa"
+                  value="Tontura"
+                  data-frase="tontura"
+                /><span>Tontura</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="queixa"
+                  value="Machucado ou corte"
+                  data-frase="ferimento ou trauma"
+                /><span>Machucado ou corte</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="checkbox"
+                  name="queixa"
+                  value="Manchas ou coceira na pele"
+                  data-frase="lesões ou coceira na pele"
+                /><span>Manchas ou coceira na pele</span></label
+              >
             </div>
             <!-- aparece se marcar um sinal de alerta (data-alerta) -->
             <p class="queixa__alerta" role="alert">
               Esse sinal pode ser emergência.
               <a href="tel:192">Ligue 192 agora</a>
             </p>
-            <label class="ficha__campo"><span>Outra queixa</span><input type="text" name="queixa-outra" placeholder="Escreva aqui" /></label>
+            <label class="ficha__campo"
+              ><span>Outra queixa</span
+              ><input
+                type="text"
+                name="queixa-outra"
+                placeholder="Escreva aqui"
+            /></label>
             <p class="ficha__pergunta">Desde quando?</p>
             <div class="opcoes">
-              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-desde" value="Começou hoje" data-frase="com início hoje" /><span>Começou hoje</span></label>
-              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-desde" value="Há 1 ou 2 dias" data-frase="com início há 1 ou 2 dias" /><span>Há 1 ou 2 dias</span></label>
-              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-desde" value="Há 3 dias ou mais" data-frase="com início há 3 dias ou mais" /><span>Há 3 dias ou mais</span></label>
-              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-desde" value="Há semanas" data-frase="com início há semanas" /><span>Há semanas</span></label>
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="queixa-desde"
+                  value="Começou hoje"
+                  data-frase="com início hoje"
+                /><span>Começou hoje</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="queixa-desde"
+                  value="Há 1 ou 2 dias"
+                  data-frase="com início há 1 ou 2 dias"
+                /><span>Há 1 ou 2 dias</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="queixa-desde"
+                  value="Há 3 dias ou mais"
+                  data-frase="com início há 3 dias ou mais"
+                /><span>Há 3 dias ou mais</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="queixa-desde"
+                  value="Há semanas"
+                  data-frase="com início há semanas"
+                /><span>Há semanas</span></label
+              >
             </div>
             <p class="ficha__pergunta">Como está a intensidade?</p>
             <div class="opcoes">
-              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-forca" value="Leve" data-frase="de intensidade leve" /><span>Leve</span></label>
-              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-forca" value="Moderada" data-frase="de intensidade moderada" /><span>Moderada</span></label>
-              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-forca" value="Forte" data-frase="de intensidade forte" /><span>Forte</span></label>
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="queixa-forca"
+                  value="Leve"
+                  data-frase="de intensidade leve"
+                /><span>Leve</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="queixa-forca"
+                  value="Moderada"
+                  data-frase="de intensidade moderada"
+                /><span>Moderada</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="queixa-forca"
+                  value="Forte"
+                  data-frase="de intensidade forte"
+                /><span>Forte</span></label
+              >
             </div>
             <p class="ficha__pergunta">Está...</p>
             <div class="opcoes">
-              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-evolucao" value="Melhorando" data-frase="em melhora" /><span>Melhorando</span></label>
-              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-evolucao" value="Igual" data-frase="sem mudança" /><span>Igual</span></label>
-              <label class="opcao"><input class="so-leitor" type="radio" name="queixa-evolucao" value="Piorando" data-frase="com piora" /><span>Piorando</span></label>
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="queixa-evolucao"
+                  value="Melhorando"
+                  data-frase="em melhora"
+                /><span>Melhorando</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="queixa-evolucao"
+                  value="Igual"
+                  data-frase="sem mudança"
+                /><span>Igual</span></label
+              >
+              <label class="opcao"
+                ><input
+                  class="so-leitor"
+                  type="radio"
+                  name="queixa-evolucao"
+                  value="Piorando"
+                  data-frase="com piora"
+                /><span>Piorando</span></label
+              >
             </div>
           </fieldset>
           <fieldset class="cartao ficha__grupo">
@@ -601,7 +861,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="alergia"
-                  value="Penicilina (antibiótico)" data-frase="penicilina"
+                  value="Penicilina (antibiótico)"
+                  data-frase="penicilina"
                 /><span>Penicilina (antibiótico)</span></label
               >
               <label class="opcao"
@@ -609,7 +870,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="alergia"
-                  value="Anti-inflamatório" data-frase="anti-inflamatórios"
+                  value="Anti-inflamatório"
+                  data-frase="anti-inflamatórios"
                 /><span>Anti-inflamatório</span></label
               >
               <label class="opcao"
@@ -617,7 +879,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="alergia"
-                  value="AAS" data-frase="AAS"
+                  value="AAS"
+                  data-frase="AAS"
                 /><span>AAS</span></label
               >
               <label class="opcao"
@@ -771,7 +1034,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="doenca"
-                  value="Pressão alta" data-frase="hipertensão arterial"
+                  value="Pressão alta"
+                  data-frase="hipertensão arterial"
                 /><span>Pressão alta</span></label
               >
               <label class="opcao"
@@ -779,7 +1043,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="doenca"
-                  value="Diabetes" data-frase="diabetes"
+                  value="Diabetes"
+                  data-frase="diabetes"
                 /><span>Diabetes</span></label
               >
               <label class="opcao"
@@ -787,7 +1052,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="doenca"
-                  value="Asma ou bronquite" data-frase="asma ou bronquite"
+                  value="Asma ou bronquite"
+                  data-frase="asma ou bronquite"
                 /><span>Asma ou bronquite</span></label
               >
               <label class="opcao"
@@ -795,7 +1061,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="doenca"
-                  value="Coração" data-frase="doença cardíaca"
+                  value="Coração"
+                  data-frase="doença cardíaca"
                 /><span>Coração</span></label
               >
               <label class="opcao"
@@ -803,7 +1070,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="doenca"
-                  value="Já teve AVC (derrame)" data-frase="AVC prévio"
+                  value="Já teve AVC (derrame)"
+                  data-frase="AVC prévio"
                 /><span>Já teve AVC (derrame)</span></label
               >
               <label class="opcao"
@@ -811,7 +1079,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="doenca"
-                  value="Rins" data-frase="doença renal"
+                  value="Rins"
+                  data-frase="doença renal"
                 /><span>Rins</span></label
               >
               <label class="opcao"
@@ -819,7 +1088,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="doenca"
-                  value="Epilepsia (convulsão)" data-frase="epilepsia"
+                  value="Epilepsia (convulsão)"
+                  data-frase="epilepsia"
                 /><span>Epilepsia (convulsão)</span></label
               >
               <label class="opcao"
@@ -827,7 +1097,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="doenca"
-                  value="Câncer" data-frase="câncer"
+                  value="Câncer"
+                  data-frase="câncer"
                 /><span>Câncer</span></label
               >
               <label class="opcao"
@@ -863,7 +1134,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="historico"
-                  value="Fiquei internado(a) no último ano" data-frase="internação no último ano"
+                  value="Fiquei internado(a) no último ano"
+                  data-frase="internação no último ano"
                 /><span>Fiquei internado(a) no último ano</span></label
               >
               <label class="opcao"
@@ -871,7 +1143,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="historico"
-                  value="Uso marcapasso" data-frase="uso de marcapasso"
+                  value="Uso marcapasso"
+                  data-frase="uso de marcapasso"
                 /><span>Uso marcapasso</span></label
               >
               <label class="opcao"
@@ -879,7 +1152,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="historico"
-                  value="Tenho prótese ou pino" data-frase="prótese ou pino"
+                  value="Tenho prótese ou pino"
+                  data-frase="prótese ou pino"
                 /><span>Tenho prótese ou pino</span></label
               >
               <label class="opcao"
@@ -919,7 +1193,8 @@
                   class="so-leitor"
                   type="radio"
                   name="vacina-em-dia"
-                  value="Sim, em dia" data-frase="em dia"
+                  value="Sim, em dia"
+                  data-frase="em dia"
                 /><span>Sim, em dia</span></label
               >
               <label class="opcao"
@@ -927,7 +1202,8 @@
                   class="so-leitor"
                   type="radio"
                   name="vacina-em-dia"
-                  value="Algumas atrasadas" data-frase="com doses atrasadas"
+                  value="Algumas atrasadas"
+                  data-frase="com doses atrasadas"
                 /><span>Algumas atrasadas</span></label
               >
               <label class="opcao"
@@ -935,7 +1211,8 @@
                   class="so-leitor"
                   type="radio"
                   name="vacina-em-dia"
-                  value="Não sei" data-frase="sem informação"
+                  value="Não sei"
+                  data-frase="sem informação"
                 /><span>Não sei</span></label
               >
             </div>
@@ -946,7 +1223,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="vacina"
-                  value="Tétano (nos últimos 10 anos)" data-frase="tétano (últimos 10 anos)"
+                  value="Tétano (nos últimos 10 anos)"
+                  data-frase="tétano (últimos 10 anos)"
                 /><span>Tétano (nos últimos 10 anos)</span></label
               >
               <label class="opcao"
@@ -954,7 +1232,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="vacina"
-                  value="Gripe (este ano)" data-frase="gripe (este ano)"
+                  value="Gripe (este ano)"
+                  data-frase="gripe (este ano)"
                 /><span>Gripe (este ano)</span></label
               >
               <label class="opcao"
@@ -970,7 +1249,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="vacina"
-                  value="Hepatite B" data-frase="hepatite B"
+                  value="Hepatite B"
+                  data-frase="hepatite B"
                 /><span>Hepatite B</span></label
               >
               <label class="opcao"
@@ -978,7 +1258,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="vacina"
-                  value="Febre amarela" data-frase="febre amarela"
+                  value="Febre amarela"
+                  data-frase="febre amarela"
                 /><span>Febre amarela</span></label
               >
             </div>
@@ -1008,7 +1289,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="ajuda"
-                  value="Surdez (Libras)" data-frase="intérprete de Libras"
+                  value="Surdez (Libras)"
+                  data-frase="intérprete de Libras"
                 /><span>Surdez (Libras)</span></label
               >
               <label class="opcao"
@@ -1016,7 +1298,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="ajuda"
-                  value="Pouca visão" data-frase="apoio para baixa visão"
+                  value="Pouca visão"
+                  data-frase="apoio para baixa visão"
                 /><span>Pouca visão</span></label
               >
               <label class="opcao"
@@ -1024,7 +1307,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="ajuda"
-                  value="Cadeira de rodas" data-frase="acessibilidade para cadeira de rodas"
+                  value="Cadeira de rodas"
+                  data-frase="acessibilidade para cadeira de rodas"
                 /><span>Cadeira de rodas</span></label
               >
               <label class="opcao"
@@ -1032,7 +1316,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="ajuda"
-                  value="Não sei ler" data-frase="orientações faladas (não lê)"
+                  value="Não sei ler"
+                  data-frase="orientações faladas (não lê)"
                 /><span>Não sei ler</span></label
               >
               <label class="opcao"
@@ -1040,7 +1325,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="ajuda"
-                  value="Autismo" data-frase="atendimento adaptado (autismo)"
+                  value="Autismo"
+                  data-frase="atendimento adaptado (autismo)"
                 /><span>Autismo</span></label
               >
               <label class="opcao"
@@ -1048,7 +1334,8 @@
                   class="so-leitor"
                   type="checkbox"
                   name="ajuda"
-                  value="Preciso de acompanhante" data-frase="acompanhante"
+                  value="Preciso de acompanhante"
+                  data-frase="acompanhante"
                 /><span>Preciso de acompanhante</span></label
               >
               <label class="opcao"
@@ -1095,7 +1382,9 @@
           </fieldset>
 
           <button class="botao botao--largo" type="submit">Salvar ficha</button>
-          <a class="botao botao--claro botao--largo" href="#historico">Ver histórico de atendimentos</a>
+          <a class="botao botao--claro botao--largo" href="#historico"
+            >Ver histórico de atendimentos</a
+          >
           <p class="ficha__nota">
             <button class="ficha__apagar" type="button">Apagar ficha</button>
           </p>
@@ -1130,12 +1419,39 @@
             fill="none"
           />
           <!-- um caminho e um anel piscando para cada tipo; o filtro escolhe qual aparece -->
-          <path class="mapa__caminho mapa__caminho--ubs" d="M195 119 V70 H124" />
-          <path class="mapa__caminho mapa__caminho--upa" d="M195 143 V190 H284" />
-          <path class="mapa__caminho mapa__caminho--hospital" d="M195 119 V70 H334" />
-          <circle class="mapa__alvo mapa__alvo--ubs" cx="110" cy="56" r="16" fill="#3A6690" />
-          <circle class="mapa__alvo mapa__alvo--upa" cx="300" cy="166" r="16" fill="#946512" />
-          <circle class="mapa__alvo mapa__alvo--hospital" cx="350" cy="56" r="16" fill="#B3261E" />
+          <path
+            class="mapa__caminho mapa__caminho--ubs"
+            d="M195 119 V70 H124"
+          />
+          <path
+            class="mapa__caminho mapa__caminho--upa"
+            d="M195 143 V190 H284"
+          />
+          <path
+            class="mapa__caminho mapa__caminho--hospital"
+            d="M195 119 V70 H334"
+          />
+          <circle
+            class="mapa__alvo mapa__alvo--ubs"
+            cx="110"
+            cy="56"
+            r="16"
+            fill="#3A6690"
+          />
+          <circle
+            class="mapa__alvo mapa__alvo--upa"
+            cx="300"
+            cy="166"
+            r="16"
+            fill="#946512"
+          />
+          <circle
+            class="mapa__alvo mapa__alvo--hospital"
+            cx="350"
+            cy="56"
+            r="16"
+            fill="#B3261E"
+          />
           <circle class="mapa__radar" cx="195" cy="131" r="20" fill="#314C3B" />
           <circle cx="195" cy="131" r="10" fill="#314C3B" />
           <g class="pino pino--ubs">
@@ -1379,7 +1695,10 @@
         aria-labelledby="titulo-resumo"
       >
         <header class="resumo__topo">
-          <a class="voltar-redondo" href="#ficha" aria-label="Voltar para a ficha"
+          <a
+            class="voltar-redondo"
+            href="#inicio"
+            aria-label="Voltar para o início"
             ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
               <path d="m15 6-6 6 6 6" /></svg
           ></a>
@@ -1394,11 +1713,17 @@
           <p class="resumo__lugar"></p>
           <p class="resumo__unidade"></p>
           <p class="resumo__motivo"></p>
-          <a class="resumo__mapa" href="#mapa" data-filtro="todas">Ver no mapa</a>
-          <div class="resumo__qr" role="img" aria-label="QR Code que abre o PDF do resumo"></div>
+          <a class="resumo__mapa" href="#mapa" data-filtro="todas"
+            >Ver no mapa</a
+          >
+          <div
+            class="resumo__qr"
+            role="img"
+            aria-label="QR Code que abre o PDF do resumo"
+          ></div>
           <p class="resumo__dica">
-            Na recepção, mostre este código. Com a câmera do celular, eles
-            abrem o PDF do seu resumo.
+            Na recepção, mostre este código. Com a câmera do celular, eles abrem
+            o PDF do seu resumo.
           </p>
         </div>
 
@@ -1408,13 +1733,22 @@
         </p>
 
         <div class="resumo__acoes">
-          <button class="botao botao--largo" type="button" data-acao="compartilhar">
+          <button
+            class="botao botao--largo"
+            type="button"
+            data-acao="compartilhar"
+          >
             Compartilhar PDF
           </button>
-          <button class="botao botao--claro botao--largo" type="button" data-acao="baixar">
+          <button
+            class="botao botao--claro botao--largo"
+            type="button"
+            data-acao="baixar"
+          >
             Baixar PDF
           </button>
           <a class="resumo__editar" href="#ficha">Editar minha ficha</a>
+          <a class="resumo__nova" href="#ficha">Fazer uma nova ficha</a>
         </div>
 
         <section class="cartao resumo__itens" aria-labelledby="titulo-itens">
@@ -1422,7 +1756,10 @@
           <dl class="resumo__lista"></dl>
         </section>
 
-        <section class="cartao resumo__anamnese" aria-labelledby="titulo-anamnese">
+        <section
+          class="cartao resumo__anamnese"
+          aria-labelledby="titulo-anamnese"
+        >
           <h2 id="titulo-anamnese">Anamnese</h2>
           <p class="resumo__texto"></p>
           <p class="resumo__explica">
@@ -1438,7 +1775,10 @@
         aria-labelledby="titulo-historico"
       >
         <header class="resumo__topo">
-          <a class="voltar-redondo" href="#ficha" aria-label="Voltar para a ficha"
+          <a
+            class="voltar-redondo"
+            href="#ficha"
+            aria-label="Voltar para a ficha"
             ><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
               <path d="m15 6-6 6 6 6" /></svg
           ></a>
@@ -1453,11 +1793,16 @@
 
         <div class="cartao historico__vazio" hidden>
           <p>Você ainda não tem atendimentos.</p>
-          <p>Preencha a sua ficha e toque em <b>Salvar ficha</b>: o resumo fica guardado aqui.</p>
+          <p>
+            Preencha a sua ficha e toque em <b>Salvar ficha</b>: o resumo fica
+            guardado aqui.
+          </p>
           <a class="botao botao--largo" href="#ficha">Preencher minha ficha</a>
         </div>
 
-        <button class="historico__apagar" type="button" hidden>Apagar histórico</button>
+        <button class="historico__apagar" type="button" hidden>
+          Apagar histórico
+        </button>
       </section>
     </main>
 
@@ -1503,6 +1848,5 @@
 
     <!-- recadinho que aparece e some ("Ficha salva...") -->
     <p class="recado" role="status" aria-live="polite"></p>
-
   </body>
 </html>

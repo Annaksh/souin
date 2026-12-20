@@ -73,7 +73,8 @@
   font-weight: 700;
 }
 
-.resumo__editar {
+.resumo__editar,
+.resumo__nova {
   justify-self: center;
   padding: 6px;
   color: var(--verde);

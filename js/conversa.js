@@ -178,6 +178,7 @@ function responder(passo, valor, texto, destino) {
   respostas.push({ passo: passo, valor: valor, texto: texto, vai: destino.vai, fim: destino.fim });
   if (destino.fim === "ficha") {
     aplicarNaFicha();
+    fichaDaAnnie = true; // resumo.js: gerar ao ver o resumo, limpar ao sair
     lugarFinal = lugarPelaFicha(); // a mesma regra (e o mesmo sorteio) do resumo
   }
   desenhar(true);
@@ -447,15 +448,18 @@ function mostrarBotoesDoFim(fim) {
       caixa.append(ligar);
     }
     irPara(caixa, "Ver meu resumo com QR Code", "#resumo", "botao botao--largo");
-    irPara(caixa, "Completar minha ficha", "#ficha", "botao botao--claro botao--largo");
+    irPara(caixa, "Completar minha ficha", "#ficha", "botao botao--claro botao--largo", function () {
+      fichaDaAnnie = false; // a pessoa vai continuar esta ficha: não limpa
+    });
   }
   irPara(caixa, "Começar de novo", null, "resultado__denovo");
 }
 
-function irPara(caixa, texto, destino, classe) {
+function irPara(caixa, texto, destino, classe, antes) {
   var botao = criar("button", classe, texto);
   botao.type = "button";
   botao.addEventListener("click", function () {
+    if (antes) antes();
     if (destino) location.hash = destino;
     else comecarConversa();
   });
@@ -465,6 +469,8 @@ function irPara(caixa, texto, destino, classe) {
 // ---------- 8. começar, voltar ----------
 
 function comecarConversa() {
+  // conversa nova não mexe na ficha da conversa anterior nem na que está sendo editada
+  if (fichaDaAnnie || idAtendimento) limparFicha();
   respostas = [];
   lugarFinal = null;
   desenhar(true);

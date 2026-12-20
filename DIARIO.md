@@ -4642,6 +4642,146 @@ No `app.html`, o link único virou onze, nesta ordem: geral, nome, inicio, ficha
 ### O que aprendi
 - Estudar na **ordem em que o navegador carrega** os arquivos ajuda a entender quem depende de quem: o `conversa.js` vem por último porque usa as funções dos outros.
 
+## 20/12/2026 — Ficha gerada e ficha em branco: ou edito, ou faço uma nova
+
+### Onde
+- `js/ficha.js`, `js/resumo.js`, `js/historico.js`, `js/conversa.js`, `js/ligacoes.js`
+- `app.html` (aviso "Você está editando", link "Fazer uma nova ficha")
+- `css/app/ficha.css`, `css/app/resumo.css` (visual desses dois)
+
+### O que eu fiz por conta própria
+- Escrevi **comentários de estudo** no `app.html` (a barra verde do navegador do celular e o desenho da Annie: o que não muda, e as feições que reaproveitam a base).
+- O arquivo também foi **reformatado** (linhas quebradas e alinhadas). Só muda a aparência do código, não o app.
+
+### O que eu pedi e o que mudou
+1. **"Ver no mapa" volta para a ficha gerada.** Antes a seta do mapa ia sempre para o Início. Agora ela lembra de onde eu vim (o mesmo vale para a tela de emergência).
+2. **Depois de gerar, a ficha fica em branco sozinha.** Vale para a Annie e para a opção Ficha. Antes só zerava se eu atualizasse a página.
+3. **"Editar minha ficha" fica dentro da ficha gerada** e traz de volta o que eu tinha marcado. Aparece o aviso "Você está editando uma ficha já gerada". Salvar **atualiza a mesma** ficha no histórico, sem criar outra.
+4. **"Fazer uma nova ficha"** abre tudo em branco, e a ficha antiga continua no histórico.
+
+### JavaScript explicado
+
+**A ideia:** antes, a ficha (formulário) e o resumo dividiam os mesmos campos. Se eu limpasse um, estragava o outro. Agora é como num posto: o **papel em branco** fica no balcão, e a **ficha preenchida** vai para a pasta da pessoa. Na hora de gerar, o app tira uma "foto" das respostas, guarda, e limpa o papel.
+
+**1. Tirar a foto** (`js/ficha.js`)
+```js
+function lerRespostas() {
+  return Array.from(new FormData(ficha));
+}
+```
+- `function lerRespostas()`: cria uma receita com esse nome. Ela só roda quando alguém chama.
+- `new FormData(ficha)`: o navegador passa pelo formulário inteiro e recolhe tudo o que está **preenchido ou marcado**.
+- `Array.from(...)`: transforma isso numa **lista** comum, que dá para guardar.
+- `return`: devolve a lista para quem chamou.
+- A foto fica assim: `[["nome", "Rosa"], ["idade", "72"], ["remedio-nome", "Losartana"]]`. Cada par é `[nome do campo, valor]`: a posição `[0]` é o nome, e a `[1]` é o valor (no JavaScript se conta a partir do zero).
+
+**2. Colocar a foto de volta** (`js/ficha.js`)
+```js
+function colocarRespostas(respostas) {
+  limparFicha();
+  var quantosRemedios = respostas.filter(function (r) { return r[0] === "remedio-nome"; }).length;
+  for (var i = 1; i < quantosRemedios; i++) adicionarRemedio();
+
+  var usados = {};
+  respostas.forEach(function (resposta) {
+    var campos = Array.from(ficha.elements).filter(function (campo) { return campo.name === resposta[0]; });
+    if (campos.length === 0) return;
+    if (campos[0].type === "checkbox" || campos[0].type === "radio") {
+      campos.forEach(function (campo) {
+        if (campo.value === resposta[1]) campo.checked = true;
+      });
+    } else {
+      var posicao = usados[resposta[0]] || 0;
+      if (campos[posicao]) campos[posicao].value = resposta[1];
+      usados[resposta[0]] = posicao + 1;
+    }
+  });
+  contarPartes();
+}
+```
+- `limparFicha();`: começa com o papel limpo, para não misturar com outra pessoa.
+- `respostas.filter(...)`: `filter` é uma **peneira**: só passam os pares que são nome de remédio. `.length` conta quantos passaram.
+- `for (var i = 1; ...)`: repete. Começa em **1** porque a ficha já vem com uma linha de remédio. Com 2 remédios, cria só mais uma.
+- `var usados = {};`: um caderninho vazio, para anotar quantos campos de cada nome já usei.
+- `respostas.forEach(...)`: "para cada resposta da foto, faça isto".
+- `ficha.elements`: todos os campos da ficha. A peneira deixa só os que têm o nome da resposta.
+- `if (campos.length === 0) return;`: não achou nenhum campo? Pula para a próxima resposta.
+- `checkbox` e `radio` são os campos de **marcar**: procura a opção com aquele valor e põe `checked = true` (marcado).
+- `else`: os campos de **escrever**. `usados[...] || 0` quer dizer "o número anotado ou, se não tiver nada, zero". Assim o 1º remédio vai na 1ª linha, e o 2º na 2ª.
+- `contarPartes();`: atualiza o "4 de 10 partes".
+
+**3. Gerar a ficha** (`js/resumo.js`)
+```js
+function gerarFicha() {
+  var lido = lerTudo();
+  var dados = { data: lido.data, lugar: lido.lugar, itens: lido.itens, anamnese: lido.anamnese };
+  if (lido.fichaVazia) {
+    aberta = { id: null, dados: dados, respostas: null, antigo: false };
+  } else {
+    var nome = nomeDoPaciente();
+    var respostas = lerRespostas().map(function (r) {
+      return r[0] === "nome" ? ["nome", nome] : r;
+    });
+    var id = idAtendimento || novoIdAtendimento();
+    salvarNoHistorico(id, dados, respostas);
+    aberta = { id: id, dados: dados, respostas: respostas, antigo: false };
+  }
+  limparFicha();
+}
+```
+- `lerTudo()`: lê o formulário e escolhe o melhor lugar.
+- `dados`: o resumo **pronto** (o que vai para a tela e para o PDF). As chaves `{ }` criam uma caixa com etiquetas.
+- `aberta`: a ficha gerada que está **na tela**. É a pasta em cima da mesa.
+- Ficha vazia: mostra o resumo, mas não guarda no histórico (`null` quer dizer "nada").
+- `.map(...)`: passa pela lista e devolve outra, podendo trocar itens. Aqui só troca o nome, porque ele pode ter vindo da entrada do app.
+- `condição ? A : B`: um "se" curtinho. Se for verdade, A; se não, B.
+- `idAtendimento || novoIdAtendimento()`: **aqui está o "ou edito, ou faço nova"**. Se estou editando, já existe um número, e a mesma ficha é atualizada. Se não existe, cria um número novo.
+- `limparFicha();` no fim: o papel volta a ficar em branco. Tem que ser **por último**: se limpasse antes, a foto sairia vazia.
+
+**4. Editar** (`js/resumo.js`, as partes principais)
+```js
+function editarAberta() {
+  colocarRespostas(aberta.respostas);
+  idAtendimento = aberta.id;
+  if (!escrito("nome")) ficha.dataset.paraOutra = "1";
+  // ...aqui ela procura no mapa a mesma unidade de antes...
+  ficha.querySelector(".ficha__editando").hidden = false;
+}
+```
+- `colocarRespostas(aberta.respostas)`: põe a foto de volta no papel.
+- `idAtendimento = aberta.id`: anota **qual** ficha estou editando. Vem depois, porque `limparFicha()` (que roda dentro da linha de cima) apaga esse número.
+- `if (!escrito("nome"))`: o `!` quer dizer "não". Se a ficha não tinha nome, avisa para não entrar o nome de quem está usando o app agora.
+- A parte do meio mantém a **mesma unidade**. Sem ela, editar poderia sortear outra UBS.
+- `.hidden = false`: mostra o aviso que estava escondido.
+
+**5. A seta do mapa** (`js/ligacoes.js`)
+```js
+var origem = link.closest("#resumo, #emergencia");
+var voltar = document.querySelector("#mapa .voltar-redondo");
+voltar.href = "#" + (origem ? origem.id : "inicio");
+```
+- `link`: o link em que eu toquei para abrir o mapa.
+- `closest(...)`: sobe pelas "caixas" em volta do link até achar a tela do resumo ou a da emergência. É como perguntar "em que cômodo da casa este interruptor está?".
+- `document.querySelector(...)`: acha a seta de voltar do mapa.
+- A última linha troca o destino da seta: a tela de origem ou, se não veio de nenhuma das duas, o Início.
+
+**O caminho completo:** preencho → Salvar → `gerarFicha()` tira a foto, guarda e limpa → aparece a ficha gerada → **Editar** (a foto volta, com o mesmo número) **ou** **Fazer uma nova** (em branco, número novo).
+
+### Erros no caminho
+- Na edição do `app.html`, a etiqueta do **viewport** perdeu o começo (`<meta`). Sem ela, o celular mostra o site em tamanho de computador, e o resto da linha aparece como texto solto no topo. Foi consertada **antes** de ir para o ar.
+
+### Testes
+- 31 verificações no navegador, sem nenhuma falha: ficha e Annie, editar, fazer nova, mapa, emergência, histórico e recarregar a página.
+
+### Bom saber
+- Fichas do histórico geradas **antes de hoje** abrem normalmente, mas **sem** o botão "Editar": naquela época o app não guardava a foto das respostas.
+- Ao editar, a ficha passa a mostrar a **data da edição**.
+
+### O que aprendi
+- Dois lugares usando os mesmos campos se atrapalham. Guardar uma **cópia** separa as coisas.
+- A **ordem das linhas importa**: primeiro tirar a foto, depois limpar.
+- Depois de mexer no HTML, vale olhar se toda etiqueta começa com `<` e termina com `>`.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):

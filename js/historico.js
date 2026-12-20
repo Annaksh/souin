@@ -22,13 +22,15 @@ function gravarHistorico(lista) {
 }
 
 // Mesmo atendimento (mesmo id): atualiza. Atendimento novo: entra no começo.
-function salvarNoHistorico(id, dados) {
+// "dados" = o resumo pronto; "respostas" = o que foi marcado (para editar).
+function salvarNoHistorico(id, dados, respostas) {
   var lista = lerHistorico();
   var achado = lista.find(function (item) { return item.id === id; });
   if (achado) {
     achado.dados = dados;
+    achado.respostas = respostas;
   } else {
-    lista.unshift({ id: id, dados: dados });
+    lista.unshift({ id: id, dados: dados, respostas: respostas });
   }
   gravarHistorico(lista);
 }
@@ -85,7 +87,7 @@ function montarHistorico() {
     lugar.textContent = ondeFoi(item.dados.lugar); // textContent: seguro
     botao.append(data, lugar);
     botao.addEventListener("click", function () {
-      abrirDoHistorico(item.dados); // está no resumo.js
+      abrirDoHistorico(item); // está no resumo.js
     });
     var linha = document.createElement("li");
     linha.className = "historico__linha";
