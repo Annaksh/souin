@@ -5018,6 +5018,19 @@ balao.append(criar("p", "balao__nota", AVISO_SAUDE));
 ### O que aprendi
 - Um aviso importante tem que estar **onde a pessoa usa**, e não só na página de apresentação.
 
+## 20/12/2026 — README corrigido
+
+### Onde
+- `README.md` (a página que aparece quando alguém abre o projeto no GitHub)
+
+### O que mudou
+- Saíram coisas que **não existem mais** no app: o "exercício de respiração", o "o que levar" e o cuidado especial para gestantes.
+- Saiu o "sem bibliotecas": o app usa duas prontas, uma para o PDF e outra para o QR Code.
+- Entraram a Annie, o PDF com QR Code, a voz, o app instalável e o link do site.
+
+### O que aprendi
+- O README envelhece: quando o app muda, ele precisa mudar junto. Quem avalia lê o README primeiro.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
