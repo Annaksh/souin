@@ -5108,7 +5108,8 @@ window.addEventListener("hashchange", function () {
 - **`.vscode/settings.json`** (a porta do Live Server) saiu do GitHub, mas **continua no meu computador**.
 - **Novo `.gitignore`:** a lista do que o git **não** envia. Coloquei a pasta `.vscode/` nela, para a configuração do meu editor não voltar para o GitHub.
 - O `.gitignore` também entrou no `.vercelignore`, para não ir para o site.
-- **Decidido por mim:** o diário e a pasta `docs` continuam públicos no GitHub, porque mostram o meu processo.
+- **Decidido por mim:** o diário continua público no GitHub, porque mostra o meu processo.
+- **Decidido por mim:** os 8 textos da pasta `docs` (os planos e desenhos de cada parte) saíram do GitHub, porque estavam escritos como instruções e desatualizados. Eles continuam no meu computador, e os prints dos esboços continuam no GitHub. Entraram no `.gitignore` para não voltarem.
 
 ### O que aprendi
 - `.gitignore` = o que não vai para o **GitHub**. `.vercelignore` = o que não vai para o **site**. São listas diferentes.

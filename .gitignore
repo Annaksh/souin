@@ -1,2 +1,5 @@
 # Configuração do meu VS Code (Live Server): fica só no meu computador
 .vscode/
+
+# Planos e desenhos de cada parte: ficam só no meu computador
+docs/*.md
