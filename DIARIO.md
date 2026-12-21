@@ -5028,6 +5028,7 @@ balao.append(criar("p", "balao__nota", AVISO_SAUDE));
 - Saiu o "sem bibliotecas": o app usa duas prontas, uma para o PDF e outra para o QR Code.
 - Entraram a Annie, o PDF com QR Code, a voz, o app instalável e o link do site.
 - Ajustei a parte dos dados: as fichas geradas ficam no histórico, só no celular da pessoa.
+- 21/12: README igual à descrição da entrega: o histórico fica no aparelho (celular ou computador), e por voz a Annie entende só "sim" e "não".
 
 ### O que aprendi
 - O README envelhece: quando o app muda, ele precisa mudar junto. Quem avalia lê o README primeiro.

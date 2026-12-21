@@ -19,13 +19,13 @@ A Annie segue um **roteiro de perguntas com regras fixas**, escrito em JavaScrip
 - **Nada fica guardado em servidor.** O app não tem servidor nem banco de dados.
 - A **ficha** começa em branco e volta a ficar em branco depois de gerada.
 - O **QR Code** leva os dados só **dentro do próprio link**, e o **PDF é montado no celular de quem lê** o código.
-- As fichas geradas ficam no **histórico de atendimentos**, guardado **só no celular da pessoa** (`localStorage`). Dá para apagar tudo no botão "Apagar histórico".
+- As fichas geradas ficam no **histórico de atendimentos**, guardado **só no aparelho da pessoa**, seja celular ou computador, dentro do próprio navegador (`localStorage`). Dá para apagar tudo no botão "Apagar histórico".
 
 ## Tecnologias
 HTML, CSS e JavaScript puros, sem framework e sem servidor próprio. O site está publicado na Vercel.
 
 - **Instalável (PWA):** dá para colocar na tela inicial do celular, e o app abre até sem internet.
-- **Voz:** a Annie lê em voz alta e entende a resposta falada, com os recursos do próprio navegador.
+- **Voz:** a Annie lê em voz alta e, por voz, entende "sim" e "não"; nas outras perguntas, a pessoa toca na resposta. Usa os recursos do próprio navegador.
 - **Bibliotecas prontas** (na pasta `js/vendor`): [jsPDF](https://github.com/parallax/jsPDF), para montar o PDF, e QR Code Generator, de Kazuhiko Arase, para desenhar o QR Code.
 - **Fonte:** DM Sans, do Google Fonts.
 
