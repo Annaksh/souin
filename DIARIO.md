@@ -5122,7 +5122,7 @@ window.addEventListener("hashchange", function () {
 
 ### O que foi concluído
 - No dia 21/12/2026, o app foi **concluído**: o design, as telas, a conversa com a Annie, a ficha, o resumo em PDF com QR Code, o mapa, o histórico e o app instalável.
-- O site está no ar em **https://souin.vercel.app**, e o código é público em **https://github.com/Annaksh/souin**.
+- O site está publicado e funcionando em **https://souin.vercel.app**, e o código é público em **https://github.com/Annaksh/souin**.
 
 ### A paleta de cores mudou ao longo do caminho
 - **No começo**, as cores eram **mais fortes e vibrantes**. Passei pelo pastel, pelo verde-petróleo, pelo azul com lilás e pelo fundo quase preto com lilás e rosa, igual ao meu portfólio.
