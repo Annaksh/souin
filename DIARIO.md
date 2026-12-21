@@ -314,11 +314,6 @@ else mostrarInicio();
 4. `"quem"` é uma pergunta, então aparece a próxima tela.
 5. ...e assim por diante, até que `vai:` aponte para um nome que **não** é pergunta. Então `seguir` chama `mostrarResultado`.
 
-### O que aprendi (e os erros no caminho)
-- **Print cortado não era erro do site.** As primeiras fotos de teste saíram com o texto cortado na direita. O culpado era o Chrome "sem janela" (*headless*), que não aceita janela menor que ~500px. Tirando a foto com 500px de largura, ficou tudo certo. Lição: antes de "consertar", confira se o problema é do código ou da ferramenta.
-- O botão "Começar de novo" estava com o texto à esquerda, diferente do "Começar". Criei a classe `.centro` para centralizar.
-- Separar **roteiro** (`perguntas.js`) de **motor** (`app.js`) deixa fácil mudar um texto sem mexer no código que funciona.
-
 ---
 
 ## 16/12/2026 — Visual mais adulto
@@ -355,10 +350,6 @@ Olhando o app pronto, **eu achei as cores muito infantis** (decisão minha). Fiz
 - `.resultado.ubs { --cor: ... }`: quando o cartão é de UBS, ele guarda azul dentro de `--cor`.
 - É como uma camiseta de uniforme: o modelo é o mesmo para todos, só muda a cor do time. Escrevo a regra da faixa **uma vez só**, e cada resultado escolhe a sua cor.
 
-### O que aprendi
-- Para um app de saúde parecer "adulto", quem mais pesa é a **fonte** e os **botões**, mais até do que as cores.
-- Dar às variáveis um nome pela função (`--primaria`) em vez da cor (`--lavanda`) facilita trocar o visual depois.
-
 ---
 
 ## 16/12/2026 — Referências de design (achadas por mim)
@@ -393,9 +384,6 @@ Escolhi **misturar** Voa e Ada, mas **sem branco**, porque fundo branco não me 
 - **js/desenhos.js**: desenhos recoloridos em lilás e azul.
 - **index.html**: entrou a fonte Instrument Serif, e a cor da barra do celular agora é lilás.
 - **img/icone.svg**: fundo do ícone agora quase preto.
-
-### O que aprendi
-- O link que eu copiei do Google vinha cheio de coisa depois do `?` (`utm_source`, `gclid`...). Isso é **rastreamento de anúncio**, não faz parte do endereço do site. Dá para apagar tudo do `?` em diante e o link continua funcionando.
 
 ---
 
@@ -471,11 +459,6 @@ const selo = criar("p", "selo", "Orientação gratuita e anônima");
 - `criar("p", "selo", "...")`: usa a nossa receita `criar` para fabricar um parágrafo (`p`), com a classe `selo` e esse texto.
 - Depois, `selo` entra na lista de peças da tela inicial, entre o desenho e o título.
 - A bolinha verde **não** está no texto. Ela é desenhada pelo CSS (`.selo::before`), então o leitor de tela não lê "bolinha".
-
-### O que aprendi
-- Ter um estilo **meu** (o do portfólio) funcionou melhor do que copiar sites de outras empresas.
-- No fundo escuro, os desenhos precisaram trocar de cor: o contorno preto sumia, então virou **lilás**.
-- Animação boa é **rápida** (menos de 1 segundo) e entra em **fila**. Tudo aparecendo junto parece um "pulo".
 
 ---
 
@@ -575,10 +558,6 @@ secaoLugares()
 
 **O caminho:** o app abre → `mostrarInicio()` → ela chama `secaoComoFunciona()` e `secaoLugares()` → cada uma chama `secao(...)` para fazer a caixa → enche com as fichas do `perguntas.js` → devolve a seção pronta → `trocarTela` coloca tudo na página, em fila.
 
-### O que aprendi (e os erros no caminho)
-- **Hover que não funcionava:** eu queria que o cartão do lugar subisse ao passar o mouse (`transform`). Mas o cartão já tinha uma animação de entrada que também mexe no `transform`, e a **animação manda mais** que o hover. Resultado: o cartão não subia. Troquei por acender a borda com a cor do lugar, que não briga com a animação.
-- Antes de escrever "nada fica salvo", conferi no código que o app não guarda nada no aparelho (não usa `localStorage`). **Só escrevo o que é verdade.**
-
 ---
 
 ## 16/12/2026 — Mapa animado (pedido meu)
@@ -603,11 +582,6 @@ Quem desligou as animações no aparelho continua vendo o mapa parado, porque o 
 - `nth-of-type(2)`, `(3)` e `(4)` com `animation-delay`: cada alfinete começa 0,4 segundo depois do anterior. É isso que faz a "ola".
 - O caminho é uma linha com `stroke-dasharray: 0.1 10`: um tracinho quase sem tamanho e depois um espaço de 10. Com a ponta redonda (`stroke-linecap: round`), o tracinho vira **bolinha**.
 - `@keyframes andar` muda o `stroke-dashoffset`, que é "de onde o pontilhado começa". Mudando isso sem parar, as bolinhas parecem andar. O valor `-10.1` é o tamanho exato de um "tracinho + espaço", então a volta emenda sem dar pulo.
-
-### O que aprendi (e os erros no caminho)
-- Primeiro usei para os alfinetes a animação `pulo`, que já existia, esticada para 3,2 segundos. Ficou um **sobe-desce lento**, e não um pulo. Então criei uma animação só para eles, com o pulo rápido no começo e um descanso depois.
-- O caminho foi desenhado **antes** do círculo do "Você está aqui" no HTML. No SVG, o que vem depois fica **por cima**. Assim, o círculo esconde o começo da trilha.
-- Tirei uma foto do mapa num navegador escondido para conferir. O caminho saiu no lugar certo, pela rua, até a UBS.
 
 ---
 
@@ -694,12 +668,6 @@ vigia.observe(document.querySelector(".destaque"));
 
 **O caminho:** a página abre → o vigia é contratado → recebe as 5 seções e o destaque para olhar → a pessoa rola → uma seção passa pela fresta do meio da tela → o vigia chama a função → a função descobre o nome da seção → passa pelos 5 links, acende o certo e apaga os outros → o CSS desenha a linha verde.
 
-### O que aprendi (e os erros no caminho)
-- Primeiro deixei o link ativo em **negrito**. Mas negrito deixa a palavra mais larga, e os outros links "pulavam" para o lado a cada troca. Tirei o negrito e deixei só a cor e a linha.
-- Esqueci no começo que, voltando ao topo, o último link ficava aceso. Resolvi mandando o vigia olhar o destaque também.
-- Para testar, tirei fotos da página "pulando" direto para uma seção (`index.html#mapa`), e elas saíram **em branco**. Não era defeito do site, era da ferramenta de foto. Testei de novo com uma ferramenta que **clica** nos links como uma pessoa. O topo encolheu de 81 para 65px, cada clique acendeu o link certo, e voltando ao começo todos apagaram.
-- Nesse teste, "passar o mouse" pela ferramenta **rolava a página** sozinho e acendia o link errado. Também era coisa do teste, não do site. **Antes de dizer que quebrou, confiro se o erro é meu ou da ferramenta.**
-
 ---
 
 ## 16/12/2026 — Botão "Emergência 192" no topo (pedido meu)
@@ -719,10 +687,6 @@ Escolhemos o contorno, e não o botão cheio de vermelho, para ele não "gritar"
 - `@keyframes tremer`: o telefone gira para um lado (`-14deg`) e para o outro (`14deg`), duas vezes, e volta.
 - `.topo__acoes` com `display: flex` e `gap: 10px`: deixa os dois botões lado a lado, bem pertinho. Antes, cada botão ficaria a 32px do outro, a distância usada entre os pedaços do topo.
 - Na tela média (até 1000px), quem é empurrado para a direita (`margin-left: auto`) agora é a caixinha com os dois botões. Antes era o botão sozinho. Se eu deixasse o jeito antigo, os **dois** botões seriam empurrados e ficariam separados.
-
-### O que aprendi (e os erros no caminho)
-- O espaço entre "Emergência" e "192" saiu **largo demais**. É que o botão (`.botao`) separa cada pedaço de dentro dele com 8px (`gap`), e o "192" estava num pedaço separado (`<b>`). Somou o espaço normal das palavras com os 8px. Juntei tudo num `<span>` só, e o espaço ficou normal.
-- Conferi em foto com a tela grande, com o mouse em cima e com a tela média (900px).
 
 ---
 
@@ -750,13 +714,6 @@ Escolhemos o contorno, e não o botão cheio de vermelho, para ele não "gritar"
 - **Pílula do 192:** a logo e a pílula ficam numa linha nova, `.inicio__linha`, com `justify-content: space-between`: uma vai para cada ponta.
 - **Celular bem estreito (até 340px):** as peças do topo da conversa encolhem um pouco para caber numa linha só.
 
-### O que aprendi (e os erros no caminho)
-- **O balão de digitando encolhia desde o começo.** Na animação `digitar`, eu tinha escrito a altura zero só no último quadro (100%). Quando um quadro não diz o valor de uma coisa, o navegador vai mudando essa coisa **aos poucos desde o primeiro quadro**. Então o balão ia murchando o tempo todo, e os pontinhos apareciam achatados. A solução foi escrever a altura normal (`max-height: 46px`) também nos quadros do meio. **Lição: numa animação, o que precisa ficar parado tem que estar escrito em todos os quadros.**
-- Para achar esse erro, eu "congelei" as animações em momentos exatos (0,9s, 1,6s, 2,25s e 3,5s) e tirei foto de cada um. Com uma foto tirada na hora errada, eu achava que estava tudo bem.
-- **Quem desliga as animações no aparelho:** o `base.css` desliga todas as animações. Mas aí o balão de digitando **nunca fecharia** e ficaria para sempre na tela! Por isso coloquei uma regra que o esconde (`display: none`) para essas pessoas. Conferi no teste que ele some mesmo.
-- O `app.js` antigo não é carregado pelo `app.html` novo. As telas trocam só com CSS (`:target`). Então essas mudanças são só de HTML e CSS.
-- No celular de vitrine do site (278px de largura), o "Ler tudo" ainda desce para uma segunda linha. Num celular de verdade (a partir de 320px), cabe numa linha só.
-
 ---
 
 ## 16/12/2026 — O cartão "Emergência" agora liga para o 192 (percebido por mim)
@@ -777,10 +734,6 @@ Eu tinha colocado os quatro cartões de "Onde ser atendido" só como informaçã
 - Usei esse truque, e não um link em volta do cartão todo, para não mudar o HTML dos outros cartões nem o desenho deles.
 - `:active` com `scale(0.97)`: o cartão "afunda" um pouquinho quando é tocado, para a pessoa sentir que funcionou.
 - `:has(.lugar__link:focus-visible)`: quem navega pelo teclado vê uma borda vermelha em volta do cartão inteiro quando chega nele.
-
-### O que aprendi
-- **Texto que promete uma ação tem que fazer a ação.** "Ligue 192" num cartão parece um botão.
-- Testei tocando em quatro pontos do cartão (os dois cantos, o ícone e o texto de baixo), e todos levam ao `tel:192`. Os outros três cartões continuam sem link.
 
 ---
 
@@ -910,18 +863,6 @@ ficha.addEventListener("input", aoMudar);
 
 **O caminho:** a pessoa toca em "Não tenho" → o navegador avisa a ficha (`change`) → a ficha chama a `aoMudar` → ela descobre quem foi mexido e em que parte → vê que foi o "nada" → desmarca as outras e limpa o texto → chama a `contarPartes` → o placar conta as partes preenchidas → troca o texto e a largura da barra → o CSS desenha a barra e pinta o ícone de verde.
 
-### O que aprendi (e os erros no caminho)
-- **A tela do mapa escorregava para o lado.** Os filtros estão num `fieldset`, a caixa que agrupa opções de formulário. O navegador **não deixa um `fieldset` ficar mais estreito que o que tem dentro**. Então a linha das 4 pílulas esticou a página inteira. Resolvi com `min-width: 0`. Conferi depois: a página fica com a largura exata da tela (390px e 320px).
-- A barra grudada da ficha estava meio transparente, e o cartão que passava por baixo aparecia através dela. Deixei o fundo sólido, com uma linha fininha embaixo.
-- Em vez de copiar as animações do mapa para o app, **mudei de lugar** para o `base.css`, que o site e o app usam. Se um dia eu mudar o radar, muda nos dois.
-- Testei tudo com uma ferramenta que clica como uma pessoa:
-  - Os 4 filtros mostram só as unidades certas.
-  - Marcar Dipirona e Penicilina e depois "Não tenho" desmarca as duas.
-  - Escrever "Látex" desmarca o "Não tenho".
-  - Marcar "Não tenho" de novo apaga o "Látex".
-  - A contagem chegou a "4 de 6" depois de preencher Idade, Sangue, Alergias e Contato.
-  - Nenhum erro de JavaScript.
-
 ### ⚠️ Atenção
 - A ficha diz **"Fica salva só no seu celular"**, mas ainda **não salva nada**: o "Salvar ficha" só volta para o início, e o "Apagar ficha" não faz nada. Preciso fazer o salvamento (com `localStorage`) ou mudar esse texto antes da entrega.
 
@@ -988,18 +929,6 @@ botaoMais.addEventListener("click", function () {
 
 **O caminho:** a pessoa toca em "+ Adicionar outro remédio" → o navegador avisa o botão (`click`) → ele tira uma "xerox" da primeira linha → apaga o que veio escrito → cola no fim da lista → põe o cursor no nome → o CSS faz a linha nova entrar com animação e com uma linha tracejada separando.
 
-### O que aprendi (e os erros no caminho)
-- **Rótulo em volta do campo, em vez de `for` e `id`:** antes, cada campo tinha um `id` (por exemplo, `id="remedio-nome"`) e o rótulo apontava para ele. Mas, na hora de copiar a linha do remédio, ficariam **dois campos com o mesmo `id`**, e o `id` tem que ser único, como um CPF. Então o `<label>` passou a **abraçar** o campo. Assim ele não precisa de `id`, e a cópia funciona.
-- **O telefone saiu cortado:** com Parentesco e Telefone lado a lado, o exemplo "(00) 00000-0000" não cabia e aparecia "(00) 00000-00". Troquei: Nome e Parentesco lado a lado, Telefone na linha inteira.
-- **Achei que os ícones não ficavam verdes**, mas era a foto tirada no meio da troca de cor (que leva 0,25s). Medi a cor de verdade: o ícone começa bege e, assim que a idade é escrita, fica verde. **Antes de mexer, confiro.**
-- **Testes:**
-  - Idade 68 conta 1 parte.
-  - Escrever um remédio desmarca o "Não tomo remédio", e marcar "Não tomo" de novo apaga os remédios das duas linhas.
-  - O botão cria uma linha nova vazia, com o cursor nela.
-  - A contagem ficou certa (6 de 8 antes das vacinas; com as vacinas, são 9 partes).
-  - A página não escorrega para o lado, nem com 320px.
-  - Nenhum erro de JavaScript.
-
 ---
 
 ## 16/12/2026 — Vacinas: campo para "outra" (pedido meu)
@@ -1013,9 +942,6 @@ Entrou a pergunta **"Tomou outra que não está aqui? Qual?"**, com um campo de 
 ### Como funciona
 - É um `<label class="ficha__campo">` com um `<input type="text">` dentro, igual ao "Outra" das alergias e das doenças. Usei o mesmo estilo, então não precisou de CSS novo.
 - **Também não precisei mexer no JavaScript.** A contagem já olha todos os campos de texto da parte (por causa da lista `CAMPOS`). Escrever ali conta a parte Vacinas como preenchida e deixa o ícone verde. É a vantagem de ter feito o código **geral**, e não um para cada campo.
-
-### O que aprendi
-- Testei escrevendo "pneumonia, 2023": a barra foi para "1 de 9 partes".
 
 ---
 
@@ -1034,31 +960,6 @@ Entrou a pergunta **"Tomou outra que não está aqui? Qual?"**, com um campo de 
 - `<textarea>` é um campo de escrever **com várias linhas**. O `<input>` só tem uma. O `rows="3"` faz ele começar com a altura de 3 linhas.
 - `resize: vertical` deixa a pessoa **puxar o cantinho** para deixar o campo mais alto, mas não mais largo (senão ele sairia da tela).
 - **No JavaScript, mudou uma palavra só:** coloquei `textarea` na lista `CAMPOS`. Como a contagem olha todos os campos dessa lista, o motivo passou a contar sozinho. A vantagem do código geral apareceu de novo.
-
-### Minha ideia do caminho completo (e um cuidado que aprendi)
-Eu pensei assim: com o motivo, o app saberia se é melhor ser atendido em casa ou na UBS, e no fim geraria um PDF com o lugar certo.
-
-**Cuidado:** quem **decide o lugar** deve ser a **conversa com a Annie**, e **não o texto livre do motivo**.
-- A Annie faz perguntas **fechadas** ("tem dor forte no peito?"), e cada resposta tem uma regra clara. Isso é seguro.
-- Um texto livre, como "dor de cabeça há 3 dias", o app **não consegue entender com segurança**. Ler errado numa emergência é perigoso.
-- Então: o **motivo vai para o profissional ler**, no resumo. O **lugar vem das respostas da Annie**.
-- **Meio-termo para depois:** o motivo pode **começar a conversa**. A pessoa escolhe "dor de cabeça" num botão, e a Annie já faz as perguntas certas sobre isso.
-
-O caminho:
-```
-Ficha (uma vez) + Motivo (opcional)
-        ↓
-Conversa com a Annie (perguntas com regras)
-        ↓
-Resultado: "Vá à UBS Jardim das Flores"
-        ↓
-PDF com QR Code na tela → imprimir ou mandar no WhatsApp
-(só o lugar indicado + o motivo + a ficha)
-```
-
-### O que aprendi (e os erros no caminho)
-- **Meu script não achou o trecho do HTML.** O `app.html` tinha sido **reformatado**: as linhas foram quebradas em várias, provavelmente pelo formatador do VS Code ao salvar. O texto que eu procurava estava igual, mas com outras quebras de linha. Olhei o arquivo de novo e fiz a mudança no formato novo. **O script parou antes de gravar qualquer coisa**, então nada quebrou.
-- Testei: a ficha mostra "0 de 10 partes", e escrever o motivo vira "1 de 10" e deixa o ícone verde. Nenhum erro.
 
 ---
 
@@ -1250,13 +1151,6 @@ if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
 
 **O caminho completo:** a pessoa preenche a ficha → toca em "Salvar ficha" (a página **não** recarrega e a ficha continua lá) → conversa com a Annie → no resultado, toca em "Gerar resumo" → a tela troca para `#resumo` → o `aoTrocarTela` chama o `montarResumo` → ele lê tudo, monta o QR e mostra na tela → a pessoa toca em "Compartilhar PDF" → o `criarPDF` monta a folha → o celular abre o menu → ela escolhe o WhatsApp.
 
-### O que aprendi (e os erros no caminho)
-- **"Salvar ficha" apagava a ficha!** Enviar o formulário recarregava a página. Eu só descobri porque fui usar os dados no resumo. Corrigi na Parte 0 com `preventDefault`. Testei: depois de salvar, a idade "68" continuou no campo.
-- **O "Compartilhar" no computador não baixou o PDF no teste.** Achei que fosse erro, mas o **Edge no Windows tem menu de compartilhar de verdade**, então ele abriu esse menu, como deveria. Conferi perguntando ao navegador (`canShare` respondeu "sim").
-- **O QR Code foi testado de verdade:** instalei um leitor de QR só para o teste (fora do projeto) e li o QR da tela com a ficha toda preenchida (632 letras, com acentos). O texto lido foi **igualzinho** ao esperado, com todos os acentos. Ele continua legível reduzido até 150 pixels, mas não com 120 (pequeno demais). Por isso deixei o QR do PDF **maior, com 6 cm**: no papel impresso, ler é mais difícil.
-- **O "−" do tipo de sangue** (A−, B−) não existe na fonte do PDF e sairia como um símbolo estranho. O `paraPDF` troca por "-".
-- **Por que o limite de 300 letras no motivo:** quanto mais texto, mais quadradinhos o QR tem e mais difícil fica de ler.
-
 ### ⚠️ Atenção (coisas que ainda faltam)
 - **A conversa ainda é de mentirinha:** os dois botões de resposta ("Sim, tem alguma dessas" e "Não, nenhuma dessas") levam para o **mesmo** resultado, "Procure a UBS". Mas **"Sim" deveria levar para a EMERGÊNCIA (192)**. Isso precisa ser arrumado antes da entrega, porque é a parte mais importante do app.
 - **A ficha some se o app for fechado**, porque ainda não salva no celular (`localStorage`). Então o resumo só tem a ficha se a pessoa preencheu **nesta mesma vez** que abriu o app. E o texto "Fica salva só no seu celular" continua não sendo verdade.
@@ -1375,23 +1269,6 @@ function escreverAnamnese() {
 
 **O caminho:** a pessoa marca as opções na ficha → toca em "Gerar resumo" → o `montarResumo` chama o `escreverAnamnese` → cada receita lê suas opções marcadas e os bilhetes `data-frase` → monta a sua frase → as frases são juntadas num parágrafo → o parágrafo vai para a tela, para o QR Code e para o PDF.
 
-### O que aprendi (e os erros no caminho)
-Li a anamnese de teste **como um profissional leria** e achei 3 frases estranhas:
-- "tipo sanguíneo **o+**": como o app deixa as frases em minúsculas, o O+ ficou "o+". Para o sangue, agora uso o **texto exato** da opção.
-- "**Paciente 1 ano.**" (quando não tem nome) virou "**Paciente de 1 ano.**".
-- "Histórico: cirurgia prévia: vesícula", com dois-pontos duplicado, virou "cirurgia prévia (vesícula, 2019)".
-
-E mais dois erros:
-- **O texto do PDF passava da margem** e ficava cortado ("cefaleia (do", "Alergi"). O programa media onde quebrar as linhas **com a letra pequena do título** e depois escrevia com a **letra maior** do texto. Agora ele mede **já com a letra certa**. Lição: **medir com a mesma régua que vai usar**.
-- **Com a ficha vazia, o cartão da anamnese aparecia vazio**, mesmo com `hidden`. O CSS `display: grid` "ganhava" do `hidden`. Coloquei uma regra dizendo que, na tela do resumo, `[hidden]` **sempre** esconde.
-
-**Testes:**
-- O aviso do 192 aparece ao marcar "Dor no peito" e some ao desmarcar.
-- A ficha completa conta "10 de 10 partes".
-- O QR Code com a anamnese (739 letras) foi lido **igualzinho**, com acentos.
-- O PDF ficou numa página, dentro das margens.
-- Nenhum erro de JavaScript.
-
 ---
 
 ## 16/12/2026 — A ficha agora fica salva no celular (pedido meu)
@@ -1501,17 +1378,6 @@ while (listaRemedios.children.length > 1) {
 
 **O caminho:** a pessoa marca "Febre" → o `aoMudar` roda → conta as partes → `salvar()` → o `FormData` lê a ficha → o `JSON.stringify` empacota → o `localStorage` guarda. **No outro dia**, ela abre o app → o `carregar()` pega a gaveta → desempacota → cria as linhas de remédio → coloca cada resposta no lugar → a barra mostra quanto já está preenchido.
 
-### O que aprendi (e os erros no caminho)
-- **Testei como uma pessoa usaria:**
-  - Preenchi nome, idade, sangue, queixa, 2 remédios, "Não tenho" (alergia) e o telefone, toquei em "Salvar ficha" e vi o recadinho.
-  - **Fechei e abri o app de novo**: tudo voltou, inclusive as **2 linhas de remédio** com "1x ao dia" e "2x ao dia". A barra mostrou "6 de 10" antes e "6 de 10" depois.
-  - O resumo usou a ficha guardada para escrever a anamnese.
-  - **Salva sozinha:** marquei "Tosse" sem tocar em salvar, recarreguei, e ela continuava marcada.
-  - **Apagar:** cancelando, nada mudou. Confirmando, tudo foi limpo e a gaveta ficou vazia (mesmo depois de abrir de novo).
-  - Nenhum erro de JavaScript.
-- **Um "erro" que era do meu teste:** a contagem apareceu como "Pergunta 3 de 5", porque o teste leu a barra **da conversa**, que tem o mesmo nome de classe (`progresso__texto`). Quando apontei para a barra **da ficha**, o número estava certo. **Nomes iguais em lugares diferentes confundem: na hora de procurar, digo de onde.**
-- **Limite que vale saber:** se a pessoa **limpar os dados do navegador** ou trocar de celular, a ficha some, porque ela só existe naquele aparelho. É o preço de não ter login, e foi uma escolha minha.
-
 ---
 
 ## 16/12/2026 — Ficha salva também no computador (Live Server) (pedido meu)
@@ -1536,11 +1402,6 @@ O PC também vai ser usado de exemplo na apresentação, mas pelo **Live Server*
 ```
 - `port: 5500`: o Live Server **sempre** usa a porta 5500, então o endereço não muda.
 - `host: "127.0.0.1"`: sempre o mesmo "nome" de endereço. Cuidado: `localhost:5500` e `127.0.0.1:5500` levam para o mesmo lugar, mas **para o navegador são endereços diferentes**, com gavetas diferentes.
-
-### O que aprendi
-- **Antes de mudar o código, testar para achar a causa de verdade.** O código estava certo, e o problema estava no endereço.
-- Se o Live Server disser que a **porta 5500 está ocupada**, é porque outro Live Server está ligado. Para desligar, clique em **"Port: 5500"** na barra azul de baixo do VS Code, na janela onde ele estiver ligado.
-- Na apresentação, abrir sempre **pelo mesmo endereço**: `http://127.0.0.1:5500/app.html`. Depois de publicado na HostGator, o endereço vai ser sempre o mesmo, então esse problema some.
 
 ---
 
@@ -1743,16 +1604,6 @@ O caminho:
 - Link estragado (`pdf.html#zQUEBRADO`) e página sem dados: as duas mostram a **mensagem de erro**, sem travar.
 - Testei abrindo direto pelo arquivo e por um servidor local: **funcionou nos dois**, sem nenhum erro de JavaScript.
 
-### O que aprendi (e os erros no caminho)
-- **A parte do link depois do `#` não vai para o servidor.** Foi o que permitiu levar os dados sem guardar nada.
-- **Comprimir** deixa o link bem menor, e link menor = QR com menos quadradinhos = mais fácil de ler com a câmera.
-- **`async` e `await`**: servem para "esperar" uma tarefa que demora, sem travar a página.
-- **Separar o que é usado em dois lugares num arquivo só** (`pdf-resumo.js`): se eu mudar o desenho do PDF, muda no app **e** na página do QR ao mesmo tempo.
-- **A ordem dos `<script>` importa:** o `pdf-resumo.js` tem que vir antes do `resumo.js` e do `pdf-pagina.js`, que usam as peças dele.
-- Erro que conferi: o arquivo foi escrito por um programa, e eu tive medo de as barras das buscas (`/\+/g`) terem saído dobradas. Conferi, e estavam certas.
-- ⚠️ **Limite importante:** o QR só abre o PDF **em outro celular** depois que o site estiver **publicado na HostGator**. Hoje o link aponta para o meu computador (`127.0.0.1` ou `file:///`), e outro celular não enxerga o meu PC. No PC, dá para testar copiando o link.
-- ⚠️ **Cuidado de privacidade:** agora **quem tiver o link** vê os dados. Por isso a página não aparece no Google (`noindex`), e a nota do app avisa que os dados vão dentro do link. A pessoa só deve mostrar o QR na unidade de saúde.
-
 ---
 
 ## 16/12/2026 — Primeiro commit do app novo (pedido meu)
@@ -1761,10 +1612,6 @@ O caminho:
 - Juntei num commit tudo o que foi feito desde a primeira versão: o app novo (`app.html`), a ficha, as queixas com a anamnese, o mapa, o resumo em PDF com QR Code, a página `pdf.html` e o topo novo do site.
 - Antes do commit, conferi se algum arquivo do projeto falava de assistente ou de ferramenta de programação. Tirei essas frases dos planos em `docs/`.
 - Uma pasta de ferramenta que fica no meu computador agora é ignorada pelo git **só aqui**, no arquivo `.git/info/exclude`, que não vai para o repositório. Por isso apaguei o `.gitignore`.
-
-### O que aprendi
-- O `.gitignore` vai **junto** com o projeto para o GitHub, e qualquer pessoa pode ler. Já o `.git/info/exclude` faz a mesma coisa (manda o git ignorar arquivos), mas fica **só no meu computador**.
-- **Commit** é como tirar uma **foto** do projeto naquele momento: se algo quebrar depois, dá para voltar para a foto.
 
 ---
 
@@ -1783,10 +1630,6 @@ O caminho:
 - Cuidado: se eu publicar de novo como **produção**, a Vercel pode criar o endereço curto outra vez. Enquanto for privado, publicar só como **prévia**.
 - **Depois (16/12):** o painel da Vercel ainda mostrava `souin.vercel.app`, porque o endereço continuava **registrado no projeto**, mesmo sem abrir nada. Aprovei, e ele foi **removido do projeto** também. Agora o projeto não tem nenhum domínio público. (No painel, os domínios ficam em **Environments → Production**, e não em Settings → General, onde fica o perigoso "Excluir Projeto".)
 - No site só tem dados **fictícios**, e a ficha de cada pessoa fica no celular dela, então nada pessoal ficou exposto.
-
-### O que aprendi
-- Na Vercel, **prévia** = protegida e **produção** = endereço principal, aberto. Antes de publicar, conferir para qual dos dois vai.
-- Arquivo `.env` guarda **chaves secretas**: nunca vai para o git nem para a internet.
 
 ---
 
@@ -1814,9 +1657,6 @@ Abrindo o app no celular, a tela **"Oi! Eu sou a Annie"** não aparecia: depois 
 - Abrindo `app.html` como celular: aparece a Annie, sem o menu. O **→** e o **Pular** levam para o Início.
 - O site no celular manda para o app, e a Annie aparece.
 - No computador, os celulares de exemplo continuam mostrando a tela certa.
-
-### O que aprendi
-- No CSS, a **tela padrão** é a que aparece quando o endereço não tem `#`. Ela tem que ser a **primeira** do caminho da pessoa.
 
 ---
 
@@ -1970,11 +1810,6 @@ function mostrarItens(lista, itens) {
 - Ficha vazia: a lista fica escondida e aparece o aviso "Sua ficha está vazia".
 - Nenhum erro de JavaScript.
 
-### O que aprendi
-- `value` é o texto "de gente"; `data-frase` é o texto "de médico". Cada um serve para uma parte do resumo.
-- `filter` = **peneira**; `map` = **copiar transformando**; `forEach` = **fazer algo com cada um**.
-- Quanto mais coisas vão dentro do link, **maior o QR**. Por enquanto ainda lê bem, mas é bom não colocar muito mais coisa.
-
 ---
 
 ## 16/12/2026 — Repositório no GitHub e Vercel configurada (pedido meu)
@@ -1989,12 +1824,6 @@ function mostrarItens(lista, itens) {
 
 ### O que **não** fiz (de propósito)
 - **Não liguei a Vercel ao GitHub.** Se ligar, cada `git push` na `main` publica sozinho como **produção**, e o endereço público `souin.vercel.app` pode voltar. Deixo para quando eu quiser abrir o site para todos.
-
-### O que aprendi
-- `git push` = **mandar** os commits do meu computador para o GitHub. O `origin` é o "apelido" do endereço do repositório.
-- Repositório **privado** = só eu vejo. Dá para trocar para **público** depois, nas configurações do GitHub (para a entrega, ele precisa ser público).
-- Cada publicação de **prévia** na Vercel ganha um **endereço novo**.
-- Prévia com o "Resumo da Annie" (16/12): https://souin-3vxx69pdu-ak-c9a8.vercel.app/app.html (pede login da Vercel).
 
 ---
 
@@ -2013,11 +1842,6 @@ function mostrarItens(lista, itens) {
 - Preenchi uma ficha fictícia (Rosa Teste, 72 anos, dor no peito), gerei o resumo e li o QR: ele leva para `https://souin.vercel.app/pdf.html#...`.
 - Abri esse link num navegador "limpo" (como o celular da recepção): apareceu o Resumo da Annie, com "Dor no peito" nos sinais de alerta, e o PDF ficou pronto.
 - **Agora o QR funciona de verdade em outro celular**, porque o site está na internet.
-
-### O que aprendi
-- **Código privado e site público são coisas diferentes.** O GitHub guarda o código (privado). A Vercel mostra o site (público). Mas atenção: o HTML, o CSS e o JavaScript do site **qualquer pessoa consegue ver** pelo navegador (no "Exibir código-fonte"), porque o navegador precisa baixar esses arquivos para mostrar o site. O que fica protegido de verdade é o **resto**: o diário, os planos e o histórico dos commits.
-- Na Vercel, os endereços de cada versão (`souin-xxxx-ak-c9a8.vercel.app`) continuam pedindo login. Só o endereço principal, `souin.vercel.app`, é aberto.
-- Para atualizar o site público depois: `vercel deploy --prod`.
 
 ---
 
@@ -2123,11 +1947,6 @@ mostrarNome();
 - O resumo usou "Joana da Silva" no "Para quem".
 - Nenhum erro de JavaScript.
 
-### O que aprendi
-- Texto escrito **direto no HTML** nunca muda. Para mudar com a pessoa, quem escreve tem que ser o **JavaScript**.
-- `split` corta um texto em pedaços; `[0]` pega o primeiro.
-- `new Date().getHours()` dá a hora do aparelho.
-
 ---
 
 ## 16/12/2026 — "Salvar ficha" já abre o resumo, e o melhor lugar vem da ficha (decidido por mim)
@@ -2228,23 +2047,12 @@ function lugarPelaFicha() {
 - O resultado da conversa não tem mais o botão do resumo.
 - Nenhum erro de JavaScript.
 
-### O que aprendi
-- A **ordem dos `if`** importa: com `return`, a primeira regra que serve é a que vale. Por isso o mais grave vem primeiro.
-- `parseInt` transforma texto em número; `isNaN` pergunta se **não** é número.
-- Separar as partes do app (ficha × conversa) deixa cada uma mais simples.
-
 ---
 
 ## 16/12/2026 — README mudado pelo site do GitHub (**feito por mim, sozinho(a)**)
 
 ### O que mudei
 - No site do GitHub, mudei o título do `README.md` e melhorei a formatação (2 commits: "Change project title to 'SOUIN?'" e "Fix README header and improve formatting").
-
-### O que aconteceu depois (e o que aprendi)
-- Quando o computador tentou enviar o commit seguinte, o GitHub **recusou** ("git pull before pushing again"). Motivo: o GitHub tinha os meus 2 commits novos, que o computador ainda não tinha.
-- A solução foi `git pull --rebase`: **puxa** o que está no GitHub e coloca o commit do computador **por cima**. Depois disso, o `git push` funcionou.
-- É como duas pessoas escrevendo no mesmo caderno: antes de escrever a página nova, eu leio o que a outra escreveu.
-- Dica: quando eu mudar algo direto no site do GitHub, é bom avisar, para o computador puxar antes.
 
 ---
 
@@ -2304,11 +2112,6 @@ limparNome();
 - Entrando de novo: campo **vazio**. Tocando em "Pular": "Que bom te ver.".
 - Usando o "voltar" do navegador: campo **vazio**.
 - Nenhum erro de JavaScript.
-
-### O que aprendi
-- **Guardar** no aparelho é bom para coisas **da pessoa dona do celular**. Num aparelho **compartilhado**, mostra os dados de quem veio antes.
-- Variável comum = **quadro branco** (some ao fechar). `localStorage` = **armário** (fica).
-- `autocomplete="off"` pede ao navegador para **não sugerir** o que já foi digitado antes.
 
 ---
 
@@ -2375,11 +2178,6 @@ limparFicha();
 - Botão "voltar" do navegador e recarregar a página: ficha **vazia**.
 - Nada guardado no aparelho (`localStorage` vazio). Nenhum erro de JavaScript.
 - Erro no meu teste (não no app): ir de `app.html` para `app.html#ficha` **só troca a tela**, não abre o app de novo. Para imitar uma pessoa nova, o teste teve que abrir uma página em branco no meio.
-
-### O que aprendi
-- Dado de saúde em aparelho **compartilhado** é perigoso: o mais seguro é **não guardar**.
-- `reset()` limpa um formulário inteiro de uma vez.
-- `while` = "enquanto": repete até a condição deixar de ser verdade.
 
 ---
 
@@ -2505,11 +2303,6 @@ ouvido.onresult = function (resultado) {
 - 🔊 e 🎤: testei com uma **voz e um microfone de mentira** (no teste não dá para falar de verdade). "Ler tudo" leu a conversa com as pausas certas e se apagou no fim; "Ouvir" leu só o balão; falando "sim" e "não", tocou na resposta; falando "talvez", avisou "Não entendi"; sem microfone no navegador, avisou para tocar na resposta.
 - Nenhum erro de JavaScript.
 
-### O que aprendi
-- Um "porteiro" só (`document.addEventListener("click")` + `closest`) serve para **vários** botões de uma vez.
-- O navegador tem **voz** (`speechSynthesis`) e **ouvido** (`SpeechRecognition`) prontos, mas o ouvido **não existe em todos** os navegadores: sempre ter um plano B (tocar na resposta).
-- `\b` numa busca = borda de palavra.
-
 ---
 
 ## 16/12/2026 — Mais unidades no mapa (ideia minha)
@@ -2543,10 +2336,6 @@ O mapa tinha 4 unidades. Agora tem **8** (todas **fictícias**), com o pino no d
 ### Testes
 - Filtros: Todas = 8 unidades e 8 pinos acesos; UBS = 4; UPA = 2; Hospital = 2.
 - Nada passa da largura da tela (390 px e 320 px). Nenhum erro.
-
-### O que aprendi
-- `nth-of-type(5)` = "o **quinto** elemento desse tipo". Serve para dar um jeito diferente a cada um da fila.
-- A ordem do HTML importa quando o JavaScript pega "o primeiro".
 
 ---
 
@@ -2629,13 +2418,6 @@ ficha.addEventListener("reset", function () {
 - "Em casa": nenhuma unidade. Nenhum erro.
 - No primeiro teste, com só 12 pessoas, a UBS Jardim das Flores não saiu nenhuma vez. Era **azar** do sorteio (acontece em cerca de 3 de cada 100 vezes): com 400 sorteios, ela saiu 97 vezes.
 
-### O que aprendi
-- `Math.floor(Math.random() * quantidade)` sorteia uma posição de uma lista.
-- Com poucos sorteios, a sorte engana; para saber se é justo, é preciso **muitos** sorteios.
-- Sorteio também precisa de **regras de cuidado** (criança × adulto).
-- Tudo o que é "da pessoa" precisa ser **zerado junto** quando chega outra pessoa: não só a ficha e o nome, mas também o sorteio.
-- `form.reset()` dispara um aviso `"reset"` que outros arquivos podem escutar.
-
 ---
 
 ## 16/12/2026 — "Sim, tem alguma dessas" agora leva ao 192 (pedido meu)
@@ -2658,10 +2440,6 @@ Na conversa com a Annie, os dois botões ("Sim, tem alguma dessas" e "Não, nenh
 ### Testes
 - Abri `app.html#emergencia` e `app.html#resultado` num navegador sem janela e tirei foto das duas telas: a de emergência em vermelho, a da UBS igual a antes.
 - O primeiro título, "Emergência agora: ligue 192", quebrava a linha no meio ("ligue / 192"). Troquei por **"Ligue 192 agora"**, mais curto e mais direto.
-
-### O que aprendi
-- Num app de saúde, o caminho mais grave é o que mais precisa estar certo: errar para o lado "leve" é perigoso.
-- Às vezes a correção é só um link e um pedaço de HTML, sem JavaScript.
 
 ---
 
@@ -2686,11 +2464,6 @@ O foco principal do Souin é a **Annie** e a conversa com ela. Mas, na tela inic
 ### Testes
 - Fotos da tela inicial antes e depois, no navegador sem janela.
 - **Erro no caminho:** com a janela de 390 px e de 320 px, as fotos saíam **cortadas na direita**. Não era o app: esse navegador sem janela não aceita janela tão estreita e corta a foto. Com a janela de 520 px, a tela apareceu inteira e certa.
-
-### O que aprendi
-- Menos coisas na tela = o principal aparece mais. Se uma coisa já existe no menu, não precisa repetir.
-- `display: flex` põe as coisas **lado a lado**; `display: grid` com uma coluna só põe uma **embaixo da outra**.
-- Quando apago um pedaço do HTML, apago também o CSS dele, para não sobrar "lixo".
 
 ---
 
@@ -2717,10 +2490,6 @@ O foco principal do Souin é a **Annie** e a conversa com ela. Mas, na tela inic
 ### Testes
 - Foto da tela inicial: só o topo verde, o cartão da Annie abaixo dele e o menu. Sem aviso e sem "Perto de você".
 
-### O que aprendi
-- `margin-top` negativo faz um elemento **subir por cima** do outro.
-- Com `:has()` dá para mudar uma parte da página conforme a tela que está aberta.
-
 ---
 
 ## 16/12/2026 — Pasta de esboços para os slides (pedido meu)
@@ -2732,9 +2501,6 @@ O foco principal do Souin é a **Annie** e a conversa com ela. Mas, na tela inic
 ### Como as fotos foram feitas
 - As fotos de "antes" vieram das **versões antigas salvas no git**: cada commit guarda uma "foto" do projeto inteiro, então dá para abrir o app como ele era naquele momento.
 - **Erro no caminho:** as primeiras fotos que tirei hoje (para conferir as mudanças) estavam numa **pasta temporária**, fora do projeto, e várias saíram **cortadas na direita**. Por isso refiz todas em tamanho inteiro antes de guardar.
-
-### O que aprendi
-- O git não serve só para guardar: dá para **voltar no tempo** e ver o app como era, ótimo para mostrar a evolução numa apresentação.
 
 ---
 
@@ -2953,13 +2719,6 @@ lista.forEach(function (item) {
   - "Apagar histórico" esvazia e mostra a mensagem de vazio; itens estragados não quebram a tela.
 - Fotos em `docs/esbocos/` (16 a 19) e na pasta Esboços da Área de Trabalho (`esboco-26` a `esboco-29`).
 
-### O que aprendi
-- `localStorage` guarda **só texto**: `JSON.stringify` dobra a lista em texto; `JSON.parse` desdobra de volta.
-- Uma **senha (`id`)** por atendimento é o que permite **atualizar em vez de duplicar**.
-- `try/catch` evita que o app trave quando algo dá errado.
-- Um "bilhete" que a gente **rasga depois de usar** evita mostrar a coisa errada depois.
-- Antes, eu tinha decidido que **nada** ficava no celular. Agora a **ficha** continua não ficando, mas o **histórico** fica. Isso muda a frase da apresentação: "seus atendimentos ficam só no seu celular, nunca num servidor".
-
 ---
 
 ## 16/12/2026 — Tirei a frase do servidor da tela de Resumo (decidido por mim)
@@ -3046,11 +2805,6 @@ aoTrocarTela();
 - Ficha vazia de propósito → atualizar **não** traz um resumo antigo de volta.
 - Rodei de novo os testes de antes: os 18 do histórico, os 11 jeitos de editar e o teste da gaveta. Tudo certo.
 - **Antes de corrigir**, o teste novo **falhou** (outra UBS a cada atualizada). Isso prova que ele pega o bug.
-
-### O que aprendi
-- **Investigar antes de consertar:** eu achava que era "editar a ficha", mas era "atualizar a página". Se eu tivesse mexido no sorteio, não teria resolvido nada.
-- `sessionStorage` lembra só enquanto a aba está aberta; `localStorage` lembra para sempre.
-- Uma decisão (a ficha em branco a cada entrada) pode criar um efeito que a gente não esperava em outra tela.
 
 ---
 
@@ -3226,11 +2980,6 @@ if (!sim || !nao) {
 - Rodei de novo os testes antigos (histórico, atualizar a página, a gaveta): tudo certo.
 - Antes de cada parte, o teste **falhou** primeiro (provando que ele pega o problema).
 
-### O que aprendi
-- Uma regra só para decidir evita respostas diferentes para a mesma pessoa.
-- Guardar a conversa como **lista de respostas** e redesenhar a partir dela deixa o "Voltar" simples.
-- Pegar as opções **da própria ficha** evita escrever a mesma coisa em dois lugares.
-
 ---
 
 ## 17/12/2026 — Publicar nos dois: Vercel e HostGator (decidido por mim)
@@ -3342,11 +3091,6 @@ Linha por linha:
 - O texto do destaque também ficava cortado para o lado. O destaque tinha `overflow: hidden` (esconde o que sobra, mas ainda deixa rolar por dentro). Troquei por `overflow: clip`, que esconde e **não** deixa rolar.
 - Antes, o teste de "passa da largura?" dava certo sem querer: o celular pulava para o app e nem chegava a ver a página.
 
-### O que aprendi
-- Um `#` no endereço de um `iframe` (a janelinha com outra página dentro) pode rolar a página de fora.
-- `overflow: hidden` × `overflow: clip`: os dois escondem, mas só o `clip` impede de rolar por dentro.
-- O QR sempre deve ser montado a partir do endereço atual (`location.href`), e não com o endereço escrito à mão.
-
 ## 17/12/2026 — Mapa: o caminho e o pontinho piscando vão até o lugar certo (pedido meu)
 
 ### Onde mudou
@@ -3398,9 +3142,6 @@ Linha por linha:
 
 ### Testes
 - Uma pergunta só, a Annie à esquerda do balão, um botão só que abre a conversa, e nada passa da largura, nem num celular bem estreito (320 px).
-
-### O que aprendi
-- No CSS, a regra mais **específica** vence. Se a força for igual, vence a que vem **depois**.
 
 ## 17/12/2026 — Annie viva no início (escolhido por mim)
 
@@ -3514,9 +3255,6 @@ Linha por linha:
 
 ### Testes
 - Com uma voz "de mentira" que o teste controla: a Annie começa parada; com "Ler tudo" ela fala (balança e solta ondas); quando a voz acaba, ela para; tocando de novo em "Ler tudo", para; o "Ouvir" marca o balão; trocar de fala no meio não faz a Annie parar antes da hora; saindo da conversa, ela para. Tudo passou, e o teste antigo da voz e do microfone também.
-
-### O que aprendi
-- Os avisos do navegador ("terminou") podem chegar **atrasados**. Um contador de "vez" (senha) resolve: só a última fala manda.
 
 ## 17/12/2026 — A Annie ganhou voz de menina (pedido meu)
 
@@ -3644,10 +3382,6 @@ E na hora de falar (dentro de `falar`):
 - No meu Windows estão instaladas: **Microsoft Maria** (pt-BR, feminina) e Zira (inglês). Então, mesmo sem internet, a Annie fala com a Maria.
 - Falta eu **ouvir de verdade** no Chrome e no celular.
 
-### O que aprendi
-- Se o app não escolhe a voz, quem escolhe é o navegador, e cada um escolhe diferente.
-- A lista de vozes do Chrome chega atrasada, então é preciso escolher de novo quando ela chegar.
-
 ## 17/12/2026 — Escolhi a voz da Annie (feito por mim)
 
 ### Onde mudou
@@ -3674,10 +3408,6 @@ var vozesPreferidas = ["Google português do Brasil", "Francisca", "Thalita", "L
 ### Um erro no caminho
 - Achei que a voz ia ler os sinais ("ponto", "vírgula") e os números de um jeito esquisito, e cheguei a fazer uma "limpeza" do texto que trocava "192" por "1 9 2" e colocava pausas a mais.
 - **Eu disse que ela não lê os sinais** e que eu só queria que ela lesse normal, sem pausas inventadas. Então a limpeza saiu. Se alguma palavra sair errada, eu aviso.
-
-### O que aprendi
-- Antes de "consertar" algo, testar e ouvir de verdade. O que parecia problema não era.
-- Uma página de teste simples ajuda a decidir rápido coisas de gosto, como voz.
 
 ## 17/12/2026 — Pergunta com cara de pergunta (pedido meu)
 
@@ -3759,10 +3489,6 @@ var vozesPreferidas = ["Google português do Brasil", "Francisca", "Thalita", "L
 - Testei o corte das frases com três textos da conversa: cortou certo, e só a frase com "?" foi marcada como pergunta.
 - Falta **eu ouvir** se a pergunta ficou com cara de pergunta.
 
-### O que aprendi
-- A voz do navegador lê o texto, mas não deixa a gente "mandar" na entonação. Dá para ajudar cortando em frases e mudando o tom.
-- Um efeito colateral bom: no Chrome, textos muito compridos às vezes **param no meio**. Cortando em frases, isso não acontece.
-
 ## 17/12/2026 — Toque nos botões (escolhido por mim)
 
 ### Onde mudou
@@ -3799,9 +3525,6 @@ document.addEventListener("touchstart", function () {}, { passive: true });
   - pílula "A+" da ficha: logo depois de marcar estava em 1,06 (no meio do pulinho) e depois voltou ao normal.
   - nenhum erro na página.
 - Falta testar **no meu celular**.
-
-### O que aprendi
-- `transform` e `scale` parecem a mesma coisa, mas são propriedades diferentes. Uma animação que trava o `transform` não trava o `scale`.
 
 ## 17/12/2026 — Resultado aparecendo (escolhido por mim)
 
@@ -3846,10 +3569,6 @@ document.addEventListener("touchstart", function () {}, { passive: true });
   - nenhum erro na página.
 - Falta testar **no meu celular**.
 
-### O que aprendi
-- Dá para colocar **duas animações** no mesmo elemento, separadas por vírgula, cada uma com seu tempo.
-- O JavaScript só precisa "etiquetar"; a parte visual fica toda no CSS.
-
 ## 17/12/2026 — Menu animado (escolhido por mim)
 
 ### Onde mudou
@@ -3879,10 +3598,6 @@ document.addEventListener("touchstart", function () {}, { passive: true });
   - Annie: acenando no mapa e parada na conversa;
   - nenhum erro na página.
 - Falta testar **no meu celular**.
-
-### O que aprendi
-- Um movimento "de vez em quando" se faz com uma animação longa que só se mexe num pedacinho do tempo.
-- O `::after` cria um enfeite sem mexer no HTML.
 
 ## 17/12/2026 — Topo do site com os três pontinhos (ideia minha)
 
@@ -3974,11 +3689,6 @@ document.addEventListener("keydown", function (evento) {
 ### Um erro no caminho
 - Na primeira versão, no celular de 360px, o "Abrir o app" quebrou em duas linhas e o botão do 192 ficou espremido, porque os pontinhos ocupavam espaço. Medi quanto faltava (uns 60px) e fiz os ajustes do celular.
 
-### O que aprendi
-- Os três pontinhos (ou as três listrinhas, o "hambúrguer") são o jeito comum de guardar um menu quando a tela é pequena.
-- `aria-expanded` avisa o leitor de tela se o menu está aberto ou fechado.
-- Antes de ajustar, **medir**: saber quantos pixels faltam evita ficar no chute.
-
 ## 17/12/2026 — Ficha animada (escolhido por mim)
 
 ### Onde mudou
@@ -4021,9 +3731,6 @@ document.addEventListener("keydown", function (evento) {
   - nenhum erro na página.
 - Falta testar **no meu celular**.
 
-### O que aprendi
-- O CSS não sabe contar. Quando a animação depende de um número ("preencheu tudo?"), o JavaScript conta e só cola uma etiqueta.
-
 ## 17/12/2026 — Números úteis no início (ideia minha)
 
 ### Onde mudou
@@ -4053,9 +3760,6 @@ document.addEventListener("keydown", function (evento) {
   - em 320px os textos quebram em duas linhas, mas cabem;
   - nenhum erro na página.
 - Falta testar **no meu celular**, tocando de verdade para ver se abre a ligação.
-
-### O que aprendi
-- Nem tudo precisa de JavaScript: um link `tel:` já faz o celular ligar.
 
 ## 17/12/2026 — Apagar um atendimento do histórico por vez (pedido meu)
 
@@ -4174,10 +3878,6 @@ function botaoLixeira(item, linha) {
   - nenhum erro na página.
 - Falta testar **no meu celular**.
 
-### O que aprendi
-- Para apagar um item de uma lista, a gente não "arranca" ele: **peneira** a lista e guarda só os que ficam (`filter`).
-- `setTimeout` espera um tempinho antes de fazer algo. Ajuda quando a gente quer que a animação aconteça primeiro.
-
 ## 17/12/2026 — Histórico no menu, no lugar do 192 (ideia minha)
 
 ### Onde mudou
@@ -4205,9 +3905,6 @@ function botaoLixeira(item, linha) {
   - tocando nele, abre a tela do histórico;
   - o item fica aceso (cor creme) e com o pontinho;
   - nenhum erro na página.
-
-### O que aprendi
-- Um mesmo botão repetido em vários lugares ocupa espaço que poderia ser de outra coisa importante.
 
 ## 17/12/2026 — Revisão do roteiro das perguntas (escolhido por mim)
 
@@ -4274,10 +3971,6 @@ function botaoLixeira(item, linha) {
   - há 3 dias ou mais, leve, piorando → UBS
   - há semanas, leve, melhorando, 70 anos → UBS
 - Nenhum erro na página.
-
-### O que aprendi
-- Num roteiro de saúde, a **ordem** das regras decide tudo: a primeira que bate ganha.
-- Um texto fixo pode virar uma receita quando precisa mudar conforme a resposta.
 
 ## 17/12/2026 — Ficha que abre e fecha (ideia minha)
 
@@ -4443,10 +4136,6 @@ abrirGrupo(grupos[0], true);
   - nenhum erro na página.
 - Falta testar **no meu celular**.
 
-### O que aprendi
-- Um "acordeão" (partes que abrem e fecham) deixa uma tela comprida organizada **sem tirar nenhuma opção**.
-- Dá para criar botões pelo JavaScript e trocar o conteúdo de um elemento com `replaceChildren`.
-
 ## 17/12/2026 — Publiquei as novidades na Vercel (decidido por mim)
 
 ### O que mudou
@@ -4495,10 +4184,6 @@ abrirGrupo(grupos[0], true);
   - nenhum erro na página.
 - Antes também conferi Nome, Ficha, Histórico e Emergência em 278px: não tinham nada cortando.
 
-### O que aprendi
-- Os celulares da página de apresentação são **menores** que um celular de verdade. Testar só em 320px não bastava.
-- `position: sticky` é o jeito de fazer um topo que gruda sem tirar ele do lugar.
-
 ## 17/12/2026 — CSS do site separado e organizado (pedido meu)
 
 ### Onde mudou
@@ -4544,10 +4229,6 @@ No `index.html`, o link único virou cinco:
 - Para saber se isso era de verdade, fotografei **a versão antiga duas vezes**: ela também dava diferença com ela mesma. Ou seja, é só a **fonte da internet** carregando num momento um pouco diferente.
 - No fim: **nenhuma diferença maior que meio pixel** entre a versão antiga e a nova, em nenhuma largura, e as animações ficaram iguais.
 
-### O que aprendi
-- Separar o CSS **por parte da página** (e não por tipo de regra) facilita achar as coisas: tudo do topo fica no arquivo do topo.
-- Ao reorganizar código, o objetivo é **não mudar nada na tela**. Comparar antes e depois prova isso.
-
 ## 17/12/2026 — CSS do app separado e organizado (pedido meu)
 
 ### Onde mudou
@@ -4589,10 +4270,6 @@ No `app.html`, o link único virou onze, nesta ordem: geral, nome, inicio, ficha
 - **Depois de mudar**, fotografei de novo e comparei: **nenhuma diferença no CSS**.
   - A única coisa que mudou foi o **desenho do QR Code** no resumo. Não é CSS: o QR guarda a data e a hora do resumo, e entre uma foto e a outra passaram alguns minutos.
 
-### O que aprendi
-- Quando um arquivo cresce com "remendos" no fim, vale reorganizar juntando cada remendo com a sua tela.
-- Um estilo que vale para tudo (como o toque) fica num arquivo próprio, e a **posição** dele na lista decide quem ganha.
-
 ## 17/12/2026 — Vercel ligada ao GitHub (pedido meu)
 
 ### Onde mudou
@@ -4611,9 +4288,6 @@ No `app.html`, o link único virou onze, nesta ordem: geral, nome, inicio, ficha
 ### Testes
 - Depois de conectar, enviei esta entrada do diário com `git push` e conferi que a Vercel publicou sozinha, e que o diário continua **escondido** no site (erro 404).
 
-### O que aprendi
-- Ligar a Vercel ao GitHub muda **de onde** ela pega os arquivos: do GitHub, e não mais do meu computador. Então tudo o que o site precisa (inclusive a lista do que esconder) tem que estar no GitHub.
-
 ## 17/12/2026 — Testei tudo no meu celular (feito por mim)
 
 ### O que eu testei
@@ -4623,9 +4297,6 @@ No `app.html`, o link único virou onze, nesta ordem: geral, nome, inicio, ficha
   - as **animações** e o visual novo (botões afundando, ficha abrindo e fechando, menu, resultado chegando);
   - o **QR Code** do resumo, lido por **outro celular**, que abriu o PDF.
 - **Tudo funcionando.**
-
-### O que aprendi
-- Alguns testes só dão para fazer de verdade com o site na internet e num celular: voz, microfone e o QR Code lido por outro aparelho. No computador, eles eram feitos "de mentira".
 
 ## 17/12/2026 — PDF com todo o código, para estudar
 
@@ -4638,9 +4309,6 @@ No `app.html`, o link único virou onze, nesta ordem: geral, nome, inicio, ficha
   - 9 partes: HTML → CSS geral → CSS do site → CSS do app → CSS do QR → JavaScript do app (na ordem em que carrega) → JavaScript das outras páginas → arquivos antigos que não são mais usados → configuração.
   - Cada arquivo tem uma caixinha explicando **para que ele serve**, e o código vem colorido e com o **número da linha** (igual ao VS Code).
   - No fim, um apêndice explica as duas **bibliotecas de fora** (QR Code e jsPDF). O código delas não foi impresso: não fomos nós que escrevemos, e uma delas é "espremida" (minificada), nem dá para ler.
-
-### O que aprendi
-- Estudar na **ordem em que o navegador carrega** os arquivos ajuda a entender quem depende de quem: o `conversa.js` vem por último porque usa as funções dos outros.
 
 ## 20/12/2026 — Ficha gerada e ficha em branco: ou edito, ou faço uma nova
 
@@ -4777,11 +4445,6 @@ voltar.href = "#" + (origem ? origem.id : "inicio");
 - Fichas do histórico geradas **antes de hoje** abrem normalmente, mas **sem** o botão "Editar": naquela época o app não guardava a foto das respostas.
 - Ao editar, a ficha passa a mostrar a **data da edição**.
 
-### O que aprendi
-- Dois lugares usando os mesmos campos se atrapalham. Guardar uma **cópia** separa as coisas.
-- A **ordem das linhas importa**: primeiro tirar a foto, depois limpar.
-- Depois de mexer no HTML, vale olhar se toda etiqueta começa com `<` e termina com `>`.
-
 ## 20/12/2026 — Botão "Instalar o Souin" (o site vira aplicativo)
 
 ### Onde
@@ -4902,9 +4565,6 @@ evento.respondWith(
 - O navegador reconhece o Souin como **instalável**; botão com e sem convite; passo a passo certo no iPhone, no Android e no computador; versão nova aparece; com o servidor **desligado**, o app abre e gera a ficha. Tudo passou, e os testes da ficha também.
 - O iPhone e o Android foram **simulados** no computador. Falta instalar num celular de verdade.
 
-### O que aprendi
-- Site instalável se chama **PWA**. Não precisa de loja de aplicativos: é o mesmo site, com um RG e um ajudante.
-
 ## 20/12/2026 — A página do site desliza leve no celular
 
 ### Onde
@@ -4969,84 +4629,6 @@ telaPequena.addEventListener("change", carregarTelas);
 - Primeiro só desliguei as animações das 4 telinhas. No meu computador ficou ótimo, mas **no site no ar** ainda pesava, porque elas continuavam carregando durante a rolagem. Por isso troquei por fotos.
 - O meu primeiro teste dizia que nada rolava, nem as telas que funcionam. O errado era o **teste**. Por isso é bom medir também algo que eu sei que funciona, para comparar.
 
-### O que aprendi
-- Testar também no site **no ar**: a internet muda o resultado.
-- Se eu mudar o visual do app, preciso tirar de novo as 4 fotos `img/tela-*.jpg`.
-- Animação bonita no computador pode pesar no celular. Mudar **tamanho** durante a rolagem é o que mais pesa.
-
-## 20/12/2026 — O código do Souin ficou público
-
-### Onde
-- No GitHub: github.com/Annaksh/souin
-
-### O que mudou
-- Agora qualquer pessoa pode ver o código (só eu posso mudar).
-- Antes de abrir, foi conferido se havia senhas ou dados reais de saúde: não havia.
-- Os commits passaram a usar o **e-mail anônimo do GitHub**, no lugar do meu pessoal.
-- **Decidido por mim:** abrir como está e, mais para frente, ver se vale criar um repositório novo.
-
-### O que aprendi
-- O git guarda **todas** as versões: apagar uma linha hoje não apaga das versões antigas.
-- O e-mail de quem programa fica gravado em cada commit. Dá para usar o anônimo do GitHub desde o começo.
-- Conferir tudo **antes** de abrir, porque depois alguém já pode ter copiado.
-
-## 20/12/2026 — Aviso claro: dados inventados e "não substitui um profissional de saúde"
-
-### Onde
-- `app.html`, `index.html`, `pdf.html`, `README.md`, `js/conversa.js`, `js/pdf-resumo.js`, `css/app/geral.css` e as fotos `img/tela-*.jpg`
-
-### Por quê
-- É uma regra do hackathon, e eu pedi para conferir se estava clara. **Não estava:** o aviso aparecia no site, mas em nenhuma tela do app, que é onde a pessoa fala dos sintomas.
-
-### O que mudou
-- **Entrada do app e ficha:** "Versão de demonstração: use só dados inventados. Nada de nome, CPF ou informação de saúde real."
-- **Entrada, início, resumo, PDF e fim da conversa:** "não substitui um profissional de saúde".
-- **Site e README:** pedem para usar só dados inventados ao testar.
-
-### JavaScript explicado (`js/conversa.js`)
-```js
-var AVISO_SAUDE = "Esta é uma orientação e não substitui um profissional de saúde.";
-balao.append(criar("p", "balao__nota", AVISO_SAUDE));
-```
-- `var AVISO_SAUDE = "..."`: guarda a frase numa caixa com nome. Ela é usada em **dois** lugares (fim da conversa sobre o corpo e fim da conversa sobre a mente). Se eu quiser mudar o texto, mudo uma vez só.
-- `criar("p", "balao__nota", AVISO_SAUDE)`: uma função nossa que monta um parágrafo (`p`), com a classe `balao__nota` (letra menor) e o texto da caixa.
-- `balao.append(...)`: cola esse parágrafo no fim do balão da Annie.
-
-### Testes
-- O aviso aparece nas 4 telas e em todos os finais da conversa. Os testes da ficha passaram.
-
-### O que aprendi
-- Um aviso importante tem que estar **onde a pessoa usa**, e não só na página de apresentação.
-
-## 20/12/2026 — README corrigido
-
-### Onde
-- `README.md` (a página que aparece quando alguém abre o projeto no GitHub)
-
-### O que mudou
-- Saíram coisas que **não existem mais** no app: o "exercício de respiração", o "o que levar" e o cuidado especial para gestantes.
-- Saiu o "sem bibliotecas": o app usa duas prontas, uma para o PDF e outra para o QR Code.
-- Entraram a Annie, o PDF com QR Code, a voz, o app instalável e o link do site.
-- Ajustei a parte dos dados: as fichas geradas ficam no histórico, só no celular da pessoa.
-- 21/12: README corrigido: o histórico fica no aparelho (celular ou computador), e por voz a Annie entende só "sim" e "não".
-
-### O que aprendi
-- O README envelhece: quando o app muda, ele precisa mudar junto. Quem avalia lê o README primeiro.
-
-## 20/12/2026 — O carrossel não passa mais por cima do topo (z-index)
-
-### Onde
-- `css/site/destaque.css`, no `.carrossel`
-
-### O que mudou
-- Perguntei onde ficava o `z-index` do site e, olhando a lista, apareceu um erro: ao rolar, o carrossel passava **por cima do topo**. O topo tem `z-index: 10`, e as bolinhas do carrossel têm `20`.
-- Entrou a linha `isolation: isolate;` no `.carrossel`.
-
-### O que aprendi
-- `z-index` é a **ordem das camadas**, como folhas empilhadas: o número maior fica na frente.
-- `isolation: isolate` cria uma **pasta separada**: os números de dentro do carrossel só competem entre si, e não com o resto da página.
-- No celular, o erro piorou quando desliguei as animações: uma animação com `transform` também cria essa "pasta separada", e sem ela os números escaparam.
-
 ## 21/12/2026 — z-index das bolinhas do carrossel (feito por mim)
 
 ### Onde
@@ -5059,10 +4641,6 @@ balao.append(criar("p", "balao__nota", AVISO_SAUDE));
 ### Testes
 - Antes, foi conferido o `z-index` de tudo, no site e no app, rolando cada tela do começo ao fim: tudo na ordem certa.
 - Com a minha mudança, as bolinhas continuam na frente e o toque funciona no computador, no tablet e no celular.
-
-### O que aprendi
-- Com o `isolation: isolate` no carrossel, as bolinhas não precisam mais de um número alto: elas vêm **depois** no HTML e não ficam embaixo de nada.
-- Num empate de `z-index`, quem vem **depois** no HTML fica na frente.
 
 ## 21/12/2026 — Revisão final antes da entrega
 
@@ -5100,23 +4678,6 @@ window.addEventListener("hashchange", function () {
 
 ### Fica para depois
 - `js/app.js`, `js/desenhos.js` e `js/perguntas.js` são de versões antigas e nenhuma página usa mais. Não atrapalham, então ficaram para não mexer no dia da entrega.
-
-## 21/12/2026 — Limpeza: arquivos que não precisavam estar no GitHub
-
-### O que mudou
-- **Apagados:** `js/app.js`, `js/desenhos.js` e `js/perguntas.js`, da primeira versão do app. Nenhuma página usava mais.
-- **`.vscode/settings.json`** (a porta do Live Server) saiu do GitHub, mas **continua no meu computador**.
-- **Novo `.gitignore`:** a lista do que o git **não** envia. Coloquei a pasta `.vscode/` nela, para a configuração do meu editor não voltar para o GitHub.
-- O `.gitignore` também entrou no `.vercelignore`, para não ir para o site.
-- **Decidido por mim:** o diário continua público no GitHub, porque mostra o meu processo.
-- **Decidido por mim:** os 8 textos da pasta `docs` (os planos e desenhos de cada parte) saíram do GitHub, porque estavam escritos como instruções e desatualizados. Eles continuam no meu computador, e os prints dos esboços continuam no GitHub. Entraram no `.gitignore` para não voltarem.
-
-### O que aprendi
-- `.gitignore` = o que não vai para o **GitHub**. `.vercelignore` = o que não vai para o **site**. São listas diferentes.
-- Apagar um arquivo hoje não apaga das versões antigas: se eu precisar dele, o git ainda guarda.
-
-### Testes
-- Os testes da ficha passaram, e o site no ar foi testado de novo de ponta a ponta.
 
 ## 21/12/2026 — Fim: o Souin está concluído
 
@@ -5191,7 +4752,6 @@ window.addEventListener("hashchange", function () {
     - Informação de saúde é **dado sensível** pela LGPD (a lei de proteção de dados). **Decidido por mim: todos os exemplos vão ser fictícios.**
     - **Decidido por mim: a ficha fica salva só no celular da pessoa** (com `localStorage`), sem login e sem senha. Escolhi o jeito mais fácil.
       - **Mudei em 16/12:** a ficha **não fica mais guardada**. Cada pessoa que entra encontra a ficha em branco (aparelhos compartilhados).
-      - Correção do que eu achava: a HostGator **tem** PHP e banco de dados MySQL, então login de verdade até seria possível. Mas seria preciso aprender PHP e segurança de senha, e eu passaria a guardar dados de saúde de outras pessoas (responsabilidade grande pela LGPD). Não cabe até 21/12.
       - Vantagem para a apresentação: "seus dados de saúde **não ficam guardados em servidor nenhum**".
       - O **PDF** é gerado pelo próprio navegador, com uma biblioteca grátis. **Mudança (16/12, decidido por mim):** o **QR Code** agora leva um **link com os dados dentro**, e esse link **abre o PDF** no celular de quem lê. Os dados saem do celular só dentro do link, sem banco de dados.
     - Hoje a tela inicial diz "anônima" e "nada fica salvo". Quando a ficha existir, esses textos precisam mudar. Por exemplo: "sua ficha fica só no seu celular".
@@ -5203,14 +4763,11 @@ window.addEventListener("hashchange", function () {
     - **UPA e pronto-socorro** quase sempre têm senha e classificação de risco (as pulseiras de cor), então funciona bem.
     - **UBS** trabalha muito com **consulta agendada**. Lá o dado útil seria outro, como "tem vaga para hoje?".
     - **Cada cidade usa um sistema diferente**, então a ligação teria que ser feita **cidade por cidade, em parceria com a prefeitura**.
-  - Outras formas que existem (para comparar na apresentação): a própria unidade aperta um botão "tranquila/cheia", as pessoas contam quanto esperaram (como o Waze) e uma estimativa pelos horários de pico de antes.
-  - Frase para a apresentação: *"No futuro, o movimento viria do sistema de senhas das unidades, em parceria com cada prefeitura."*
 - [ ] **Ligar o resultado ao mapa da rede local** (ideia minha)
   - Problema: o app diz "procure atendimento", mas não diz **onde**.
   - Solução: cruzar a gravidade com as unidades próximas. Caso leve (verde): agendar na UBS do bairro. Caso médio (amarelo/laranja): mostrar a UPA mais perto com **menos espera**. Combina com o item "Unidades por perto" do dia 18/12.
 - [x] **Histórico de atendimentos** (ideia minha) — feito em 16/12
 - [x] Apagar **um** atendimento do histórico por vez — feito em 17/12 (lixeira do lado de cada um)
-- [x] Revisar o roteiro das perguntas — feito em 17/12 (textos e regra das semanas)
 - [ ] Pensar (e mostrar para alguém da saúde) as duas sugestões que deixei de fora na revisão:
   - mais sinais de alerta: convulsão, fraqueza ou dormência de um lado do corpo, inchaço na boca ou garganta
   - bebê com menos de 3 meses e febre ir para a UPA (hoje vai para a UBS)
@@ -5223,7 +4780,6 @@ window.addEventListener("hashchange", function () {
   - [x] Virar app instalável (PWA: manifest e service worker) — feito em 20/12
   - [x] Instalar num celular de verdade e testar — testado por mim em 20/12, funcionando
 - [x] ~~Subir o `souin-para-hostgator.zip` na HostGator~~ — **decidido por mim (20/12): não vai para a HostGator**, só Vercel
-  - [x] Conferir se a entrega pede o link na HostGator — **confirmado por mim (20/12): não precisa ser lá, só precisa estar no ar**
 - [x] Deixar o repositório do GitHub **público** — feito em 20/12
 - [ ] Mais para frente: ver se quero um repositório novo, sem os commits antigos
 - [x] Apagar os arquivos antigos que não são usados — feito em 21/12
