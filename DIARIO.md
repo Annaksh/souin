@@ -5046,6 +5046,23 @@ balao.append(criar("p", "balao__nota", AVISO_SAUDE));
 - `isolation: isolate` cria uma **pasta separada**: os números de dentro do carrossel só competem entre si, e não com o resto da página.
 - No celular, o erro piorou quando desliguei as animações: uma animação com `transform` também cria essa "pasta separada", e sem ela os números escaparam.
 
+## 21/12/2026 — z-index das bolinhas do carrossel (feito por mim)
+
+### Onde
+- `css/site/destaque.css`, no `.carrossel__pontos`
+
+### O que mudou
+- **Feito por mim:** troquei o `z-index` das bolinhas do carrossel (Seu nome, Início, Conversa, Mapa) de `20` para `0`.
+- Ao salvar, o VS Code também **arrumou os espaços** do arquivo (quebrou linhas compridas e separou as regras curtas). Isso só muda a aparência do código, não o site.
+
+### Testes
+- Antes, foi conferido o `z-index` de tudo, no site e no app, rolando cada tela do começo ao fim: tudo na ordem certa.
+- Com a minha mudança, as bolinhas continuam na frente e o toque funciona no computador, no tablet e no celular.
+
+### O que aprendi
+- Com o `isolation: isolate` no carrossel, as bolinhas não precisam mais de um número alto: elas vêm **depois** no HTML e não ficam embaixo de nada.
+- Num empate de `z-index`, quem vem **depois** no HTML fica na frente.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
