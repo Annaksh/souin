@@ -5117,6 +5117,35 @@ window.addEventListener("hashchange", function () {
 ### Testes
 - Os testes da ficha passaram, e o site no ar foi testado de novo de ponta a ponta.
 
+## 21/12/2026 — Fim: o Souin está concluído
+
+### O que foi concluído
+- No dia 21/12/2026, o app foi **concluído**: o design, as telas, a conversa com a Annie, a ficha, o resumo em PDF com QR Code, o mapa, o histórico e o app instalável.
+- O site está no ar em **https://souin.vercel.app**, e o código é público em **https://github.com/Annaksh/souin**.
+
+### A paleta de cores mudou ao longo do caminho
+- **No começo**, as cores eram **mais fortes e vibrantes**. Passei pelo pastel, pelo verde-petróleo, pelo azul com lilás e pelo fundo quase preto com lilás e rosa, igual ao meu portfólio.
+- **No fim**, troquei por uma paleta **calma**, de verdes e bege (a paleta Holst). Ela passa tranquilidade, combina com saúde e é confortável de ler:
+
+| Cor | Código | Onde aparece |
+|---|---|---|
+| Verde-escuro | `#314c3b` | textos, topo e menu |
+| Verde | `#4c6b55` | botões |
+| Verde-médio | `#6d8c73` | destaques e o contorno de quem está com o foco do teclado |
+| Verde-claro | `#92aa97` | o pontinho do logo |
+| Sálvia | `#bdc9b8` | fundos suaves, como a tela do nome |
+| Bege | `#e2ded2` | etiquetas e botões claros |
+| Creme | `#f7f3ea` | o fundo do app e do site |
+
+- Os lugares de atendimento têm **uma cor cada**, em tons sóbrios: verde (em casa), azul (UBS), laranja-escuro (UPA) e vermelho (emergência).
+- As cores ficam todas no começo do `css/base.css`. Se eu quiser mudar uma cor, mudo só ali.
+
+### Ideias do começo que ficaram de lado
+- Algumas ideias do começo **não foram usadas**: foram trocadas ou deixadas de lado ao longo do processo de criar o sistema e o site.
+  - **Exercício de respiração** no caminho da saúde mental. O caminho ficou com a UBS, o CAPS e o CVV (188).
+  - **Juntar o tema com licitações (PNCP)**. Deixei de lado para focar só na superlotação.
+  - **Publicar na HostGator**. O site ficou só na Vercel.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
