@@ -10,7 +10,7 @@ Prazo de entrega: **21/12/2026, 23h59**.
 - **Tema do hackathon:** Saúde Pública. A solução precisa ser de tecnologia e atacar um problema real do Brasil.
 - **Problema escolhido (por mim):** a **superlotação das UBS** (e das UPAs). Muita gente vai ao lugar errado: vai à UPA com um caso que a UBS resolve, ou vai à UBS com um caso que é emergência.
 - **Solução:** um app que faz algumas perguntas simples e diz **para onde ir**: ficar em casa, ir à UBS, ir à UPA ou chamar a emergência (192).
-- **Saúde mental:** eu quis juntar psicologia ao projeto. Por isso tem um caminho "Estou mal emocionalmente", que leva à UBS ou ao CAPS, ao CVV (188) e a um exercício de respiração.
+- **Saúde mental:** eu quis juntar psicologia ao projeto. Por isso tem um caminho "Estou mal emocionalmente", que leva à UBS ou ao CAPS, ao CVV (188) e a um exercício de respiração (não utilizado).
 - Primeiro pensei em juntar o tema com licitações/PNCP, mas **desisti** para focar só na superlotação.
 
 ### Regras que o projeto segue
