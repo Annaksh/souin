@@ -5101,6 +5101,22 @@ window.addEventListener("hashchange", function () {
 ### Fica para depois
 - `js/app.js`, `js/desenhos.js` e `js/perguntas.js` são de versões antigas e nenhuma página usa mais. Não atrapalham, então ficaram para não mexer no dia da entrega.
 
+## 21/12/2026 — Limpeza: arquivos que não precisavam estar no GitHub
+
+### O que mudou
+- **Apagados:** `js/app.js`, `js/desenhos.js` e `js/perguntas.js`, da primeira versão do app. Nenhuma página usava mais.
+- **`.vscode/settings.json`** (a porta do Live Server) saiu do GitHub, mas **continua no meu computador**.
+- **Novo `.gitignore`:** a lista do que o git **não** envia. Coloquei a pasta `.vscode/` nela, para a configuração do meu editor não voltar para o GitHub.
+- O `.gitignore` também entrou no `.vercelignore`, para não ir para o site.
+- **Decidido por mim:** o diário e a pasta `docs` continuam públicos no GitHub, porque mostram o meu processo.
+
+### O que aprendi
+- `.gitignore` = o que não vai para o **GitHub**. `.vercelignore` = o que não vai para o **site**. São listas diferentes.
+- Apagar um arquivo hoje não apaga das versões antigas: se eu precisar dele, o git ainda guarda.
+
+### Testes
+- Os testes da ficha passaram, e o site no ar foi testado de novo de ponta a ponta.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -5180,7 +5196,7 @@ window.addEventListener("hashchange", function () {
   - [x] Conferir se a entrega pede o link na HostGator — **confirmado por mim (20/12): não precisa ser lá, só precisa estar no ar**
 - [x] Deixar o repositório do GitHub **público** — feito em 20/12
 - [ ] Mais para frente: ver se quero um repositório novo, sem os commits antigos
-- [ ] Depois da entrega: apagar os arquivos antigos que não são usados (`js/app.js`, `js/desenhos.js`, `js/perguntas.js`)
+- [x] Apagar os arquivos antigos que não são usados — feito em 21/12
 - [x] Tirar o endereço público `souin.vercel.app` — feito em 16/12
 - [x] Abrir o site para todos: **https://souin.vercel.app** — feito em 16/12
 - [ ] Mostrar a regra do "melhor lugar" (ficha) para alguém da saúde revisar
