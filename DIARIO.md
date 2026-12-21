@@ -5203,7 +5203,5 @@ window.addEventListener("hashchange", function () {
 - [x] ~~Pensar se o "Apagar ficha" também deve apagar o nome guardado~~ — o nome não é mais guardado (16/12)
 - [x] A **ficha** começa vazia para cada pessoa — feito em 16/12 (nada fica guardado no aparelho)
 - [x] **Testar o QR Code com outro celular de verdade** — testado por mim em 17/12: o outro celular abriu o PDF
-- [ ] 20/12: escrever a descrição da entrega (problema, como ajuda, relevância, tecnologias)
-- [ ] 21/12: revisar tudo e enviar o e-mail para comunidade.techgirls@gmail.com
 - [x] Mais animações no app — todas feitas em 17/12: mapa, anel no SAMU 192, Annie viva no início, Annie falando, toque nos botões, resultado aparecendo, menu e ficha
 - [x] Testar todas as animações no meu celular — testado por mim em 17/12, funcionando
