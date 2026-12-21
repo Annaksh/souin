@@ -5063,6 +5063,43 @@ balao.append(criar("p", "balao__nota", AVISO_SAUDE));
 - Com o `isolation: isolate` no carrossel, as bolinhas não precisam mais de um número alto: elas vêm **depois** no HTML e não ficam embaixo de nada.
 - Num empate de `z-index`, quem vem **depois** no HTML fica na frente.
 
+## 21/12/2026 — Revisão final antes da entrega
+
+### O que foi conferido
+- **GitHub:** público, abre sem login.
+- **Vercel:** publicou a última versão. O diário e os planos continuam escondidos (404).
+- **Site no ar, de ponta a ponta:** os 5 caminhos da conversa (todos com o aviso), resumo, PDF, QR abrindo o PDF em outro aparelho, histórico, mapa, emergência e ficha. Nenhum erro de JavaScript e nenhum arquivo faltando.
+- **Segurança:** tudo o que vem do link do QR ou do que a pessoa digita entra como **texto** (`textContent`), nunca como código.
+- **z-index:** todas as camadas na ordem certa.
+
+### O que mudou (`js/pdf-pagina.js`, a página que o QR abre)
+- Um link estragado de um jeito específico deixava a página presa em "Abrindo o resumo…". Agora aparece a mensagem de erro.
+- Abrindo um segundo QR na **mesma aba**, a página mostrava o primeiro. Agora ela recarrega e mostra o novo.
+
+### JavaScript explicado
+```js
+try {
+  var dados = await desempacotar(pacote);
+  mostrarResumo(dados);
+} catch (erro) {
+  mostrarErro();
+}
+```
+- `try { ... } catch (erro) { ... }`: "tente fazer isto; se **qualquer** coisa der errado, faça aquilo". É como uma rede de proteção embaixo do trapézio.
+- Antes, só o `desempacotar` ficava dentro da rede. Se o link abria, mas faltava uma parte (o lugar, por exemplo), o erro acontecia **fora** da rede, e a página travava.
+- Agora o `mostrarResumo(dados)` também está dentro da rede.
+
+```js
+window.addEventListener("hashchange", function () {
+  location.reload();
+});
+```
+- `hashchange`: avisa quando muda só a parte depois do `#` do endereço. Nesse caso o navegador **não** recarrega a página sozinho.
+- `location.reload()`: recarrega a página, que então lê o link novo.
+
+### Fica para depois
+- `js/app.js`, `js/desenhos.js` e `js/perguntas.js` são de versões antigas e nenhuma página usa mais. Não atrapalham, então ficaram para não mexer no dia da entrega.
+
 ## 📌 Próximas ideias
 - [ ] **Escolher o nome final do app**
   - Minhas ideias (feitas por mim):
@@ -5142,6 +5179,7 @@ balao.append(criar("p", "balao__nota", AVISO_SAUDE));
   - [x] Conferir se a entrega pede o link na HostGator — **confirmado por mim (20/12): não precisa ser lá, só precisa estar no ar**
 - [x] Deixar o repositório do GitHub **público** — feito em 20/12
 - [ ] Mais para frente: ver se quero um repositório novo, sem os commits antigos
+- [ ] Depois da entrega: apagar os arquivos antigos que não são usados (`js/app.js`, `js/desenhos.js`, `js/perguntas.js`)
 - [x] Tirar o endereço público `souin.vercel.app` — feito em 16/12
 - [x] Abrir o site para todos: **https://souin.vercel.app** — feito em 16/12
 - [ ] Mostrar a regra do "melhor lugar" (ficha) para alguém da saúde revisar

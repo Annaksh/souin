@@ -10,13 +10,15 @@ async function abrirResumo() {
   var pacote = location.hash.slice(1); // tudo depois do "#"
   if (!pacote) return mostrarErro();
 
-  var dados;
   try {
-    dados = await desempacotar(pacote);
+    var dados = await desempacotar(pacote);
+    mostrarResumo(dados);
   } catch (erro) {
-    return mostrarErro(); // link cortado ou estragado
+    mostrarErro(); // link cortado ou estragado
   }
+}
 
+function mostrarResumo(dados) {
   // textContent: o texto entra como texto, nunca como código
   document.querySelector(".folha__data").textContent = "Feito em " + dados.data;
   document.querySelector(".folha__lugar").classList.add("folha__lugar--" + dados.lugar.nivel);
@@ -39,3 +41,9 @@ async function abrirResumo() {
 }
 
 abrirResumo();
+
+// Outro QR aberto nesta mesma aba: só a parte depois do "#" muda,
+// e a página não recarrega sozinha. Então recarrega para mostrar o novo.
+window.addEventListener("hashchange", function () {
+  location.reload();
+});
