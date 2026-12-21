@@ -961,6 +961,27 @@ Entrou a pergunta **"Tomou outra que não está aqui? Qual?"**, com um campo de 
 - `resize: vertical` deixa a pessoa **puxar o cantinho** para deixar o campo mais alto, mas não mais largo (senão ele sairia da tela).
 - **No JavaScript, mudou uma palavra só:** coloquei `textarea` na lista `CAMPOS`. Como a contagem olha todos os campos dessa lista, o motivo passou a contar sozinho. A vantagem do código geral apareceu de novo.
 
+### Minha ideia do caminho completo
+Eu pensei assim: com o motivo, o app saberia se é melhor ser atendido em casa ou na UBS, e no fim geraria um PDF com o lugar certo.
+
+**Cuidado:** quem **decide o lugar** deve ser a **conversa com a Annie**, e **não o texto livre do motivo**.
+- A Annie faz perguntas **fechadas** ("tem dor forte no peito?"), e cada resposta tem uma regra clara. Isso é seguro.
+- Um texto livre, como "dor de cabeça há 3 dias", o app **não consegue entender com segurança**. Ler errado numa emergência é perigoso.
+- Então: o **motivo vai para o profissional ler**, no resumo. O **lugar vem das respostas da Annie**.
+- **Meio-termo para depois:** o motivo pode **começar a conversa**. A pessoa escolhe "dor de cabeça" num botão, e a Annie já faz as perguntas certas sobre isso.
+
+O caminho:
+```
+Ficha (uma vez) + Motivo (opcional)
+        ↓
+Conversa com a Annie (perguntas com regras)
+        ↓
+Resultado: "Vá à UBS Jardim das Flores"
+        ↓
+PDF com QR Code na tela → imprimir ou mandar no WhatsApp
+(só o lugar indicado + o motivo + a ficha)
+```
+
 ---
 
 ## 16/12/2026 — "Gerar resumo" virou PDF com QR Code (pedido meu)
