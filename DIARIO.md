@@ -17,7 +17,7 @@ Prazo de entrega: **21/12/2026, 23h59**.
 - Só **dados fictícios**: nada de nome real, CPF ou informação de saúde de ninguém.
 - O app **orienta, mas não substitui um profissional de saúde**. Esse aviso fica no rodapé de todas as telas.
 - A faixa rosa com "Emergência? Ligue 192" fica **sempre** no topo.
-- Precisa rodar na minha hospedagem HostGator. Por isso o app é só HTML, CSS e JavaScript, sem servidor.
+- Precisa rodar na minha hospedagem HostGator (hospedagem não utilizada). Por isso o app é só HTML, CSS e JavaScript, sem servidor.
 
 ### Onde mudou / o que foi criado
 | Arquivo | Para que serve |
